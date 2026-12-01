@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -73,6 +73,57 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
 .sub:hover{border-color:var(--gold);color:var(--gold)}
 .back{margin-top:18px;background:none;border:none;color:var(--dim);font-size:.78rem;cursor:pointer;font-family:inherit}
 </style>
+
+<!-- 2026-09-13 追記：不足していた canonical / OGP / favicon -->
+<link rel="canonical" href="https://re-gi.jp/mcq-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="みんなのAI実践塾">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://re-gi.jp/mcq-site/">
+<meta property="og:title" content="みんなのAI実践塾 マンダラチャートクエスト">
+<meta property="og:image" content="https://re-gi.jp/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- World entry integration: reuse the published calm Reika and same-origin AI -->
+<link rel="stylesheet" href="learning-support-preview/reika-drawer.css?v=20261004-reika-calm-v3">
+<style>
+.stage{max-width:1100px}
+.world-entries{grid-template-columns:repeat(3,minmax(0,1fr))}
+.world-entries .world{min-width:0}
+#select.mcq-floating-enabled{height:auto;overflow:visible;padding-bottom:140px}
+#select .mcq-reika-rail{width:min(190px,100%);right:auto;height:132px;border:0;background:transparent;pointer-events:none}
+#select .mcq-consultation-drawer{text-align:left}
+#select .mcq-rail-controls{top:48px;right:8px}
+#select .mcq-reika-rail button{pointer-events:auto}
+#select .mcq-rail-controls button{min-height:44px}
+#select .mcq-rail-controls>button:first-child{display:none}
+@media(max-width:760px){.world-entries{grid-template-columns:1fr}.world-entries .wd{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){.start{animation:none}.world:hover,.first64:hover{transform:none}}
+</style>
+<style>
+.world-entries .we{margin:-16px -15px 14px;font-size:0;background:#151b30}
+.world-entries .we img{display:block;width:100%;height:170px;object-fit:cover;object-position:center}
+.world-entries .wtag{box-shadow:0 2px 12px #0008}
+.world-entries .wt{font-size:1.05rem}
+.world-entries .wd{margin-top:8px;line-height:1.7}
+@media(max-width:760px){.world-entries .we img{height:180px}}
+/* T0109: ベーシック64・エージェント編2027は見た目のみ（マップ未作成のためリンクしない） */
+.world-entries-64new{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin:0 0 12px}
+.world-entries-64new .world{cursor:default}
+.world-entries-64new .we-icon{margin:-16px -15px 14px;height:170px;display:flex;align-items:center;justify-content:center;font-size:4.4rem;line-height:1;background:#151b30}
+.world.basic64{border-color:rgba(66,165,245,.65)}
+.world.basic64 .we-icon{background:linear-gradient(160deg,#1a3a5c,#152030)}
+.world.agent2027{border-color:rgba(255,167,38,.7)}
+.world.agent2027 .we-icon{background:linear-gradient(160deg,#5a3a12,#201810)}
+@media(max-width:760px){
+  .world-entries-64new{grid-template-columns:1fr 1fr;gap:8px}
+  .world-entries-64new .we-icon{height:110px;font-size:2.8rem;margin:-16px -15px 10px}
+  .world-entries-64new .world{padding:14px 10px}
+  .world-entries-64new .wt{font-size:.92rem;line-height:1.35}
+}
+</style>
 </head>
 <body>
 <div class="stage">
@@ -110,38 +161,35 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
     <div class="f64-alt"><a id="first64alt" href="#">うまく開けないときはこちら →</a></div>
     <div class="sel-h">🗺 ワールドを選ぼう</div>
     <div class="sel-c">ステージは今後も増えていきます。好きなワールドから冒険を始めよう。</div>
-    <div class="worlds">
-      <!-- Gemini編の本線は google64。動画・スライド・まとめカードが全64マス揃っている。
-           Spark(Ultra)対応の google64v2 は素材が未整備なので、9月の改訂まで導線を出さない。 -->
+    <!-- T0109: 3つのコースの上に2枚。マップ未作成のため a ではなく div（# や存在しないURLへはリンクしない） -->
+    <div class="worlds world-entries-64new">
+      <div class="world basic64">
+        <div class="we-icon" aria-hidden="true">💠</div>
+        <div class="wt">ベーシック64</div>
+      </div>
+      <div class="world agent2027">
+        <div class="we-icon" aria-hidden="true">🤖</div>
+        <div class="wt">エージェント編2027</div>
+      </div>
+    </div>
+    <div class="worlds world-entries">
+      <a class="world alpha" href="stages/chatgpt64/map.html">
+        <span class="wtag">ChatGPT</span>
+        <div class="we"><img src="/lp/ChatGPT/hero-animals.webp" alt="チャッピーと動物の先生たち" width="720" height="320" decoding="async"></div>
+        <div class="wt">ChatGPT編<span style="font-size:.8em;opacity:.85">（セミナールーム編）</span></div>
+        <div class="wd">豆柴のチャッピーと学ぶChatGPT・Work・Codexの64クエスト。8つのルームを回って、目指せチャッピーの親友。</div>
+      </a>
       <a class="world beta" href="stages/google64/map.html">
-        <span class="wtag">第1部</span>
-        <div class="we">🔍</div>
+        <span class="wtag">Google</span>
+        <div class="we"><img src="/images/hero-google-chibi.webp" alt="浮遊城を目指す冒険者たち" width="720" height="320" decoding="async"></div>
         <div class="wt">Google編<span style="font-size:.8em;opacity:.85">（Gemini・東日本編）</span></div>
         <div class="wd">Googleの土台からGemini・Gemini Notebookまで、北海道から旅する8つの街の64クエスト。動画・スライド・まとめカードが全マスに揃っています。まずはここから。</div>
       </a>
       <a class="world gamma" href="stages/claude64/map.html">
-        <span class="wtag">第2部</span>
-        <div class="we">🤖</div>
+        <span class="wtag">Claude</span>
+        <div class="we"><img src="/images/hero-claude-chibi.webp" alt="月夜の狐面の武士" width="720" height="320" decoding="async"></div>
         <div class="wt">Claude編<span style="font-size:.8em;opacity:.85">（西日本編）</span></div>
         <div class="wd">相棒Claudeに仕事を任せ、AIと協働する64クエスト。神戸から旅する8つの街。Excel・資料・自動化までAIを部下に。</div>
-      </a>
-      <a class="world alpha" href="stages/chatgpt64/map.html">
-        <span class="wtag">第3部</span>
-        <div class="we">🐕</div>
-        <div class="wt">ChatGPT編<span style="font-size:.8em;opacity:.85">（セミナールーム編）</span></div>
-        <div class="wd">豆柴のチャッピーと学ぶChatGPT・Work・Codexの64クエスト。8つのルームを回って、目指せチャッピーの親友。</div>
-      </a>
-      <a class="world lambda" href="stages/mimasaka/index.html">
-        <span class="wtag">企業編</span>
-        <div class="we">🏭</div>
-        <div class="wt">美作クエスト：三和電子64</div>
-        <div class="wd">津山・美作の親方衆とともに、AIで進化する実装屋を目指す64の行動クエスト。案内役はデイジー。</div>
-      </a>
-      <a class="world soon" href="#">
-        <span class="wtag">COMING SOON</span>
-        <div class="we">🏯</div>
-        <div class="wt">？？？編</div>
-        <div class="wd">新たなステージを準備中……。</div>
       </a>
     </div>
     <div class="subrow">
@@ -160,7 +208,7 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
 
 </div>
 
-<script src="assets/bgm.js?v=10"></script>
+<script src="assets/bgm.js?v=9"></script>
 <script src="assets/navs.js"></script>
 <script>
 (function(){
@@ -207,14 +255,16 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
   (function(){
     var a = document.getElementById('first64');
     if(!a) return;
-    var MYPAGE = 'https://script.google.com/macros/s/AKfycbwcWQkVDos5Jky6GCDqZk9ZBbgIz0FqAFmTOAeigLCoPCz6yl_P84GgXbHzGXacmBhp/exec';
+    /* T0092 案3（2026-12-01）script.google.com を直接開くと、Googleに複数ログインしている端末で
+       /macros/u/N/s/… に書き換えられて開けない（?authuser=0 でも直らない）。re-gi.jp/my/ に向ける。 */
+    var MYPAGE = 'https://re-gi.jp/my/';
     var tk = '';
     try { tk = localStorage.getItem('mcq_member_token') || ''; } catch(e){}
     /* &authuser=0 は必須。Googleアカウントに複数ログインしていると Chrome が
        /macros/u/2/s/... とアカウント番号を挿し込み、GASのWebアプリURLが
        「現在、ファイルを開くことができません」で開けなくなる。
        アカウントが1つの人には影響しない。詳細は _引き継ぎ_マイページ軽量化.md */
-    var q = '?section=hajimari&authuser=0' + (tk ? '&token=' + encodeURIComponent(tk) : '');
+    var q = '?section=hajimari' + (tk ? '&t=' + encodeURIComponent(tk) : '');
     a.href = MYPAGE + q;
     /* 逃げ道：re-gi.jp/my/ 経由。ここが ai-jissen.com ドメイン形
        （/u/2/ 挿し込みを受けない形）へ送り出し、あわせて token を端末に覚え、
@@ -284,5 +334,20 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
   })();
 })();
 </script>
+<script type="module">
+import {mountReikaDrawer} from './learning-support-preview/reika-drawer.mjs?v=20261004-reika-calm-v3';
+import {createConsultationProvider} from './learning-support-preview/consultation-provider.mjs?v=20261004-reika-calm-v3';
+const host=document.querySelector('#select');
+try {
+  const response=await fetch('./learning-support-preview/catalog.public.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('catalog');
+  const catalog=await response.json();
+  mountReikaDrawer({host,catalog,consultationProvider:createConsultationProvider({endpoint:new URL('./learning-support-preview/chat.php',location.href).href,expectedSnapshot:catalog.snapshotHash})});
+} catch {
+  const fallback=document.createElement('a');fallback.className='sub';fallback.href='./learning-support-preview/consult.html';fallback.textContent='麗夏に相談';
+  host.querySelector('.subrow').append(fallback);
+}
+</script>
+<script defer src="/mcq-site/assets/school-footer.js?v=t0092-plan3"></script>
 </body>
 </html>
