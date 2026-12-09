@@ -109,9 +109,10 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
 .world-entries .wt{font-size:1.05rem}
 .world-entries .wd{margin-top:8px;line-height:1.7}
 @media(max-width:760px){.world-entries .we img{height:180px}}
-/* T0109: ベーシック64・エージェント編2027は見た目のみ（マップ未作成のためリンクしない） */
+/* エージェント編2027は見た目のみ。ベーシック64は stages/pc64/map.html へ。 */
 .world-entries-64new{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin:0 0 12px}
-.world-entries-64new .world{cursor:default}
+.world-entries-64new .world:not(a){cursor:default}
+.world.basic64 .wtag{background:#e3f2fd;color:#0d47a1;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
 .world-entries-64new .we-icon{margin:-16px -15px 14px;height:170px;display:flex;align-items:center;justify-content:center;font-size:4.4rem;line-height:1;background:#151b30}
 .world.basic64{border-color:rgba(66,165,245,.65)}
 .world.basic64 .we-icon{background:linear-gradient(160deg,#1a3a5c,#152030)}
@@ -161,12 +162,12 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
     <div class="f64-alt"><a id="first64alt" href="#">うまく開けないときはこちら →</a></div>
     <div class="sel-h">🗺 ワールドを選ぼう</div>
     <div class="sel-c">ステージは今後も増えていきます。好きなワールドから冒険を始めよう。</div>
-    <!-- T0109: 3つのコースの上に2枚。マップ未作成のため a ではなく div（# や存在しないURLへはリンクしない） -->
     <div class="worlds world-entries-64new">
-      <div class="world basic64">
+      <a class="world basic64" href="stages/pc64/map.html">
+        <span class="wtag">テスト運用中</span>
         <div class="we-icon" aria-hidden="true">💠</div>
         <div class="wt">ベーシック64</div>
-      </div>
+      </a>
       <div class="world agent2027">
         <div class="we-icon" aria-hidden="true">🤖</div>
         <div class="wt">エージェント編2027</div>
