@@ -72,6 +72,23 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
   padding:8px 18px;font-size:.82rem;font-weight:800;text-decoration:none}
 .sub:hover{border-color:var(--gold);color:var(--gold)}
 .back{margin-top:18px;background:none;border:none;color:var(--dim);font-size:.78rem;cursor:pointer;font-family:inherit}
+
+#select .realm-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:17px}
+#select .realm-preview .realm{--realm-accent:#acdcff;--realm-edge:#6aa9d7;position:relative;isolation:isolate;min-width:0;min-height:228px;display:grid;align-items:end;border:1px solid var(--realm-edge);border-radius:19px;overflow:hidden;background:#101e37;color:#fff9ec;text-align:left;cursor:default;box-shadow:0 14px 36px #05071473,inset 0 0 20px #599beb16}
+#select .realm-preview .agent2027{--realm-accent:#ffdb9e;--realm-edge:#ba8653;background:#29182a}
+#select .realm-preview .realm::before{content:"";position:absolute;inset:7px;border:1px solid var(--realm-edge);opacity:.27;border-radius:13px;pointer-events:none;z-index:2}
+#select .realm-preview .realm::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,12,25,.97),rgba(7,12,25,.64) 39%,transparent 71%),linear-gradient(0deg,#060a15b5,transparent 42%);pointer-events:none}
+#select .realm-preview .agent2027::after{background:linear-gradient(90deg,#190f22f7,#190f22a3 39%,transparent 71%),linear-gradient(0deg,#140c16b5,transparent 42%)}
+#select .realm-art{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#select .realm-copy{position:relative;z-index:1;padding:25px clamp(18px,3vw,32px);max-width:100%;min-width:0}
+#select .realm-kicker{font:700 .68rem/1.4 system-ui,sans-serif;letter-spacing:.17em;color:var(--realm-accent);display:inline-block}
+#select .realm-kicker span{opacity:.53}
+#select .realm-title{font-family:"Noto Serif JP","Yu Mincho",serif;font-size:clamp(1.28rem,2.05vw,2rem);line-height:1.32;letter-spacing:.035em;margin:6px 0 5px;color:#fffaef;text-shadow:0 2px 12px #000}
+#select .realm-year{color:var(--realm-accent);margin-left:.32em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#select .realm-copy p{font-size:clamp(.78rem,1.15vw,.94rem);margin:0 0 12px;color:#e0dfec;line-height:1.55}
+#select .realm-status{display:inline-flex;align-items:center;gap:.4em;font-size:.7rem;line-height:1.35;color:var(--realm-accent);border:1px solid var(--realm-edge);border-radius:99px;padding:3px 9px;background:#101020b0}
+#select .realm-status::before{content:"";width:5px;height:5px;transform:rotate(45deg);background:currentColor}
+@media(max-width:680px){#select .realm-preview{grid-template-columns:1fr;gap:12px}#select .realm-preview .realm{min-height:157px}#select .realm-copy{padding:17px 18px}#select .realm-title{font-size:1.45rem}#select .realm-art{left:12%;width:88%}#select .realm-preview .realm::after{background:linear-gradient(90deg,#070c19f7,#070c19c0 40%,#070c1938 70%,transparent)}#select .realm-preview .agent2027::after{background:linear-gradient(90deg,#190f22f7,#190f22c0 40%,#190f2238 70%,transparent)}}
 </style>
 
 <!-- 2026-09-13 追記：不足していた canonical / OGP / favicon -->
@@ -162,16 +179,30 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
     <div class="sel-h">🗺 ワールドを選ぼう</div>
     <div class="sel-c">ステージは今後も増えていきます。好きなワールドから冒険を始めよう。</div>
     <!-- T0109: 3つのコースの上に2枚。マップ未作成のため a ではなく div（# や存在しないURLへはリンクしない） -->
-    <div class="worlds world-entries-64new">
-      <div class="world basic64">
-        <div class="we-icon" aria-hidden="true">💠</div>
-        <div class="wt">ベーシック64</div>
-      </div>
-      <div class="world agent2027">
-        <div class="we-icon" aria-hidden="true">🤖</div>
-        <div class="wt">エージェント編2027</div>
-      </div>
-    </div>
+    <div class="worlds world-entries-64new realm-preview" aria-label="準備中のワールド">
+ <article class="world basic64 realm" aria-labelledby="realm-basic-title">
+  <svg class="realm-art" viewBox="0 0 580 232" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+ <defs><radialGradient id="rkBsky" cx=".68" cy=".43" r=".48"><stop stop-color="#286db9" stop-opacity=".65"/><stop offset="1" stop-color="#286db9" stop-opacity="0"/></radialGradient><linearGradient id="rkBmetal" x2=".88" y2="1"><stop stop-color="#fff9df"/><stop offset=".43" stop-color="#9bdffc"/><stop offset="1" stop-color="#286db9"/></linearGradient><pattern id="rkBgrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#9bdffc" stroke-opacity=".18"/></pattern></defs>
+ <path fill="url(#rkBsky)" d="M0 0H580V232H0Z"/><path fill="url(#rkBgrid)" opacity=".42" d="M0 0H580V232H0Z"/>
+ <g fill="none" stroke="#9bdffc" opacity=".27"><circle cx="422" cy="106" r="98" stroke-dasharray="2 6"/><circle cx="422" cy="106" r="77"/><circle cx="422" cy="106" r="65" stroke-dasharray="2 8"/><path d="M299 106h246M422 0v212M338 22l168 168M338 190L506 22"/></g>
+ <path fill="#060b18" opacity=".73" d="M0 189l49-20 38 9 55-32 43 26 48-46 38 28 43-40 26 42 36-23 34 37 38-30 43 20 52-26 37 19v79H0Z"/>
+ <g fill="#9bdffc" opacity=".65"><circle cx="322" cy="55" r="1.7"/><circle cx="529" cy="49" r="2"/><circle cx="372" cy="24" r="1.5"/><circle cx="516" cy="141" r="1.5"/><circle cx="337" cy="149" r="2"/><circle cx="541" cy="104" r="1.5"/></g>
+ <g stroke="url(#rkBmetal)" stroke-width="2.6" stroke-linejoin="round"><path d="M422 45l49 28v57l-49 31-49-31V73Z" fill="#142f55"/><path d="m422 57 38 23v47l-38 23-38-23V80Z" fill="none" opacity=".8"/><path d="m422 67 32 40-32 38-32-38Z" fill="url(#rkBmetal)" fill-opacity=".54"/><path d="m422 67 15 40-15 38-15-38Z" fill="#d8f8ff" fill-opacity=".44"/><path d="M390 107h64" fill="none"/></g><g fill="#9bdffc"><path d="M422 28l4 8 8 4-8 4-4 8-4-8-8-4 8-4Z"/><path d="m364 106 5-5 5 5-5 5zM470 106l5-5 5 5-5 5z"/></g>
+ </svg>
+  <div class="realm-copy"><span class="realm-kicker">WORLD 01 <span> / </span> FOUNDATION</span><h2 id="realm-basic-title" class="realm-title">ベーシック64</h2><p>AIの基礎を、ひとつずつ。</p><span class="realm-status">準備中</span></div>
+ </article>
+ <article class="world agent2027 realm" aria-labelledby="realm-agent-title">
+  <svg class="realm-art" viewBox="0 0 580 232" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+ <defs><radialGradient id="rkAsky" cx=".68" cy=".43" r=".48"><stop stop-color="#ab5c28" stop-opacity=".65"/><stop offset="1" stop-color="#ab5c28" stop-opacity="0"/></radialGradient><linearGradient id="rkAmetal" x2=".88" y2="1"><stop stop-color="#fff9df"/><stop offset=".43" stop-color="#ffd997"/><stop offset="1" stop-color="#ab5c28"/></linearGradient><pattern id="rkAgrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#ffd997" stroke-opacity=".18"/></pattern></defs>
+ <path fill="url(#rkAsky)" d="M0 0H580V232H0Z"/><path fill="url(#rkAgrid)" opacity=".42" d="M0 0H580V232H0Z"/>
+ <g fill="none" stroke="#ffd997" opacity=".27"><circle cx="422" cy="106" r="98" stroke-dasharray="2 6"/><circle cx="422" cy="106" r="77"/><circle cx="422" cy="106" r="65" stroke-dasharray="2 8"/><path d="M299 106h246M422 0v212M338 22l168 168M338 190L506 22"/></g>
+ <path fill="#060b18" opacity=".73" d="M0 187l56-24 75 11 45-17 55 20 40-27 39 15 28-11 37 12 42-4 42-4 34 12 39-20 48 31v43H0Z"/>
+ <g fill="#ffd997" opacity=".65"><circle cx="322" cy="55" r="1.7"/><circle cx="529" cy="49" r="2"/><circle cx="372" cy="24" r="1.5"/><circle cx="516" cy="141" r="1.5"/><circle cx="337" cy="149" r="2"/><circle cx="541" cy="104" r="1.5"/></g>
+ <g stroke="url(#rkAmetal)" stroke-width="2.6" stroke-linejoin="round"><path d="M369 169V99l12-36 41-24 41 24 12 36v70Z" fill="#402318"/><path d="M382 163v-62l12-27 28-17 28 17 12 27v62Z" fill="#915222" fill-opacity=".58"/><path d="M394 162v-57l10-18 18-11 18 11 10 18v57Z" fill="#190f24"/><path d="M381 164h82M367 171h110M356 178h132M344 186h156" fill="none"/><path d="M422 89v68m-18-35 18-18 18 18-18 18z" fill="none" stroke-width="1.5" opacity=".85"/></g><path d="m422 96 5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#ffd997"/><g fill="#ffd997"><circle cx="369" cy="120" r="3"/><circle cx="475" cy="120" r="3"/><circle cx="422" cy="39" r="4"/></g>
+ </svg>
+  <div class="realm-copy"><span class="realm-kicker">WORLD 02 <span> / </span> AI AGENTS</span><h2 id="realm-agent-title" class="realm-title">エージェント編<span class="realm-year">2027</span></h2><p>AIに仕事を任せる、その先へ。</p><span class="realm-status">準備中</span></div>
+ </article>
+</div>
     <div class="worlds world-entries">
       <a class="world alpha" href="stages/chatgpt64/map.html">
         <span class="wtag">ChatGPT</span>
