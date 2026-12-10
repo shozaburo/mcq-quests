@@ -1,0 +1,55 @@
+name: GitHub Pages
+
+# ブランチ全体を上げると動画だけで約3GBになり、Pagesの1GB上限を超える。
+# リポジトリのファイルは消さず、アップロードする中身から動画だけ外す。
+# Xserverへ公開（deploy-xserver.yml）とは別。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ソースを取得
+        uses: actions/checkout@v4
+
+      - name: 動画を除いて公開用ディレクトリを作る
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pages-site
+          rsync -a \
+            --exclude '.git/' \
+            --exclude '*.mp4' \
+            --exclude '*.mov' \
+            --exclude '*.m4v' \
+            --exclude '*.webm' \
+            ./ /tmp/pages-site/
+          echo "artifact bytes: $(du -sb /tmp/pages-site | cut -f1)"
+
+      - name: Pages用artifactをアップロード
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/pages-site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: GitHub Pagesへ公開
+        id: deployment
+        uses: actions/deploy-pages@v4
