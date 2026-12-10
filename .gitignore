@@ -13,3 +13,10 @@ stages/*/slide/_backup_別案/
 *.bak_*
 __pycache__/
 *.pyc
+
+# 動画は Google ドライブで版管理する。GitHub には置かない。
+# すでに追跡されている動画の削除（git rm）は別作業。ここは新規追加を止めるだけ。
+*.mp4
+*.mov
+*.m4v
+*.webm
