@@ -10,37 +10,25 @@
 html,body{height:100%}
 body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans",sans-serif;line-height:1.75;overflow:hidden}
 .stage{height:100dvh;max-width:720px;margin:0 auto;display:flex;flex-direction:column;position:relative;
-  background:#1a1426 center center/cover no-repeat;}
-/* スマホの縦画面では横長の絵が左右に大きく切り取られ、真ん中の白板だけになる。
-   窓と机が見える位置（左寄り）に寄せて、教室らしさが残るようにする。 */
-@media (max-aspect-ratio: 4/5){ .stage{background-position:22% center;} }
-.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,18,.18),rgba(10,8,18,.55) 70%);pointer-events:none}
+  background:#1a1426 center top/cover no-repeat;}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,18,.35),rgba(10,8,18,.82) 70%);pointer-events:none}
 .inner{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
 .chip{position:absolute;top:12px;left:14px;background:rgba(255,255,255,.92);color:#7a5a08;font-weight:900;
   font-size:13px;border-radius:999px;padding:5px 16px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .skip{position:absolute;top:12px;right:14px;background:rgba(0,0,0,.5);color:#ddd;border:1px solid rgba(255,255,255,.35);
   border-radius:999px;padding:5px 14px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
 /* 話者 */
-.face{display:flex;align-items:flex-end;gap:10px;margin-bottom:-12px;position:relative;z-index:1;padding-left:4px}
+.face{display:flex;align-items:flex-end;gap:10px;margin-bottom:-12px;position:relative;z-index:2;padding-left:4px}
 .face img{width:92px;height:92px;border-radius:14px;object-fit:cover;object-position:top;border:3px solid #fff;
   box-shadow:0 4px 14px rgba(0,0,0,.4);background:#241a33}
 /* 透過の等身大立ち絵：大きく・枠なし・下端でセリフ枠に寄り添う */
-.face img.tachie{width:auto;max-width:92vw;border:none;border-radius:0;object-fit:contain;object-position:top;
-  background:none;box-shadow:none;filter:drop-shadow(2px 4px 8px rgba(0,0,0,.45));
-  position:relative;z-index:0;
-  height:min(76vh,580px);margin-bottom:calc(-1 * min(26vh,200px))}
-/* 人（麗夏）は大きめに。足もとはセリフ枠の裏に入れて、浮いて見えないようにする */
-.face img.tachie.human{height:min(84vh,640px);margin-bottom:calc(-1 * min(30vh,230px))}
-/* 動物の先生は人よりひとまわり小さく（背景の教室と釣り合う大きさ） */
-.face img.tachie.animal{height:min(60vh,460px);margin-bottom:calc(-1 * min(20vh,155px))}
-@media(min-width:721px){
-  .face img.tachie{max-width:460px}
-  .face img.tachie.human{height:min(86vh,720px);margin-bottom:calc(-1 * min(36vh,290px))}
-  .face img.tachie.animal{height:min(76vh,620px);margin-bottom:calc(-1 * min(30vh,250px))}
-}
+.face img.tachie{width:auto;max-width:86vw;height:min(60vh,460px);border:none;border-radius:0;object-fit:contain;object-position:top;
+  background:none;box-shadow:none;filter:drop-shadow(2px 4px 8px rgba(0,0,0,.5));
+  position:relative;z-index:0;margin-bottom:calc(-1 * min(22vh,165px))}  /* バストアップ表示：幅は画面内に収め、腰から下はセリフ枠の裏へ */
+@media(min-width:721px){.face img.tachie{max-width:430px;height:min(82vh,660px);margin-bottom:calc(-1 * min(34vh,270px))}}
 /* セリフ枠 */
 .dlg{background:rgba(15,10,24,.93);border:2px solid var(--pink);border-radius:14px;padding:16px 18px 40px;min-height:130px;
-  cursor:pointer;position:relative;z-index:4}   /* 立ち絵より前に置く＝足もとを隠す */
+  cursor:pointer;position:relative;z-index:2}
 .dlg .who{display:inline-block;background:#2a1f3d;color:#ffd6e5;border:1.5px solid var(--pink);border-radius:8px;
   padding:2px 12px;font-weight:800;font-size:12.5px;margin-bottom:8px}
 .dlg .tx{font-size:15px}
@@ -58,13 +46,26 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
   box-shadow:0 4px 16px rgba(245,197,66,.3)}
 .btn.ghost{background:rgba(255,255,255,.08);color:#ddd;border:1px solid rgba(255,255,255,.3);box-shadow:none}
 </style>
+
+<!-- 2026-09-13 追記：不足していた canonical / OGP / favicon -->
+<link rel="canonical" href="https://re-gi.jp/mcq-site/stages/chatgpt64/intro.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="みんなのAI実践塾">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://re-gi.jp/mcq-site/stages/chatgpt64/intro.html">
+<meta property="og:title" content="はじめに | みんなのAI実践塾">
+<meta property="og:image" content="https://re-gi.jp/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 <div class="stage" id="bgstage">
   <div class="chip" id="chip">📖 はじめに</div>
   <button class="skip" id="skip">スキップ ⏭</button>
   <div class="inner">
-    <div class="face"><img id="faceImg" alt="" style="display:none"></div>
+    <div class="face"><img id="faceImg" src="" alt=""></div>
     <div class="dlg" id="dlg">
       <span class="who" id="who"></span>
       <div class="tx" id="tx"></div>
@@ -75,17 +76,14 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
   </div>
 </div>
 
-<script src="../../assets/bgm.js?v=10"></script>
+<script src="../../assets/bgm.js?v=9"></script>
 <script src="../../assets/navs.js?v=4"></script>
 <script src="data/intro.js?v=9"></script>
 <script>
 (function(){
   var I = window.MCQ_INTRO || {steps:[]};
-  // 案内役はChatGPT編では必ず大塚麗夏（ステージ全体を通じての案内役のため、
-  // タイトルでサトルを選んでいる人でも、ここは麗夏で固定する）
-  var NAV = (window.MCQ_NAVS && window.MCQ_NAVS.reika)
-            || {name:'大塚麗夏', icon:'assets/chara/reika_icon.webp?v=2', color:'#e0568a',
-                tachie:'reika.webp', point:'reika_point.webp', joy:'reika_joy.webp'};
+  // 案内役＝タイトルで選んだナビ（麗夏 or 池坊サトル）
+  var NAV = (window.MCQ_nav ? window.MCQ_nav() : null) || {name:'大塚麗夏', icon:'https://re-gi.jp/icon/reika_tujo.jpg', color:'#e0568a', tachie:'reika.png', point:'reika_point.png', joy:'reika_joy.png'};
   var REIKA = {name:NAV.name, img:(/^http/.test(NAV.icon)?NAV.icon:"../../"+NAV.icon), color:NAV.color};
   var stageKey = 'chatgpt64';
   var $ = function(id){ return document.getElementById(id); };
@@ -94,14 +92,10 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
   var STEPS = I.script || I.steps || [];
   // 言語（将来 localStorage 'mcq_lang' で切替。既定は intro.js の lang → 'ja'）
   var LANG = (function(){ try{ return localStorage.getItem('mcq_lang') || I.lang || 'ja'; }catch(e){ return I.lang || 'ja'; } })();
-  var NAVKEY = 'reika';   // セリフも麗夏のものを使う
+  var NAVKEY = (window.MCQ_navKey ? window.MCQ_navKey() : 'reika');
   // セリフ解決：キャラ別×言語別のテキストリストから引く（旧 b.text はそのまま使う）
   function resolveText(b){
     if(b.text) return b.text;                              // 旧形式フォールバック
-    if(b.who==='nar'){                                     // ナレーション（語り）
-      var nr = (I.narLines && (I.narLines[LANG] || I.narLines.ja)) || {};
-      return nr[b.id] || '';
-    }
     if(b.who==='boss'){
       var bl = (I.bossLines && (I.bossLines[LANG] || I.bossLines.ja)) || {};
       return bl[b.id] || '';
@@ -124,10 +118,7 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
     var myGen = ++faceGen;   // 世代トークン：古い非同期プリロードが後から上書きするのを防ぐ
     // ボス（チャッピー）は透過立ち絵で大きく表示
     if(b.who==='boss'){
-      /* b.img があればその絵（打ち明ける顔など）。無ければいつもの立ち絵 */
-      var bossSrc = b.img || sp.img;
-      if(bossSrc){ el.style.display=''; el.src = bossSrc;
-                   el.classList.add('tachie'); el.classList.add('animal'); el.classList.remove('human'); }
+      if(sp.img){ el.style.display=''; el.src = sp.img; el.classList.add('tachie'); }
       else { el.style.display='none'; }
       return;
     }
@@ -135,30 +126,18 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
                   : b.pose==='point' ? NAV.point
                   : NAV.tachie));
     var probe = new Image();
-    probe.onload  = function(){ if(myGen!==faceGen) return; el.style.display=''; el.src = tachie;
-                   el.classList.add('tachie'); el.classList.add('human'); el.classList.remove('animal'); };
-    probe.onerror = function(){ if(myGen!==faceGen) return; el.style.display=''; el.src = sp.img;
-                   el.classList.remove('tachie'); el.classList.remove('human'); el.classList.remove('animal'); };
+    probe.onload  = function(){ if(myGen!==faceGen) return; el.style.display=''; el.src = tachie; el.classList.add('tachie'); };
+    probe.onerror = function(){ if(myGen!==faceGen) return; el.style.display=''; el.src = sp.img; el.classList.remove('tachie'); };
     probe.src = tachie;
   }
   function show(n){
     i = n;
     var b = STEPS[i]; if(!b){ finish(); return; }
     var sp = speaker(b.who);
-    if(b.who==='nar'){
-      /* 語りのときは、だれの絵も名前も出さない */
-      $('faceImg').style.display='none';
-      $('who').style.display='none';
-      $('dlg').style.borderColor = '#8a7fa8';
-      $('tx').style.fontStyle = 'italic';
-    } else {
-      $('who').style.display='';
-      $('tx').style.fontStyle = '';
-      setFace(b, sp);
-      $('who').textContent = sp.name + (b.who==='boss' && I.boss.title ? '｜'+I.boss.title : '');
-      $('who').style.borderColor = sp.color;
-      $('dlg').style.borderColor = sp.color;
-    }
+    setFace(b, sp);
+    $('who').textContent = sp.name + (b.who==='boss' && I.boss.title ? '｜'+I.boss.title : '');
+    $('who').style.borderColor = sp.color;
+    $('dlg').style.borderColor = sp.color;
     // ドット
     var h=''; for(var k=0;k<STEPS.length;k++) h+='<span class="'+(k<=i?'on':'')+'"></span>';
     $('dots').innerHTML = h;
@@ -195,5 +174,6 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
   show(0);
 })();
 </script>
+<script defer src="/mcq-site/assets/school-footer.js?v=p12-20261012-nav2"></script>
 </body>
 </html>

@@ -31,20 +31,6 @@
     text-decoration:none; font-family:inherit;}
   .hud .hbtn:hover{border-color:var(--gold); color:var(--gold);}
 
-  /* 記念写真のおさそい（制覇したのに絵にしていない人へ、ずっと出す） */
-  .memo{max-width:860px; margin:10px auto; display:none; padding:14px 16px; border-radius:16px;
-    background:linear-gradient(160deg,rgba(19,193,148,.16),rgba(255,215,0,.10));
-    border:2px solid rgba(19,193,148,.55); box-shadow:0 6px 20px rgba(0,0,0,.35);}
-  .memo.on{display:block;}
-  .memo .mh{display:flex; align-items:center; gap:10px;}
-  .memo .mh .ic{font-size:1.7rem; line-height:1;}
-  .memo .mh b{display:block; font-size:1rem;}
-  .memo .mh span{display:block; font-size:.78rem; color:var(--muted);}
-  .memo .mbtns{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;}
-  .memo .mb{flex:1 1 46%; text-align:center; text-decoration:none; font-weight:800; font-size:.86rem;
-    border-radius:12px; padding:11px 8px; background:linear-gradient(180deg,#13c194,#0b8064); color:#06231c;}
-  .memo .mb.ghost{background:rgba(255,255,255,.08); color:#f2f0ea; border:1px solid rgba(255,255,255,.3);}
-
   /* パネル（お土産・サンクス・案内） */
   .panel{max-width:860px; margin:10px auto; background:rgba(255,255,255,.05);
     border:1px solid rgba(255,255,255,.15); border-radius:14px; padding:14px 16px; display:none;}
@@ -159,16 +145,29 @@
     opacity:0;transition:opacity .25s;pointer-events:none;z-index:99;}
   .toast.on{opacity:1;}
 </style>
+
+<!-- 2026-09-13 追記：不足していた canonical / OGP / favicon -->
+<link rel="canonical" href="https://re-gi.jp/mcq-site/stages/chatgpt64/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="みんなのAI実践塾">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://re-gi.jp/mcq-site/stages/chatgpt64/">
+<meta property="og:title" content="ChatGPT編 マンダラチャートクエスト | みんなのAI実践塾">
+<meta property="og:image" content="https://re-gi.jp/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 <div class="wrap">
   <header>
     <span class="goal">GOAL</span>
     <h1 id="centerCatch">Google賢者になろう</h1>
-    <p>動画で見て、クイズでためして、じっさいに使ってみる。みんなの実践で8人の先生となかよしになって、64マスをぜんぶ開けよう！</p>
+    <p>動画で学び、クイズで試し、実践で「こうげき」。みんなの力でボスのHPを削り、64の封印を解け！</p>
     <!-- CROSS-LINK: 別サイトに分離するときはこの1行を消す -->
     <a href="../../index.html?start=1" title="トップへ" style="position:fixed;left:10px;top:10px;z-index:9998;background:rgba(255,255,255,.9);color:#9c6f08;font-weight:800;font-size:.8rem;text-decoration:none;border-radius:999px;padding:6px 14px;box-shadow:0 2px 8px rgba(0,0,0,.35)">🏠 トップ</a>
-    <a href="../claude64/index.html" style="display:inline-block;margin-top:8px;font-size:.76rem;color:#b39ddb;text-decoration:none;border:1px solid rgba(179,157,219,.4);border-radius:999px;padding:2px 12px">🤖 Claude編（西日本編）もみる →</a>
+    <a href="../claude64/index.html" style="display:inline-block;margin-top:8px;font-size:.76rem;color:#b39ddb;text-decoration:none;border:1px solid rgba(179,157,219,.4);border-radius:999px;padding:2px 12px">⚔️ 第2部・西日本編（Claude64）へ →</a>
   </header>
 
   <!-- ===== HUD ===== -->
@@ -178,16 +177,11 @@
     </div>
     <a class="hbtn" href="../../nyumon.html">🏫 パソコン教室</a>
     <a class="hbtn" href="../../card.html">🃏 挑戦者カード</a>
-    <a class="hbtn" href="memory.html">📸 記念写真</a>
-    <a class="hbtn" id="dbgLink" href="debug.html" style="display:none">🛠 見本市</a>
     <button class="hbtn" data-panel="panelRewards">🎁 お土産</button>
     <button class="hbtn" data-panel="panelThanks">🍙 サンクスUP!</button>
     <button class="hbtn" id="evolveBtn">🧬 アバター進化</button>
     <button class="hbtn" data-panel="panelGuide">📖 コース案内</button>
   </div>
-
-  <!-- ===== 記念写真のおさそい（制覇したのに絵にしていない人に出す） ===== -->
-  <div class="memo" id="memoCard"></div>
 
   <!-- ===== パネル：コース案内（素の説明・物語なし） ===== -->
   <div class="panel" id="panelGuide">
@@ -233,14 +227,14 @@
     </div>
     <div class="item"><span class="sw" style="background:rgba(34,24,51,.95);border:1px solid rgba(255,255,255,.2)"></span>未開放（暗いタイル）</div>
     <div class="item"><span class="sw" style="background:linear-gradient(135deg,rgba(255,215,0,.5),rgba(34,24,51,.3));border:1px solid #ffd700"></span>チーム累積<b id="thLabel">400</b>%で開放✨</div>
-    <div class="item"><span class="sw" style="background:linear-gradient(90deg,#ff3d6e,#ff6f86)"></span>なかよし度（8マス合計でMAX）</div>
+    <div class="item"><span class="sw" style="background:linear-gradient(90deg,#ff3d6e,#ff6f86)"></span>ボスHP（8マス合計で討伐）</div>
   </div>
 
   <footer>みんなのAI実践塾 ｜ マンダラチャートクエスト</footer>
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="../../assets/bgm.js?v=10"></script>
+<script src="../../assets/bgm.js?v=9"></script>
 <script src="data/config.js?v=10"></script>
 <script src="../../assets/devtools.js?v=1"></script>
 <script src="data/characters.js?v=10"></script>
@@ -272,14 +266,6 @@
   var TH     = PROG.threshold || (CFG.board && CFG.board.threshold) || 400;
   var CUM    = PROG.cumPct || {};
   var API    = CFG.questApiUrl || '';
-  var SOFT   = !!CFG.soft;   // やさしい世界観（討伐→なかよし度）
-  /* 🛠 見本市（関係者用）へのリンクは、?dev=1 を付けたときだけ出す */
-  try{
-    if(new URLSearchParams(location.search).get('dev')==='1' ||
-       sessionStorage.getItem('mcq_devmode')==='1'){
-      var _dl=document.getElementById('dbgLink'); if(_dl) _dl.style.display='';
-    }
-  }catch(e){}
 
   document.getElementById('centerCatch').textContent = CENTER.catch;
   document.getElementById('thLabel').textContent = TH;
@@ -318,50 +304,6 @@
   });
   $('guideList').innerHTML=gl;
 
-  /* 記念写真のおさそい
-     ・エリアを1つでも走り切った人（称号を持っている人）に出す
-     ・アバターの更新日は、保存ファイル名 avatar_{id}_{yyyyMMddHHmmss}.png から読む
-     ・まだ絵にしていない／30日以上そのまま なら、強めに誘う */
-  var MEMO_STALE_DAYS = 30;
-  function avatarUpdatedAt(url){
-    var m = String(url||'').match(/avatar_[^_\/]+_(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})\./);
-    if(!m) return null;
-    return new Date(+m[1], +m[2]-1, +m[3], +m[4], +m[5], +m[6]);
-  }
-  function renderMemo(j){
-    var el = document.getElementById('memoCard');
-    if(!el) return;
-    var titles = (j && j.titles) || [];
-    if(!titles.length){ el.classList.remove('on'); return; }   // まだ1エリアも走り切っていない
-    var url = (j.member && j.member.avatarUrl) || '';
-    var at  = avatarUpdatedAt(url);
-    var days = at ? Math.floor((Date.now() - at.getTime())/86400000) : null;
-    var head, sub;
-    if(!url){
-      head = '記念写真をつくりませんか';
-      sub  = 'エリアを走り切った人だけの1枚です。先生とのツーショットになります';
-    }else if(days === null){
-      head = '記念写真をつくりませんか';
-      sub  = 'あなたの感想がそのまま絵になります';
-    }else if(days >= MEMO_STALE_DAYS){
-      head = 'そろそろアバターを変えませんか';
-      sub  = '前に変えてから ' + days + ' 日たちました。育った自分を見せましょう';
-    }else{
-      head = '記念写真をつくりませんか';
-      sub  = 'クリアした部屋の分だけ、何枚でもつくれます';
-    }
-    var last = titles[titles.length-1] || {};
-    var area = String(last.area||'').toUpperCase();
-    var one  = /^[A-H]$/.test(area) ? ('memory.html?area=' + area) : 'memory.html';
-    el.innerHTML = '<div class="mh"><span class="ic">🏅</span><span><b>' + esc(head) + '</b>'
-      + '<span>' + esc(sub) + '</span></span></div>'
-      + '<div class="mbtns">'
-      +   '<a class="mb" href="' + one + '">📸 記念写真をつくる</a>'
-      +   '<a class="mb ghost" href="../../card.html">🎨 アバターを新しくする</a>'
-      + '</div>';
-    el.classList.add('on');
-  }
-
   /* me取得 → HUD・お土産 */
   var ME=null;
   function renderMe(j){
@@ -372,7 +314,6 @@
       +'<div><div class="nm">'+esc(m.nick||'挑戦者')+'</div>'
       +'<div class="st">⭐'+(m.exp||0)+' EXP　🍙'+(m.thanksPt||0)+' Pt'
       +(j.titles&&j.titles.length?'　👑'+j.titles.length:'')+'</div></div>';
-    renderMemo(j);
     // お土産グリッド
     var rewards=j.rewards||[];
     var have={};
@@ -541,14 +482,12 @@
         var gc=ch.color||'#607d8b';
         var bh=bossHp(cell.area);
         var hpPct=Math.round(bh.hp/bh.max*100);
-        html+='<div class="cell gate'+(bh.defeated?' defeated':'')+'" style="background:linear-gradient(155deg,'+gc+'cc,rgba(10,6,18,.9));border-color:'+gc+'" title="エリア'+cell.area+' '+(SOFT?'先生':'ボス')+'：'+esc(ch.name||'')+'">'
+        html+='<div class="cell gate'+(bh.defeated?' defeated':'')+'" style="background:linear-gradient(155deg,'+gc+'cc,rgba(10,6,18,.9));border-color:'+gc+'" title="エリア'+cell.area+' ボス：'+esc(ch.name||'')+'（HP '+bh.hp+'/'+bh.max+'）">'
             +'<span class="astamp">'+cell.area+'</span>'
             +(ch.img?'<img src="'+esc(ch.img)+'" alt="'+esc(ch.name||'')+'" style="border-color:'+gc+'">':'<div style="font-size:1.6rem">'+(ch.emoji||'👾')+'</div>')
             +'<span class="ttl">'+esc(ar.title||cell.area)+'</span>'
-            +'<span class="hpbar"><i style="width:'+(SOFT?(100-hpPct):hpPct)+'%"></i></span>'
-            +'<span class="hptx">'+(bh.defeated
-                ? (SOFT?'🎉 なかよし度MAX！':'🎉 討伐完了！')
-                : (SOFT?'なかよし度 '+(100-hpPct)+'%':'HP '+hpPct+'%'))+'</span>'
+            +'<span class="hpbar"><i style="width:'+hpPct+'%"></i></span>'
+            +'<span class="hptx">'+(bh.defeated?'🎉 討伐完了！':'HP '+hpPct+'%')+'</span>'
             +'</div>';
       }
       else if(cell.t==='alabel'){
@@ -595,5 +534,6 @@
   }
 })();
 </script>
+<script defer src="/mcq-site/assets/school-footer.js?v=p12-20261012-nav2"></script>
 </body>
 </html>

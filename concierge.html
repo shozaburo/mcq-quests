@@ -7,7 +7,7 @@
 <style>
 /* ============================================================
    🧭 学びのコンシェルジュ
-   公開中コース（catalog.json に入っている分）の索引を持ち、
+   全5コース320マスの索引(catalog.json)を持ち、
    「どこで何を学べるか」に答える。
    まず手元で検索してから、必要ならAI(Gemini経由)に整理させる二段構え。
    AIが使えない時も検索結果だけは必ず返す。
@@ -63,13 +63,26 @@ header p{color:var(--dim);font-size:.82rem;margin-top:4px}
 .foot a:hover{border-color:var(--gold);color:var(--gold)}
 .note{font-size:.7rem;color:var(--dim);text-align:center;margin-top:10px;line-height:1.7}
 </style>
+
+<!-- 2026-09-13 追記：不足していた canonical / OGP / favicon -->
+<link rel="canonical" href="https://re-gi.jp/mcq-site/concierge.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="みんなのAI実践塾">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://re-gi.jp/mcq-site/concierge.html">
+<meta property="og:title" content="コンシェルジュ | マンダラチャートクエスト">
+<meta property="og:image" content="https://re-gi.jp/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 <div class="wrap">
   <header>
     <span class="badge">CONCIERGE</span>
     <h1>🧭 学びのコンシェルジュ</h1>
-    <p id="lead">公開中のコースから、あなたに合うところを探します。</p>
+    <p>全5コース・320マスから、あなたに合うところを探します。</p>
   </header>
 
   <div class="chips" id="chips"></div>
@@ -215,16 +228,13 @@ header p{color:var(--dim);font-size:.82rem;margin-top:4px}
   el('q').addEventListener('keydown', function(e){
     if(e.key === 'Enter'){ ask(el('q').value); el('q').value = ''; } });
 
-  fetch('assets/catalog.json?v=2')
+  fetch('assets/catalog.json?v=20260825')
     .then(function(r){ return r.json(); })
     .then(function(j){
       CAT = j;
       var n = 0;
       j.stages.forEach(function(s){ s.areas.forEach(function(a){ n += a.masses.length; }); });
       el('note').textContent = j.stages.length + 'コース ' + n + 'マスから探します。';
-      // 見出しの数も索引に合わせる（数を手書きすると必ずズレるため）
-      var lead = el('lead');
-      if (lead) lead.textContent = '全' + j.stages.length + 'コース・' + n + 'マスから、あなたに合うところを探します。';
       say('bot', 'こんにちは。何を身につけたいですか？\n「議事録を自動で作りたい」のように、やりたいことで聞いてください。');
     })
     .catch(function(){

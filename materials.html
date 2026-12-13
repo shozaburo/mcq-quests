@@ -8,7 +8,7 @@
 <style>
 /* ============================================================
    📦 教材ぜんぶ一覧（関係者向け）
-   公開中コース（catalog.json に入っている分）の 動画／スライド／まとめ／アーカイブ を1枚に。
+   全5コース320マスの 動画／スライド／まとめ／アーカイブ を1枚に。
    ・販売代理店に「何があるか」を見せる
    ・AI講師が教材をすぐ取り出す
    トップからは目立たない位置にリンクを置く。検索エンジンには載せない。
@@ -52,11 +52,23 @@ tr:hover td{background:rgba(255,255,255,.03)}
 .areahd td{background:#20182c;font-weight:900;font-size:.78rem;color:#ffe9b3;padding:8px}
 .foot{margin-top:22px;font-size:.72rem;color:var(--dim);line-height:1.8}
 </style>
+
+<!-- 2026-09-13 追記：不足していた canonical / OGP / favicon -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="みんなのAI実践塾">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://re-gi.jp/mcq-site/materials.html">
+<meta property="og:title" content="教材ぜんぶ一覧 | マンダラチャートクエスト">
+<meta property="og:image" content="https://re-gi.jp/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 <div class="wrap">
   <h1>📦 教材ぜんぶ一覧</h1>
-  <div class="sub" id="lead">動画／スライド／まとめ（インフォグラ）／アーカイブの一覧。関係者向けページです。</div>
+  <div class="sub">全5コース・320マスの 動画／スライド／まとめ（インフォグラ）／アーカイブ。関係者向けページです。</div>
 
   <div class="sum" id="sum"></div>
 
@@ -129,7 +141,7 @@ tr:hover td{background:rgba(255,255,255,.03)}
     el('copy').textContent = '📋 表示中のリンクをコピー（'+links.length+'）';
   }
 
-  fetch('assets/catalog.json?v=3').then(function(r){return r.json();}).then(function(j){
+  fetch('assets/catalog.json?v=20260825').then(function(r){return r.json();}).then(function(j){
     CAT=j;
     var t={video:0,slide:0,info:0,mass:0};
     j.stages.forEach(function(s){
@@ -137,9 +149,6 @@ tr:hover td{background:rgba(255,255,255,.03)}
       s.areas.forEach(function(a){ a.masses.forEach(function(m){
         t.mass++; if(m.has.video)t.video++; if(m.has.slide)t.slide++; if(m.has.info)t.info++; }); });
     });
-    var lead = el('lead');
-    if (lead) lead.textContent = '全' + j.stages.length + 'コース・' + t.mass
-      + 'マスの 動画／スライド／まとめ（インフォグラ）／アーカイブ。関係者向けページです。';
     el('sum').innerHTML =
        '<div class="box"><b>'+t.mass+'</b><span>マス（全コース）</span></div>'
       +'<div class="box"><b>'+t.video+' / '+t.mass+'</b><span>🎬 動画</span></div>'
