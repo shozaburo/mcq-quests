@@ -119,7 +119,20 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;
   border-radius:999px;padding:9px 18px;font-size:.82rem;font-weight:700;text-decoration:none}
 .sub:hover{border-color:var(--gold);color:var(--gold)}
 </style>
-</head>
+
+<!-- 2026-09-13 追記：不足していた canonical / OGP / favicon -->
+<link rel="canonical" href="https://re-gi.jp/mcq-site/stages/claude64/map.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="みんなのAI実践塾">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://re-gi.jp/mcq-site/stages/claude64/map.html">
+<meta property="og:title" content="エリアマップ | みんなのAI実践塾">
+<meta property="og:image" content="https://re-gi.jp/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src='https://www.googletagmanager.com/gtag/js?id=G-DFXTNZ25D8'></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DFXTNZ25D8');</script><script src=/_cv/cv.js data-ga=G-DFXTNZ25D8 defer></script></head>
 <body>
 <div class="wrap">
   <header>
@@ -150,6 +163,30 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;
     <ol id="rankTop"></ol>
     <div class="mine" id="rankMine"></div>
   </div>
+
+  <!-- 2026-09-30 このワールドの達人（上位3人・はじめから）。マイページのGASから取る -->
+  <div class="masters" id="mastersBox" style="display:none">
+    <h3>👑 このワールドの達人<small>クリアしたマスがいちばん多い人</small></h3>
+    <div class="mp" id="mastersPod"></div>
+  </div>
+  <style>
+    .masters{margin:14px 0;padding:12px 14px 14px;border-radius:14px;border:1px solid rgba(245,166,35,.55);background:rgba(20,8,40,.72)}
+    .masters h3{margin:0 0 10px;font-size:.95rem;color:#ffd479;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+    .masters h3 small{font-size:.72rem;color:#d9ccef;font-weight:400}
+    .masters .mp{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;align-items:end}
+    .masters .mc{border-radius:12px;padding:3px;background:linear-gradient(135deg,#fff3c4,#f5a623 35%,#fff3c4 55%,#c98a12 80%,#ffe08a)}
+    .masters .mc.r2{background:linear-gradient(135deg,#f4f6fb,#b9c2d3 40%,#eef1f7 60%,#8e98ab)}
+    .masters .mc.r3{background:linear-gradient(135deg,#ffe4cc,#c9804a 40%,#ffd9b8 60%,#9a5a2a)}
+    .masters .mi{border-radius:9px;overflow:hidden;background:#231040;text-align:center}
+    .masters .mpic{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#5e35b1,#231040);position:relative}
+    .masters .mpic img{width:100%;height:100%;object-fit:cover;display:block}
+    .masters .mpic .ph{font-size:2.4rem}
+    .masters .mrk{position:absolute;top:4px;left:4px;font-size:.66rem;font-weight:900;background:rgba(0,0,0,.55);color:#ffe08a;border-radius:999px;padding:1px 7px}
+    .masters .mt{display:inline-block;margin-top:5px;font-size:.6rem;font-weight:800;color:#3a1c00;background:linear-gradient(90deg,#ffe08a,#f5c451);border-radius:999px;padding:1px 7px;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .masters .mn{display:block;color:#fff;font-weight:900;font-size:.82rem;margin-top:2px;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .masters .mcl{display:block;color:#ffd479;font-weight:900;font-size:.85rem;padding-bottom:6px}
+    .masters .mcl small{font-size:.62rem;color:#d9ccef}
+  </style>
 
   <div class="towns" id="towns"></div>
 
@@ -288,6 +325,38 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;
   }
 })();
 </script>
+<script>
+/* 2026-09-30 このワールドの達人。ログインしている人（mcq_member_token）にだけ出す。
+   マイページのGAS ?api=masters から取る（ログイン情報は付けない＝どのGoogleアカウントでも同じ） */
+(function(){
+  var MY = 'https://script.google.com/macros/s/AKfycbwcWQkVDos5Jky6GCDqZk9ZBbgIz0FqAFmTOAeigLCoPCz6yl_P84GgXbHzGXacmBhp/exec';
+  var tk = ''; try { tk = localStorage.getItem('mcq_member_token') || ''; } catch (e) {}
+  if (!tk || !window.fetch) return;
+  var gid = ((window.MCQ_CONFIG || {}).goalId) || '';
+  var key = { 'θ': 'chatgpt', 'β': 'gemini', 'γ': 'claude' }[gid];
+  if (!key) return;
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  fetch(MY + '?api=masters&token=' + encodeURIComponent(tk), { credentials: 'omit', cache: 'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (!j || !j.ok) return;
+      var w = (j.worlds || []).filter(function(x){ return x.key === key; })[0];
+      if (!w || !(w.top || []).length) return;
+      var order = w.top.slice(0, 3);
+      // 表彰台の並び：1位を左に大きく
+      document.getElementById('mastersPod').innerHTML = order.map(function(p){
+        var medal = { 1: '👑1位', 2: '🥈2位', 3: '🥉3位' }[p.rank] || (p.rank + '位');
+        return '<div class="mc r' + p.rank + '"><div class="mi"><div class="mpic"><span class="mrk">' + medal + '</span>'
+          + (p.avatarUrl ? '<img src="' + esc(p.avatarUrl) + '" alt="">' : '<span class="ph">🦊</span>') + '</div>'
+          + '<span class="mt">' + esc(p.title || '冒険者') + '</span>'
+          + '<span class="mn">' + esc(p.nick) + (/(さん|ちゃん|くん|先生|様)$/.test(p.nick || '') ? '' : 'さん') + '</span>'
+          + '<span class="mcl">' + esc(p.cells) + '<small>/' + esc(w.total) + 'マス</small></span></div></div>';
+      }).join('');
+      document.getElementById('mastersBox').style.display = 'block';
+    }).catch(function(){});
+})();
+</script>
+<script defer src="/mcq-site/assets/school-footer.js?v=p12-20261012-nav2"></script>
 <script defer src="../../assets/mandala/entry.js?v=1" data-stage="claude64" data-j61-entry-loader></script>
 </body>
 </html>
