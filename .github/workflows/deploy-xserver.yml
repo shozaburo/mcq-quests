@@ -20,7 +20,7 @@ on:
       scope:
         description: '公開範囲（通常はall、Bエリア改訂はb-area）'
         type: choice
-        options: [all, b-area]
+        options: [all, b-area, t0208]
         default: all
 
 concurrency:
@@ -78,6 +78,9 @@ jobs:
               stages/google64/data/b-area-20261118.js > /tmp/mcq-deploy-files.txt
             test -s /tmp/mcq-deploy-files.txt
             SCOPE="--files-from=/tmp/mcq-deploy-files.txt"
+          elif [ "${{ github.event.inputs.scope }}" = "t0208" ]; then
+            test -s deploy-lists/t0208.txt
+            SCOPE="--files-from=deploy-lists/t0208.txt"
           fi
           rsync -rlvz $DRY $SCOPE \
             --exclude '.git/' --exclude '.github/' --exclude '.gitignore' \
