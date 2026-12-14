@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H5 AI専門チームで制作　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=H5">クエストへ戻る</a></nav>
+<h1>H5 AI専門チームで制作　解説</h1>
+<p>Claude編64／Hエリア「AIチームで組織を動かそう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：H5 の動画（8分52秒）、スライド（16枚）、ソース原稿（H5_ソース原稿_v2（2026-12-08）／動画・スライドは v2）。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>1体の AI に全部やらせず、リサーチ・執筆・ファクトチェックなど役割を分けた AI のチームにする。受け渡しと最後の確認は、人が見る。</p>
+<h2>始める前に</h2>
+<ul>
+<li>H1（計画）を終えていること</li>
+<li>Claude Code（サブエージェントを使う場合）</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>サブエージェントは、メインの Claude が起動する、役割を分担して働く補助的なエージェント</li>
+<li>3つの担当：リサーチ担当（出典付きの要約）・執筆担当（下書き）・ファクトチェック担当（誤りの指摘・修正案）</li>
+<li>中間の成果物はファイルで受け渡し、受け渡しのところで人が中身を確かめる</li>
+<li>Project Vend 第2段階で効いたのは、手順を守らせたことと役割分担。CEO は適切に調整されている必要がある</li>
+<li>複数のサブエージェントを動かすと使う量も増える。軽い仕事は Sonnet 5.5・Haiku 5.5 に（2026年12月8日時点）</li>
+</ul>
+<h2>サブエージェントとは（2026年12月8日時点）</h2>
+<ul>
+<li>サブエージェントは、メインの Claude が起動する、役割を分担して働く補助的なエージェントです。</li>
+<li>Claude Code では、自作のサブエージェントを、プロジェクトの .claude/agents/ または自分用の ~/.claude/agents/ に Markdown ファイルで置きます。</li>
+<li>Claude に「〇〇のサブエージェントを作って」と頼んで作ることもできます。/agents を実行すると、Claude に頼むか、ファイルを直接編集するよう案内されます。</li>
+</ul>
+<h2>役割分担：3つの担当</h2>
+<ul>
+<li>リサーチ担当：入力は調べる項目と参照先。成果物は出典付きの要約、比較表。人は、出典が確かか、必要な情報がそろっているかを確かめます。</li>
+<li>執筆担当：入力は企画の目的とリサーチ担当の要約。成果物は企画書・記事の下書き。人は、目的と合っているか、読み手に伝わるかを確かめます。</li>
+<li>ファクトチェック担当：入力は執筆担当の下書き。成果物は誤りの指摘、修正案。人は、指摘が正しいか、直すかどうかを確かめます。</li>
+</ul>
+<h2>受け渡し</h2>
+<ul>
+<li>中間の成果物は、ファイルで受け渡します。リサーチ担当の要約をファイルに保存し、執筆担当がそのファイルを読み、ファクトチェック担当が下書きを確かめます。</li>
+<li>全体をまとめる統合担当を置くこともできます。</li>
+<li>受け渡しのところで、人が中身を確かめます。</li>
+</ul>
+<h2>Project Vend の教訓（公式の第2段階・2025年12月18日）</h2>
+<ul>
+<li>Project Vend は、Anthropic と Andon Labs が、Claude にオフィスの小さなお店を運営させた実験です。</li>
+<li>第2段階で効いたのは、手順を守らせたことと役割分担です。公式は「官僚的な手順は大事だと再発見した」と書いています。手順とチェックリストは、会社の記憶のような役目を果たします。</li>
+<li>グッズ担当の「Clothius」は成功した追加で、店を運営する Claudius と役割がはっきり分かれていたことが一因と公式は考えています。</li>
+<li>CEO 役の「Seymour Cash」は、あまり役に立たず、むしろ邪魔になった可能性もあります。公式の結論は「CEO は適切に調整されている必要がある」です。</li>
+<li>この教材での読み方：役割を分ける、手順を決める、最後は人が確認する。</li>
+</ul>
+<h2>人の役目と使う量</h2>
+<ul>
+<li>4D フレームワークのうち、Discernment（見極める）と Diligence（責任を持つ）が、最後の確認にあたります。最後の確認と責任は、人が持ちます。</li>
+<li>複数のサブエージェントを動かすと、使う量（トークン）も増えます。軽い仕事は Sonnet 5.5・Haiku 5.5 に任せます（2026年12月8日時点）。</li>
+</ul>
+<h2>安全のこと：Duet と Cowork の使い分け</h2>
+<ul>
+<li>旧資料の「Dispatch リスク」の説明は使いません。Dispatch は終了に向かっています。</li>
+<li>頼んだ仕事を仕上げてもらうなら Cowork、頼まなくても知らせてほしいなら Duet（リサーチプレビュー・順番待ち）。</li>
+<li>Duet は送信・支払い・署名・削除の前に、何をしようとしているかを見せて承認を待ちます。送信前に機密情報を確かめる仕組みもあります。ただし、予定したタスクを実行するときは、いつも先に聞くとは限りません。</li>
+<li>読んだメールやウェブページに AI をだます指示（プロンプト・インジェクション）が隠れていることがあるため、大事な操作は人の承認を通します。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>仕事を、リサーチ・執筆・ファクトチェックの3つの担当に分ける。</li>
+<li>サブエージェントで担当を作る（Claude に頼むか、/agents）。</li>
+<li>受け渡しはファイルで行い、各段階の成果物を見せてもらう。</li>
+<li>受け渡しのところで、人が中身を確かめる。</li>
+<li>最後の確認は人がする。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>青葉商事（架空）の新サービスの企画書を作ります。
+サブエージェントで、次の3つの担当に分けてください。
+① リサーチ担当：必要な情報を集め、出典付きで要約する
+② 執筆担当：要約をもとに、企画書の下書きを書く
+③ ファクトチェック担当：下書きの誤りや根拠の弱いところを指摘する
+受け渡しはファイルで行い、各段階の成果物を私に見せてください。
+最後の確認は私がします。
+</code></pre>
+<ul>
+<li>使う量が増えるときは、軽い仕事を Sonnet 5.5・Haiku 5.5 に任せます。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>出典が確かか、必要な情報がそろっているか（リサーチ）。</li>
+<li>目的と合っているか、読み手に伝わるか（執筆）。</li>
+<li>指摘が正しいか、直すかどうか（ファクトチェック）。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1体に全部やらせて、中身が薄くなる</td>
+<td>役割を分ける。</td>
+</tr>
+<tr>
+<td>受け渡しで情報が抜ける</td>
+<td>ファイルで渡し、人が受け渡しのところで確かめる。</td>
+</tr>
+<tr>
+<td>誤りがそのまま残る</td>
+<td>ファクトチェック担当を置く。</td>
+</tr>
+<tr>
+<td>使う量が増える</td>
+<td>軽い仕事は Sonnet 5.5・Haiku 5.5 に。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の青葉社長は、新サービスの企画書を作るとき、リサーチ・執筆・ファクトチェックの3つの担当に分けました。受け渡しはファイルで行い、各段階で中身を確かめ、最後の確認は自分でしました。</p>
+<h2>まとめ</h2>
+<p>1体に全部やらせず、リサーチ・執筆・ファクトチェックに役割を分けた AI のチームにする。受け渡しはファイルで。最後の確認と責任は人。</p>
+<p>次は H6「値決め壁打ち（価格戦略・原価分解・LTV）」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Create custom subagents（Claude Code Docs） https://code.claude.com/docs/en/sub-agents</li>
+<li>Run agents in parallel（Claude Code Docs） https://code.claude.com/docs/en/agents</li>
+<li>Project Vend: Phase two（2025-12-18） https://www.anthropic.com/research/project-vend-2</li>
+<li>The 4D Framework（Claude Academy） https://academy.claude.com/courses/ai-fluency-for-nonprofits/the-4d-framework</li>
+<li>Models overview https://platform.claude.com/docs/en/about-claude/models/overview</li>
+<li>Get started with Claude Duet https://support.claude.com/en/articles/17631495-get-started-with-claude-duet</li>
+<li>Claude Duet：安全性・プライバシー（公式記事、2026-10-23） https://claude.com/resources/articles/claude-duet-safety-privacy-and-security</li>
+<li>Assign tasks from anywhere in Claude Cowork https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork</li>
+</ul>
+<p>確認日：2026-12-08（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/H5.py）</p>
+<p><a download href="H5_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

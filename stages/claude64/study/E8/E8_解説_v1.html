@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E8 ツール横断で集約　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=E8">クエストへ戻る</a></nav>
+<h1>E8 ツール横断で集約　解説</h1>
+<p>Claude編64／Eエリア「使う道具ぜんぶとAIを繋ごう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：E8 の動画（8分33秒）、スライド（14枚）、ソース原稿（E8_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>資料（Drive など）・話し合い（チャット）・タスク（Backlog など）の複数のツールから情報を集めさせ、1枚の進み具合のレポートにまとめさせられるようになる。</p>
+<h2>始める前に</h2>
+<ul>
+<li>E1〜E7を終えていること</li>
+<li>使うツールそれぞれのコネクタがつながっていること</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>E1〜E7でつないだツールを組み合わせる、Eエリアのまとめ</li>
+<li>ツールの名前と場所を全部書き、期間（今週の分だけ）を決めて集めさせる</li>
+<li>A4 1枚、見出しは 今週できたこと・遅れていること・来週の予定・決めてほしいこと</li>
+<li>どのツールのどの情報から書いたか（出どころ）を示させ、遅れは担当者に確かめてから配る</li>
+</ul>
+<h2>Eエリアの前提：コネクタでアプリをつなぐ（2026年12月9日時点）</h2>
+<ul>
+<li>コネクタは、Claude がほかのアプリやサービスのデータを読み、そこで作業できるようにするしくみです。Customize &gt; Connectors から追加し、そのサービスにサインインして許可します。</li>
+<li>Claude が見られるのは、つないだ人がそのサービスで見られる範囲だけです。</li>
+<li>使えるコネクタは、公式のコネクタ一覧（Connectors Directory）で探せます。一覧にないサービスでも、MCP に対応していれば、カスタムコネクタとしてつなげます。</li>
+<li>Team・Enterprise プランでは、先に管理者がコネクタを有効にする必要があります。</li>
+<li>メッセージ欄の承認の設定が「Manual」なら、Claude は動く前に毎回たずねます。「Auto」では、送信などがたずねずに進むことがあります（自動の安全チェックはあります）。大事な送信をするときは、Manual にするか、そのツールを「Always ask」にしておきます。</li>
+</ul>
+<h2>集め方のポイント</h2>
+<ul>
+<li>E1〜E7でつないだツールを組み合わせる、Eエリアのまとめです。</li>
+<li>前提は、それぞれのツールのコネクタがつながっていることです。</li>
+<li>リサーチの機能は、Web とつないだツールの両方を調べられます（Web かデスクトップアプリで始めた場合）。</li>
+</ul>
+<h2>進み具合を見る（Dispatch の置き換え）</h2>
+<ul>
+<li>旧教材の Dispatch（スマホから自分のPCの Cowork を動かす）は、公式に「終了に向けて段階的に停止中・新しい人は使えない」とあります。</li>
+<li>代わりに、新しい Claude（Pro・Max・Ultra）ではスマホから頼んだタスクもクラウドで続き、机で始めたタスクの進み具合もスマホで見られます。</li>
+<li>机で始めた集約のタスクも、スマホで進み具合を見たり、質問に答えたりできます。</li>
+</ul>
+<h2>Claude Duet でも見られる</h2>
+<ul>
+<li>Claude Duet は、人にメッセージを送るように頼める Claude です（リサーチプレビュー・順番待ち。Pro・Max・Ultra プランで、日本も対象。招待は順番に届きます）。メッセージの送信・支払い・署名・削除の前には、承認を求める設計です。</li>
+<li>Duet の Tasks タブには、Duet が進めている仕事と、あなたの判断が要る仕事が並びます。終わったかどうかを決めるのは、あなただけです。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>使うツールのコネクタがつながっているか確かめる。</li>
+<li>ツールの名前と場所・期間・A4 1枚・4つの見出し・出どころ、を書いて頼む。</li>
+<li>出どころが書かれていない文は、根拠を聞き直す。</li>
+<li>「遅れていること」は担当者に確かめてから配る。</li>
+<li>「決めてほしいこと」を決めて、チームに返す。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>「通販リニューアル」プロジェクトの今週の進み具合を、次のツールから集めてください。
+・Google Drive の「通販リニューアル」フォルダの資料
+・Slack の #通販リニューアル の今週のメッセージ
+・Backlog の「通販サイト」プロジェクトの課題
+A4 1枚のレポートにしてください。
+見出しは 今週できたこと・遅れていること・来週の予定・決めてほしいこと です。
+それぞれ、どのツールのどの情報から書いたかを示してください。
+</code></pre>
+<ul>
+<li>1つのツールの情報しか入らないときは、ツールの名前を全部書き、それぞれから集めるよう頼みます。</li>
+<li>古い情報がまざるときは「今週の分だけ」と期間を書きます。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>「遅れていること」は、担当者に確かめてから配る。</li>
+<li>出どころが書かれていない文は、根拠を聞き直す。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1つのツールの情報しか入らない</td>
+<td>ツールの名前を全部書き、それぞれから集めるよう頼む。</td>
+</tr>
+<tr>
+<td>長くなる</td>
+<td>「A4 1枚、見出しは4つ」と決める。</td>
+</tr>
+<tr>
+<td>古い情報がまざる</td>
+<td>「今週の分だけ」と期間を書く。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の青葉社長は、Drive・Slack・Backlog から今週の進み具合を集めさせ、A4 1枚にまとめさせました。「決めてほしいこと」に挙がった2つをその場で決め、チームに返しました。</p>
+<h2>まとめ</h2>
+<p>複数のツールから集める → 4つの見出し → 出どころを示す → 人が確かめる。Eエリアはここまで。</p>
+<p>次は F1「CLAUDE.mdで記憶設定」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Use connectors to extend Claude's capabilities https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities</li>
+<li>Use research on Claude https://support.claude.com/en/articles/11088861-use-research-on-claude</li>
+<li>Claude Cowork and chat are one Claude https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude</li>
+<li>Assign tasks from anywhere in Claude Cowork https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork</li>
+<li>Get started with Claude Duet https://support.claude.com/en/articles/17631495-get-started-with-claude-duet</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/E8.py）</p>
+<p><a download href="E8_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

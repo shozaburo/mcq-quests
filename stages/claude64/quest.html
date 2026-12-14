@@ -20,7 +20,7 @@
 (function(){
   var a=((window.PAGE&&window.PAGE.questId)||'A1').charAt(0);
   if('ABCDEFGH'.indexOf(a)<0)a='A';
-  document.write('<script src="data/quests/'+a+'.js"><\/script>');
+  document.write('<script src="data/quests/'+a+'.js?v=1"><\/script>');
   document.write('<script src="data/missions/'+a+'.js"><\/script>');
   document.write('<script src="data/charscripts/'+a+'.js?v=1"><\/script>');
   if(a !== 'H') document.write('<script src="data/charscripts/H.js?v=1"><\/script>');

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A2 初期設定を整える　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=A2">クエストへ戻る</a></nav>
+<h1>A2 初期設定を整える　解説</h1>
+<p>Claude編64／Aエリア「Claudeと出会い、任せてみよう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：A2 の動画（9分4秒）、スライド（15枚）、ソース原稿（A2_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>安全と便利の土台として、①学習に使わせるかを自分で決める、②いつもの前提（Instructions）を書く、③モデルと考える量（effort）の選び方を知る、④PCのフォルダと「コンピューター操作」の許可を理解する、の4つを整える。</p>
+<h2>始める前に</h2>
+<ul>
+<li>A1でアプリを入れ、自分のアカウントでログインしていること</li>
+<li>設定の名前は公式ページの記載どおり。画面の並びは人によって違うことがある</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>個人向けプランでは、会話を学習に使わせるかを Settings → Privacy で自分で選べる</li>
+<li>いつも守ってほしいことは Instructions に書く（すべての会話に効く）</li>
+<li>考える量は effort で選ぶ。ふだんは各モデルの「Default」で十分</li>
+<li>コンピューター操作には削除の確認やサンドボックスが効かない。軽い仕事から試し、見られたくないアプリは許可しない</li>
+</ul>
+<h2>① 学習に使わせるか（プライバシー）</h2>
+<ul>
+<li>個人向けプラン（Free・Pro・Max・Ultra）では、会話を Claude の改善（学習）に使わせるかを自分で選べます。</li>
+<li>場所：自分の名前 → Settings（設定）→ Privacy（プライバシー）→「Help improve our AI models」のスイッチ。スマホも同じ順です。</li>
+<li>オフにすると、新しい会話は今後の学習に使われません。ただし、安全のしくみが問題ありと判断した会話は、安全の改善に使われることがあります。</li>
+<li>👍・👎 のフィードバックを送ると、その会話は保存され、改善に使われることがあります。シークレット（Incognito）の会話は、設定にかかわらず学習に使われません。</li>
+<li>Team・Enterprise（会社のプラン）は、別の規約（商用の規約）です。会社の管理者に確認します。</li>
+</ul>
+<h2>② いつもの前提を書く（Instructions for Claude）</h2>
+<ul>
+<li>Settings → Your Claude（古い画面では Account）→ Instructions に、いつも守ってほしいことを書きます。すべての会話に効きます。</li>
+<li>書く例：自分の仕事、よく使う言葉、答えの形（「結論から」「です・ます調」）。</li>
+<li>仕事ごとに前提を変えたいときは、プロジェクトの指示を使います（Free は5つまで）。</li>
+</ul>
+<h2>③ モデルと考える量（effort）</h2>
+<ul>
+<li>送信ボタンの横のメニューで、モデル・effort・thinking（考える過程）を選びます。会話の途中でも変えられ、次の返事から効きます。</li>
+<li>effort は Low・Medium・High・Extra high・Max。高いほどていねいですが、時間と利用枠を多く使います。ふだんは各モデルの「Default」で十分です。</li>
+<li>Opus 5.5 などの今のモデルは、考える過程（thinking）を切れません。考える量を減らしたいときは effort を下げます。</li>
+</ul>
+<h2>④ PCのフォルダとコンピューター操作</h2>
+<ul>
+<li>フォルダ：デスクトップアプリで、PCのフォルダへのアクセスを Claude に許可すると、そのフォルダのファイルを読む・整える・作ることができます。許可したフォルダは設定の Trusted folders に並びます。</li>
+<li>削除の確認：許可したフォルダのファイルを完全に削除する前は、ふつう Claude が確認します。ただしこの保護は「コンピューター操作」には効きません。</li>
+<li>コンピューター操作（Computer use）：Pro・Max・Ultra の macOS と Windows のデスクトップアプリで使えます。Settings → Capabilities（なければ Settings → System の This computer）の「Enable computer use」で入れたり切ったりします。Team・Enterprise はベータで、会社の管理者（Owner）がオンにしてから使えます。</li>
+<li>コンピューター操作には、確認のしくみ（サンドボックス）がありません。最初は軽い仕事から試し、銀行や医療など見られたくないアプリは許可しません。</li>
+<li>確認のしかた：メッセージ欄の許可の設定で、Auto（安全チェックを通して進める）と Manual（一つずつ聞く）を選べます。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>Settings → Privacy を開き、「Help improve our AI models」をオンにするかオフにするかを自分で決める。</li>
+<li>Settings → Your Claude（古い画面では Account）→ Instructions に、いつも守ってほしいことを書く。</li>
+<li>送信ボタンの横のメニューで、いまのモデルと effort を確かめる（ふだんは Default）。</li>
+<li>デスクトップアプリで、Claude に使わせてよいフォルダだけを許可する。</li>
+<li>コンピューター操作を使う場合は、Settings → Capabilities の「Enable computer use」を確かめ、許可の確認を Manual から始める。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>私は青葉商事（架空）の社長です。答えは結論から、です・ます調で。
+数字を出すときは、出典を一緒に書いてください。
+わからないことは、わからないと言ってください。
+</code></pre>
+<ul>
+<li>これは Instructions に書く文の例です。すべての会話に効きます。</li>
+<li>設定の場所がわからないときは、Claude に「設定の場所を一緒に確かめて」と聞きます。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>学習の設定が、自分で決めたとおり（オン／オフ）になっているか。</li>
+<li>許可したフォルダが Trusted folders に、使わせてよいものだけ並んでいるか。</li>
+<li>会社のアカウントの場合は、管理者の決まりに合っているか。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>設定の名前が見つからない</td>
+<td>新しい画面と古い画面で名前が違う（Your Claude／Account など）。</td>
+</tr>
+<tr>
+<td>Computer use の項目がない</td>
+<td>Capabilities になければ System の This computer を見る。プランも確かめる。</td>
+</tr>
+<tr>
+<td>会社のアカウントで変えられない</td>
+<td>管理者に確認する。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の青葉社長は、まず学習の設定を決め、Instructions に「結論から、です・ます調で」「数字には出典を」「わからないことはわからないと言う」と書きました。</p>
+<h2>まとめ</h2>
+<p>学習・いつもの前提・考える量・PCへの許可。最初に4つを整えると、以降のマスを安心して進められます。</p>
+<p>次は A3「PDFや画像を読ませて要約させる」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>How do I change my model improvement privacy settings? https://privacy.claude.com/en/articles/12109829</li>
+<li>Is my data used for model training? https://privacy.claude.com/en/articles/10023580</li>
+<li>Understanding Claude's personalization features https://support.claude.com/en/articles/10185728</li>
+<li>Change the model, effort, and thinking settings https://support.claude.com/en/articles/8664678</li>
+<li>Let Claude use your computer in Cowork https://support.claude.com/en/articles/14128542</li>
+<li>Use Claude Cowork safely https://support.claude.com/en/articles/13364135</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/A2.py）</p>
+<p><a download href="A2_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

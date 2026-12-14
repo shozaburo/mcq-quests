@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B6 複数文書を横断要約　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=B6">クエストへ戻る</a></nav>
+<h1>B6 複数文書を横断要約　解説</h1>
+<p>Claude編64／Bエリア「毎日の面倒作業を手放そう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：B6 の動画（6分56秒）、スライド（13枚）、ソース原稿（B6_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>議事録や報告書など複数のファイルを Claude にまとめて読ませ、「決まったこと」と「残っている課題」を時系列でまとめさせられるようになる。</p>
+<h2>始める前に</h2>
+<ul>
+<li>A3でファイルを渡して要約させたことがあること</li>
+<li>まとめたい複数の文書（議事録・報告書など）</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>渡し方は3つ：会話に直接（20ファイルまで）・フォルダを許可・プロジェクトのナレッジ</li>
+<li>「決まったこと」と「まだ決まっていない課題」の二本立てで、日付の古い順に</li>
+<li>どの議事録（ファイル名と日付）に書いてあったかも書かせる</li>
+<li>議事録に書いていないことは推測で足させない。大事な決定は元の議事録で確かめる</li>
+</ul>
+<h2>渡し方（2026年12月9日時点）</h2>
+<ul>
+<li>会話に直接渡す方法では、1つの会話に20ファイルまで、1ファイル500MBまで渡せます。</li>
+<li>フォルダを許可する方法では、デスクトップアプリで議事録のフォルダへのアクセスを許可すると、フォルダの中のファイルをまとめて読めます。</li>
+<li>プロジェクトに入れる方法では、何度も使う資料をプロジェクトのナレッジに入れておくと、そのプロジェクトのどの会話からも使えます。</li>
+<li>有料プランでは、資料が多くなると自動で検索のしくみ（RAG）に切り替わり、たくさんの資料を扱えます。</li>
+</ul>
+<h2>二本立てと時系列</h2>
+<ul>
+<li>「決まったこと」と「残っている課題」の二本立てにすると、次に何をすればいいかが見えます。</li>
+<li>「時系列で」と指定すると、いつ何が決まり、何が積み残されたかの流れを追えます。</li>
+<li>議事録どうしで食い違いがあれば、「食い違いを一覧にして」と頼みます。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>まとめたい文書を、会話に直接渡すか、フォルダを許可するか、プロジェクトに入れる。</li>
+<li>二本立て・時系列・出典（ファイル名と日付）・「推測で足さない」を書いて頼む。</li>
+<li>大事な決定を、元の議事録で確かめる。</li>
+<li>食い違いがあれば「食い違いを一覧にして」と頼む。</li>
+<li>残っている課題を、次の会議の議題にする。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>この3か月分の議事録を全部読んで、
+「決まったこと」と「まだ決まっていない課題」を、日付の古い順に表にしてください。
+それぞれ、どの議事録（ファイル名と日付）に書いてあったかも書いてください。
+議事録に書いていないことは、推測で足さないでください。
+</code></pre>
+<ul>
+<li>まとめが長いときは「課題だけ」「直近1か月だけ」と絞ります。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>大事な決定は、元の議事録で確かめる。</li>
+<li>議事録どうしの食い違いは一覧にさせ、人が判断する。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ファイルが多すぎる</td>
+<td>フォルダを許可するか、プロジェクトに入れる。</td>
+</tr>
+<tr>
+<td>まとめが長い</td>
+<td>「課題だけ」「直近1か月だけ」と絞る。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の青葉社長は、3か月分の営業会議の議事録12本をプロジェクトに入れ、「決まったこと」と「残っている課題」を時系列でまとめさせました。「値上げの時期」が3回話し合われて決まっていないことが分かり、次の会議の議題にしました。</p>
+<h2>まとめ</h2>
+<p>まとめて読ませ、決まったこと・残った課題を時系列に。出典のファイルも書かせる。</p>
+<p>次は B7「スクショを自動整理」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Upload files to Claude https://support.claude.com/en/articles/8241126-upload-files-to-claude</li>
+<li>Claude Cowork and chat are one Claude https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/B6.py）</p>
+<p><a download href="B6_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

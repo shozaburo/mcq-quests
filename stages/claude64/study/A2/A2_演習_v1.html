@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A2 初期設定を整える　演習（手を動かす課題）</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=A2">クエストへ戻る</a></nav>
+<h1>A2 初期設定を整える　演習（手を動かす課題）</h1>
+<p>Claude編64／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>クイズより、この演習を先にやってください。動画とスライドで見たことを、自分の手で一度やってみるのがいちばんの近道です。</p>
+<h2>進め方</h2>
+<ul>
+<li>基本 → 応用 → 実務 の順に進めます。</li>
+<li>各課題の「確認ポイント」をすべて満たしたら、その課題は合格です。自分で判定できるように書いてあります。</li>
+<li>本物の顧客名・個人情報・金額は入れず、ダミーか伏せ字で練習してください。</li>
+</ul>
+<h2>プランについて</h2>
+<p>①学習の設定、②Instructions、③モデルと effort の選び方は Free でもできます（Free で選べるモデルは Sonnet と Haiku）。④のコンピューター操作（Computer use）は Pro・Max・Ultra の macOS と Windows のデスクトップアプリで使えます。Team・Enterprise はベータで、会社の管理者（Owner）がオンにしてから使えます。</p>
+<p>プランの区分は A1 のソース原稿（2026年12月9日時点）によります。Free：チャット、ウェブ検索、ファイル作成、メモリ、アプリとの連携など。Pro：Free に加えて、仕事を任せる・予定を組む、Claude Code、Claude in Chrome、Opus など。料金は公式の料金ページで確かめてください。</p>
+<h2>【基本】学習の設定と Instructions を自分で決めて書く</h2>
+<ul>
+<li>目的：4つの土台のうち、①学習の設定と②いつもの前提を、自分の判断で整える。</li>
+<li>所要時間：約15分</li>
+<li>プラン：Freeでできる</li>
+</ul>
+<h3>準備するもの</h3>
+<ul>
+<li>A1でログインした Claude</li>
+<li>自分の仕事と、答えの形の好み（結論から・です・ます調など）のメモ</li>
+</ul>
+<h3>手順</h3>
+<ol>
+<li>自分の名前 → Settings → Privacy を開き、「Help improve our AI models」をオンにするかオフにするか決めて設定する。</li>
+<li>Settings → Your Claude（古い画面では Account）→ Instructions を開く。</li>
+<li>下の例を自分の会社・立場に置き換えて書き、保存する。</li>
+<li>新しい会話で「来週の会議で話す議題を3つ考えて」と送る。</li>
+<li>返事が Instructions のとおりの形（結論から・です・ます調）になっているか確かめる。</li>
+</ol>
+<h3>Claudeに渡す指示文の例</h3>
+<pre><code>私は〇〇（会社名）の〇〇（立場）です。答えは結論から、です・ます調で。
+数字を出すときは、出典を一緒に書いてください。
+わからないことは、わからないと言ってください。
+</code></pre>
+<h3>できあがりの確認ポイント（すべて「はい」なら合格）</h3>
+<ul>
+<li>[ ] 「Help improve our AI models」が、自分で決めたとおりになっている</li>
+<li>[ ] なぜそう決めたかを1行で言える</li>
+<li>[ ] Instructions に自分の会社・立場・答えの形が書いてある</li>
+<li>[ ] 新しい会話の返事が、結論から・です・ます調になっている</li>
+</ul>
+<h3>つまずいたときのヒント</h3>
+<ul>
+<li>設定の名前が見つからないときは、新しい画面と古い画面で名前が違う（Your Claude／Account）ことを思い出す。</li>
+<li>わからないときは Claude に「設定の場所を一緒に確かめて」と聞く。</li>
+</ul>
+<h2>【応用】effort を変えて、返事の違いを比べる</h2>
+<ul>
+<li>目的：モデルと effort の選び方を体で覚える。ふだんは Default で十分なことを確かめる。</li>
+<li>所要時間：約20分</li>
+<li>プラン：Freeでできる（Free で選べるモデルは Sonnet と Haiku）</li>
+</ul>
+<h3>準備するもの</h3>
+<ul>
+<li>同じ質問を2回するための、少し考えがいる質問（例：自社の来期の重点を3つ）</li>
+</ul>
+<h3>手順</h3>
+<ol>
+<li>送信ボタンの横のメニューで、いまのモデルと effort を確かめる（Default）。</li>
+<li>下の指示文を送り、返事が来るまでの時間を計る。</li>
+<li>effort を1段上げて、同じ指示文をもう一度送り、時間を計る。</li>
+<li>2つの返事の深さと、かかった時間を比べる。</li>
+<li>ふだんの仕事ではどちらを使うか決める。</li>
+</ol>
+<h3>Claudeに渡す指示文の例</h3>
+<pre><code>当社（〇〇業、従業員〇名）の来期の重点を3つ挙げ、それぞれ理由を2行で書いてください。
+</code></pre>
+<h3>できあがりの確認ポイント（すべて「はい」なら合格）</h3>
+<ul>
+<li>[ ] 2回とも、使ったモデルと effort をメモした</li>
+<li>[ ] 2回の返事にかかった時間を比べた</li>
+<li>[ ] effort を上げたときの違い（ていねいさ・時間）を自分の言葉で1行に書けた</li>
+<li>[ ] ふだん使う設定を決めた</li>
+</ul>
+<h3>つまずいたときのヒント</h3>
+<ul>
+<li>effort は高いほど時間と利用枠を多く使います。</li>
+<li>変えた設定は次の返事から効きます。</li>
+</ul>
+<h2>【実務】社内の「Claude 初期設定チェック表」を作る</h2>
+<ul>
+<li>目的：自社で Claude を使う人が、学習の設定・Instructions・effort・フォルダとコンピューター操作の許可を同じ基準で整えられるようにする。</li>
+<li>所要時間：約40分</li>
+<li>プラン：Freeでできる（コンピューター操作の項目は Pro 以上、会社のプランは管理者の設定）</li>
+</ul>
+<h3>準備するもの</h3>
+<ul>
+<li>自社で扱う情報のうち、AIに渡してよいもの・渡さないものの目安</li>
+<li>社員が使うプラン（個人向けか、Team・Enterprise か）</li>
+<li>許可してよいフォルダと、許可しないアプリ（銀行・医療など）の一覧</li>
+</ul>
+<h3>手順</h3>
+<ol>
+<li>下の指示文で、社内向けのチェック表の下書きを Claude に作らせる。</li>
+<li>下書きの設定の場所が、このマスの内容（Settings → Privacy、Your Claude／Account、Capabilities など）と合っているか、自分で確かめて直す。</li>
+<li>自社の決まり（学習の設定をどうするか、許可しないアプリ）を書き足す。</li>
+<li>社員1人に、表を見ながら設定してもらい、迷ったところを直す。</li>
+</ol>
+<h3>Claudeに渡す指示文の例</h3>
+<pre><code>社員が Claude の初期設定を整えるためのチェック表を作ってください。
+項目：
+1. 学習の設定（Settings → Privacy の「Help improve our AI models」）
+2. Instructions に書くこと（会社名・立場・答えの形）
+3. モデルと effort（ふだんは Default）
+4. フォルダの許可（許可してよいフォルダだけ）とコンピューター操作（削除の確認が効かないこと、見られたくないアプリは許可しないこと）
+各項目にチェック欄と「どこで設定するか」を付けてください。
+</code></pre>
+<h3>自分の会社に置き換えるには</h3>
+<ul>
+<li>Team・Enterprise を使う会社 → 1の項目を「管理者に確認」に変える</li>
+<li>経理・人事 → 許可しないフォルダ（給与・個人情報）を具体的に書く</li>
+<li>パソコンに不慣れな社員向け → 4の項目は「最初は使わない」とする</li>
+</ul>
+<h3>できあがりの確認ポイント（すべて「はい」なら合格）</h3>
+<ul>
+<li>[ ] 4つの項目すべてに、設定の場所とチェック欄がある</li>
+<li>[ ] 自社の学習の設定の決まりが書いてある</li>
+<li>[ ] コンピューター操作で削除の確認が効かないことが書いてある</li>
+<li>[ ] 許可しないアプリ（銀行・医療など）が自社に合わせて書いてある</li>
+<li>[ ] 社員1人がこの表だけで設定を終えられた</li>
+</ul>
+<h3>つまずいたときのヒント</h3>
+<ul>
+<li>会社のプラン（Team・Enterprise）は別の規約です。管理者の決まりを先に確かめます。</li>
+<li>Computer use の項目がないときは、Capabilities になければ System の This computer を見ます。</li>
+</ul>
+<h2>振り返り（3行で書く）</h2>
+<ol>
+<li>やってみて、いちばん時間が減った作業は何でしたか。</li>
+<li>人が確かめる必要があったのはどこでしたか。</li>
+<li>明日から自分の仕事のどこで使いますか。</li>
+</ol>
+<hr>
+<p>生成: study/render.py（spec/A2.py）</p>
+
+</main>
+</body>
+</html>

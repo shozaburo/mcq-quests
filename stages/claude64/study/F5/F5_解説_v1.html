@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F5 ★Web運営更新の体制構築　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=F5">クエストへ戻る</a></nav>
+<h1>F5 ★Web運営更新の体制構築　解説</h1>
+<p>Claude編64／Fエリア「自分のやり方をAIに覚えさせよう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：F5 の動画（8分30秒）、スライド（12枚）、ソース原稿（F5_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>自社サイトの更新を、担当者一人に頼らず組織で回すために、決まりのファイル・更新の流れ・権限・更新の記録をひとそろい Claude に作らせ、ITが得意でない人とも運用できるようにする。</p>
+<h2>始める前に</h2>
+<ul>
+<li>F1〜F4を終えていること</li>
+<li>自社サイト（更新する人と責任者が決まっていること）</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>中小企業でよくある悩みは「Web の担当者が辞めたら更新が止まる」こと。決まりを書いて残す</li>
+<li>4つをそろえる：サイト用の CLAUDE.md・3つの更新の流れ・権限の表・更新の記録の書式</li>
+<li>権限は Claude Code では allow・ask・deny（F8）、Cowork ではコネクタのツールごとの承認で決める</li>
+<li>実際に更新する人と読み合わせる。大きな作り直しは責任者が承認。パスワードは書かない</li>
+</ul>
+<h2>Fエリアの前提：Claude に「いつもの決まり」を覚えさせる場所（2026年12月9日時点）</h2>
+<ul>
+<li>CLAUDE.md は、Claude Code（デスクトップアプリの Code タブ、またはターミナル）が使うファイルです。普通の文章で書き、Claude は作業を始めるたびにこれを読みます。</li>
+<li>フォルダの直下に置いた CLAUDE.md は、そのフォルダ（プロジェクト）の決まりになります。自分だけの全体の決まりは ~/.claude/CLAUDE.md に書きます。</li>
+<li>デスクトップアプリの Code タブでは、Instructions からフォルダの CLAUDE.md を見たり直したりでき、空なら下書きを作らせることもできます。</li>
+<li>Cowork（チャットと一つになった新しい Claude）では、同じ役目を、フォルダの指示（Folder instructions）・プロジェクトの指示・設定の Your Claude にある Instructions が受け持ちます。フォルダの指示は、作業の途中で Claude が自分で書き足すこともあります。</li>
+</ul>
+<h2>体制づくりのポイント</h2>
+<ul>
+<li>中小企業でよくある悩みは「Web の担当者が辞めたら更新が止まる」ことです。決まりを書いて残すと、人に頼らずに続けられます。</li>
+<li>権限は、Claude Code では設定ファイルの allow（してよい）・ask（たずねる）・deny（しない）で決められます（F8で学びます）。Cowork では、コネクタのツールごとに承認のしかたを決められます。</li>
+<li>更新の記録を残すと、誰が見ても、いつ・なぜ変えたかを追えます。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>サイトの更新にかかわる人（更新する人・責任者）を決める。</li>
+<li>4つ（CLAUDE.md・更新の流れ・権限の表・記録の書式）を作らせる。</li>
+<li>実際に更新する人と一緒に読み合わせる。</li>
+<li>よくある更新から試し、承認する人と期限を決める。</li>
+<li>更新のたびに Claude に記録を書かせる。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>青葉商事（架空）のサイトの更新を、担当者が変わっても続けられるようにしたいです。次の4つを作ってください。
+1. サイト用の CLAUDE.md：文章のトーン、使ってよい色とフォント、使わない表現、更新のたびに確かめる項目
+2. 更新の流れ：小さい直し／中くらいの直し／大きな作り直し の3つ。それぞれ誰が何を確かめるか
+3. 権限の表：してよいこと（例：画像の差し替え）と、承認が要ること（例：本文の書き換え）、してはいけないこと
+4. 更新の記録の書式：日付・直した所・理由・直した人・確かめた人
+</code></pre>
+<ul>
+<li>決まりが細かすぎるときは、まずよくある更新だけに絞ります。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>作った決まりは、実際に更新する人と一緒に読み合わせる。</li>
+<li>大きな作り直しは、必ず責任者が承認してから公開する。</li>
+<li>サイトのパスワードなどは、決まりのファイルに書かない。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>決まりが細かすぎる</td>
+<td>まずよくある更新だけに絞る。</td>
+</tr>
+<tr>
+<td>承認が止まる</td>
+<td>承認する人と期限を決める。</td>
+</tr>
+<tr>
+<td>記録が続かない</td>
+<td>更新のたびに Claude に記録を書かせる決まりにする。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の青葉社長は、4つの書類をそろえさせ、総務のスタッフと読み合わせました。翌月から、季節のお知らせの差し替えはスタッフが Claude と進め、本文の書き換えは社長が承認する形で回り始めました。</p>
+<h2>まとめ</h2>
+<p>決まり → 3つの更新の流れ → 権限の表 → 更新の記録 → 組織で回す。</p>
+<p>次は F6「AI自己学習の仕組み化」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Claude Code Docs: How Claude remembers your project（CLAUDE.md） https://code.claude.com/docs/en/memory</li>
+<li>Claude Code Docs: Configure permissions https://code.claude.com/docs/en/permissions</li>
+<li>Get started with Claude Cowork https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/F5.py）</p>
+<p><a download href="F5_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

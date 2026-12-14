@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G4 Hooksでトリガー実行　演習（手を動かす課題）</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=G4">クエストへ戻る</a></nav>
+<h1>G4 Hooksでトリガー実行　演習（手を動かす課題）</h1>
+<p>Claude編64／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>クイズより、この演習を先にやってください。動画とスライドで見たことを、自分の手で一度やってみるのがいちばんの近道です。</p>
+<h2>進め方</h2>
+<ul>
+<li>基本 → 応用 → 実務 の順に進めます。</li>
+<li>各課題の「確認ポイント」をすべて満たしたら、その課題は合格です。自分で判定できるように書いてあります。</li>
+<li>本物の顧客名・個人情報・金額は入れず、ダミーか伏せ字で練習してください。</li>
+</ul>
+<h2>プランについて</h2>
+<p>Hooks は Claude Code の機能です。A1のプラン表では、Claude Code は Pro 以上です。</p>
+<p>プランの区分は A1 のソース原稿（2026年12月9日時点）によります。Free：チャット、ウェブ検索、ファイル作成、メモリ、アプリとの連携など。Pro：Free に加えて、仕事を任せる・予定を組む、Claude Code、Claude in Chrome、Opus など。料金は公式の料金ページで確かめてください。</p>
+<h2>【基本】練習用フォルダで、CSVが変わったら集計を動かす Hook を作る</h2>
+<ul>
+<li>目的：きっかけ→設定→読んで分かる→試す、を一度通す。</li>
+<li>所要時間：約40分</li>
+<li>プラン：Pro 以上（Claude Code）</li>
+</ul>
+<h3>準備するもの</h3>
+<ul>
+<li>練習用のプロジェクトフォルダ</li>
+<li>ダミーの 売上.csv（C1の練習用で可）</li>
+</ul>
+<h3>手順</h3>
+<ol>
+<li>Claude Code に、C1の集計（月別の合計を表にする）を 集計.py にしてもらう。</li>
+<li>集計.py の中身を読み、何をするか（どのファイルを読み、どこに書くか）を自分の言葉で1行にする。</li>
+<li>下の指示文で Hook を設定させる（設定の中身を見てから OK）。</li>
+<li>売上.csv に1行足して保存する。</li>
+<li>集計の結果のファイルが作り直されたか確かめる。</li>
+</ol>
+<h3>Claudeに渡す指示文の例</h3>
+<pre><code>このプロジェクトで、売上.csv が変わったら 集計.py を動かす Hook を設定してください。
+設定はこのプロジェクトの .claude/settings.json に、FileChanged と matcher を使って書いてください。
+書く前に、設定の中身を見せてください。
+</code></pre>
+<h3>できあがりの確認ポイント（すべて「はい」なら合格）</h3>
+<ul>
+<li>[ ] 集計.py の中身を自分の言葉で説明できた</li>
+<li>[ ] 設定がプロジェクトの .claude/settings.json に入った</li>
+<li>[ ] 売上.csv を変えると、結果のファイルが作り直された</li>
+</ul>
+<h3>つまずいたときのヒント</h3>
+<ul>
+<li>動かないときは、設定ファイルの場所と matcher のファイル名を確かめる。</li>
+<li>会話に何も出なくても、結果のファイルを見る。</li>
+</ul>
+<h2>【応用】Hook とスケジュール機能の使い分けを決める</h2>
+<ul>
+<li>目的：自分の仕事を「出来事がきっかけ」と「時刻がきっかけ」に分ける。</li>
+<li>所要時間：約20分</li>
+<li>プラン：Freeでできる（考えて整理するだけ。実際の設定は Pro 以上）</li>
+</ul>
+<h3>準備するもの</h3>
+<ul>
+<li>自分のくり返し仕事の一覧（5つほど）</li>
+</ul>
+<h3>手順</h3>
+<ol>
+<li>下の指示文で、仕事を Hooks 向き・スケジュール向き・どちらでもない に分けさせる。</li>
+<li>分け方の理由を読み、自分でも納得できるか確かめる。</li>
+</ol>
+<h3>Claudeに渡す指示文の例</h3>
+<pre><code>次の私のくり返し仕事を、「決まった出来事がきっかけ（Hooks 向き）」「決めた時刻がきっかけ（スケジュール機能向き）」「どちらでもない」に分けて、理由を1行ずつ書いてください。
+（仕事の一覧）
+</code></pre>
+<h3>できあがりの確認ポイント（すべて「はい」なら合格）</h3>
+<ul>
+<li>[ ] 5つを3つに分けられた</li>
+<li>[ ] 理由に納得できた</li>
+</ul>
+<h3>つまずいたときのヒント</h3>
+<ul>
+<li>Hooks は Claude Code の作業中に動きます。</li>
+</ul>
+<h2>【実務】自社の「ファイルが更新されたら必ずする作業」を Hook にする</h2>
+<ul>
+<li>目的：更新のたびに手でしている作業のやり忘れをなくす。</li>
+<li>所要時間：約60分</li>
+<li>プラン：Pro 以上（Claude Code）。会社のPCでは管理者の決まりを確かめる</li>
+</ul>
+<h3>準備するもの</h3>
+<ul>
+<li>更新のたびに手でしている作業（例：売上のCSVを更新したら集計し直す）</li>
+<li>その作業のフォルダ（コピーで試す）</li>
+<li>会社の管理者に、Hooks を使ってよいか確かめる</li>
+</ul>
+<h3>手順</h3>
+<ol>
+<li>作業のフォルダのコピーで、作業をスクリプトにしてもらう。</li>
+<li>スクリプトの中身を読み、担当者と一緒に何をするか確かめる。</li>
+<li>Hook を設定し、ファイルを変えて試す。</li>
+<li>1週間使い、作り直された結果を毎回確かめる。</li>
+<li>本番のフォルダに移す。</li>
+</ol>
+<h3>Claudeに渡す指示文の例</h3>
+<pre><code>このプロジェクトで、（見張るファイル）が変わったら（動かすスクリプト）を動かす Hook を設定してください。
+設定はこのプロジェクトの .claude/settings.json に、FileChanged と matcher を使って書いてください。
+書く前に、設定の中身と、スクリプトが何をするかを短く説明してください。
+</code></pre>
+<h3>自分の会社に置き換えるには</h3>
+<ul>
+<li>経理 → 経費の表が変わったら集計し直す</li>
+<li>営業 → 受注の表が変わったら週報の数字を作り直す</li>
+<li>在庫 → 在庫の表が変わったら不足の一覧を作り直す</li>
+</ul>
+<h3>できあがりの確認ポイント（すべて「はい」なら合格）</h3>
+<ul>
+<li>[ ] 管理者に確かめた</li>
+<li>[ ] スクリプトの中身を担当者と確かめた</li>
+<li>[ ] コピーで試してから本番に移した</li>
+<li>[ ] 1週間、結果を確かめた</li>
+</ul>
+<h3>つまずいたときのヒント</h3>
+<ul>
+<li>時刻で動かしたい作業は、スケジュール機能（G1・G2）を使います。</li>
+</ul>
+<h2>振り返り（3行で書く）</h2>
+<ol>
+<li>やってみて、いちばん時間が減った作業は何でしたか。</li>
+<li>人が確かめる必要があったのはどこでしたか。</li>
+<li>明日から自分の仕事のどこで使いますか。</li>
+</ol>
+<hr>
+<p>生成: study/render.py（spec/G4.py）</p>
+
+</main>
+</body>
+</html>

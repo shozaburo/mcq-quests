@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G4 Hooksでトリガー実行　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=G4">クエストへ戻る</a></nav>
+<h1>G4 Hooksでトリガー実行　解説</h1>
+<p>Claude編64／Gエリア「寝てる間もAIを走らせよう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：G4 の動画（7分58秒）、スライド（12枚）、ソース原稿（G4_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>「売上のCSVが更新されたら、集計を自動で動かす」のように、決まった出来事をきっかけに処理を自動で動かす Hook を1つ作れるようになる。</p>
+<h2>始める前に</h2>
+<ul>
+<li>C1（CSVの集計）とF8（.claude/settings.json）を終えていること</li>
+<li>Claude Code（デスクトップアプリの Code タブ、またはターミナル）</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>Hooks は、Claude Code の決まった場面で、自分で決めたコマンドなどを自動で動かす機能。AI が選ぶのではなく、必ず動く</li>
+<li>設定ファイルに書く：プロジェクトだけなら .claude/settings.json、自分の全部なら ~/.claude/settings.json</li>
+<li>ファイルが変わったときは FileChanged、見張るファイルの名前を matcher に書く</li>
+<li>何を動かすかを必ず自分で読んで分かってから設定し、試して確かめる。Claude Code の作業中に動く</li>
+</ul>
+<h2>前提：Hooks（2026年12月9日時点）</h2>
+<ul>
+<li>Hooks（フック）は、Claude Code の動きの決まった場面で、自分で決めたコマンドなどを自動で動かす機能です。AI が選ぶのではなく、必ず動くのが特長です。</li>
+<li>Hooks は設定ファイルに書きます。そのプロジェクトだけなら .claude/settings.json、自分の全部のプロジェクトなら ~/.claude/settings.json です。</li>
+<li>ファイルが変わったときに動かすには FileChanged というきっかけを使い、見張るファイルの名前を matcher に書きます。</li>
+<li>Hooks は Claude Code（デスクトップアプリの Code タブ、またはターミナル）の機能です。Claude Code の作業中に動きます。</li>
+</ul>
+<h2>設定のポイント</h2>
+<ul>
+<li>例の設定は「作業フォルダの 売上.csv が変わったら、集計.py を動かす」です。集計.py は、C1で作った集計を Claude にスクリプトにしてもらって用意します。</li>
+<li>自分で書かずに、Claude Code に「売上.csv が変わったら集計.py を動かす Hook を設定して」と頼むこともできます。</li>
+<li>スケジュール機能は「決めた時刻」がきっかけ、Hooks は「決まった出来事」がきっかけ、というちがいです。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>きっかけ（例：売上.csv が変わったとき）と、動かすもの（例：集計.py）を決める。</li>
+<li>C1の集計を Claude にスクリプト（集計.py）にしてもらう。</li>
+<li>Claude Code に Hook の設定を頼む（.claude/settings.json の FileChanged と matcher）。</li>
+<li>動かすものを自分で読んで分かってから設定する。</li>
+<li>売上.csv を少し変えて、集計が動くか結果のファイルで確かめる。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>（プロジェクトの .claude/settings.json に書く例）
+{
+  &quot;hooks&quot;: {
+    &quot;FileChanged&quot;: [
+      {
+        &quot;matcher&quot;: &quot;売上.csv&quot;,
+        &quot;hooks&quot;: [
+          { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;python3 集計.py&quot; }
+        ]
+      }
+    ]
+  }
+}
+</code></pre>
+<ul>
+<li>自分で書かずに「売上.csv が変わったら集計.py を動かす Hook を設定して」と Claude Code に頼むこともできます。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>設定したら、売上.csv を少し変えて、集計が動くか確かめる。</li>
+<li>Hooks は自分のコマンドを自動で動かすので、何を動かすかを必ず自分で読んで分かってから設定する。</li>
+<li>会社の管理者が Hooks を制限していることがある。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>動かない</td>
+<td>設定ファイルの場所と、matcher のファイル名が合っているか確かめる。</td>
+</tr>
+<tr>
+<td>何も表示されない</td>
+<td>うまく動いたときは会話に何も出ないことがある。結果のファイルを見て確かめる。</td>
+</tr>
+<tr>
+<td>Claude Code を開いていないと動かない</td>
+<td>Hooks は Claude Code の作業中に動く。時刻で動かすならスケジュール機能を使う。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の営業担当は、売上のCSVが更新されるたびに手で集計し直していました。Claude Code に Hook を設定してもらい、CSVを保存すると集計の表が自動で作り直されるようになりました。</p>
+<h2>まとめ</h2>
+<p>きっかけを決める → settings.json に Hook → 動かすものを読んで分かる → 試して確かめる。</p>
+<p>次は G5「ワークフローを一本化」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Claude Code Docs: Automate actions with hooks https://code.claude.com/docs/en/hooks-guide</li>
+<li>Claude Code Docs: Hooks reference https://code.claude.com/docs/en/hooks</li>
+<li>Claude Code Docs: Desktop application https://code.claude.com/docs/en/desktop</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/G4.py）</p>
+<p><a download href="G4_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E6 ノート・DBへ自動記録　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=E6">クエストへ戻る</a></nav>
+<h1>E6 ノート・DBへ自動記録　解説</h1>
+<p>Claude編64／Eエリア「使う道具ぜんぶとAIを繋ごう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：E6 の動画（9分35秒）、スライド（13枚）、ソース原稿（E6_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>会議の決定事項やタスクを、Notion や Google スプレッドシートに新しい行・ページとして書き込ませ、あとで探しやすく積み上げられるようになる。</p>
+<h2>始める前に</h2>
+<ul>
+<li>E3（議事録）を終えていること</li>
+<li>Google スプレッドシート または Notion</li>
+<li>記録先の表（列が決まっているもの）</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>会議のメモから決定事項とタスクを抜き出させる</li>
+<li>記録先のシート名・列の名前と順番・タグを決めて、1件1行で追加させる</li>
+<li>書き込む前に、追加する行を表で見せてもらい、担当と期限を確かめる</li>
+<li>最初は練習用の空のシートで。大事な表は書き込む前にコピーを取る</li>
+</ul>
+<h2>Eエリアの前提：コネクタでアプリをつなぐ（2026年12月9日時点）</h2>
+<ul>
+<li>コネクタは、Claude がほかのアプリやサービスのデータを読み、そこで作業できるようにするしくみです。Customize &gt; Connectors から追加し、そのサービスにサインインして許可します。</li>
+<li>Claude が見られるのは、つないだ人がそのサービスで見られる範囲だけです。</li>
+<li>使えるコネクタは、公式のコネクタ一覧（Connectors Directory）で探せます。一覧にないサービスでも、MCP に対応していれば、カスタムコネクタとしてつなげます。</li>
+<li>Team・Enterprise プランでは、先に管理者がコネクタを有効にする必要があります。</li>
+<li>メッセージ欄の承認の設定が「Manual」なら、Claude は動く前に毎回たずねます。「Auto」では、送信などがたずねずに進むことがあります（自動の安全チェックはあります）。大事な送信をするときは、Manual にするか、そのツールを「Always ask」にしておきます。</li>
+</ul>
+<h2>記録先のツール</h2>
+<ul>
+<li>Google スプレッドシート：Google のコネクタで、スプレッドシートを会話の横で直接編集できます。</li>
+<li>Notion：公式の一覧に Notion のコネクタ（Notion 社が作ったもの）があり、検索や更新ができます。</li>
+<li>OneNote のコネクタは、公式の一覧で確かめられませんでした（2026年12月9日時点）。</li>
+<li>スプレッドシートを、お客様や受講生の管理の表として使う方法もあります。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>記録先の表（シート名・列・タグ）を決める。最初は練習用の空のシートで。</li>
+<li>会議のメモを渡し、決定事項とタスクを抜き出させる。</li>
+<li>シート名・列の名前と順番・タグを書き、1件1行で追加するよう頼む。</li>
+<li>書き込む前に見せられた表で、担当と期限を確かめる。</li>
+<li>追加されたら、タグで絞りこめるか確かめる。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>今日の会議のメモ（添付）から、決定事項とタスクを抜き出してください。
+Google スプレッドシート「青葉商事（架空）_案件管理」の「タスク」シートに、1件1行で追加してください。
+列は 日付・内容・担当・期限・タグ です。タグは「MTG」と「通販リニューアル」を付けてください。
+書き込む前に、追加する行を表で見せてください。
+</code></pre>
+<ul>
+<li>列がずれるときは、列の名前と順番をはっきり書きます。</li>
+<li>タグがばらばらなときは、使うタグを決めて伝えます。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>書き込む前の表で、担当と期限を確かめる。</li>
+<li>最初は練習用の空のシートやページで試す。</li>
+<li>大事な表は、書き込む前にコピーを取っておく。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>列がずれる</td>
+<td>列の名前と順番をはっきり書く。</td>
+</tr>
+<tr>
+<td>別のシートに書かれそう</td>
+<td>シートの名前を正確に書き、書く前に見せてもらう。</td>
+</tr>
+<tr>
+<td>タグがばらばら</td>
+<td>使うタグを決めて伝える。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の青葉社長は、会議メモから決定事項とタスクを抜き出させ、案件管理のスプレッドシートに6行追加させました。タグで絞りこめるので、翌週の会議で前回のタスクをすぐ確かめられました。</p>
+<h2>まとめ</h2>
+<p>メモ → 抜き出す → 書く前に見る → 1件1行で追加 → タグで探せる。</p>
+<p>次は E7「日本企業ツール起票（kintone / Chatwork / Backlog）」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Use Google Workspace connectors https://support.claude.com/en/articles/10166901-use-google-workspace-connectors</li>
+<li>Connectors Directory（Slack・Notion・Backlog などの掲載ページ） https://claude.com/connectors</li>
+<li>Use connectors to extend Claude's capabilities https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/E6.py）</p>
+<p><a download href="E6_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

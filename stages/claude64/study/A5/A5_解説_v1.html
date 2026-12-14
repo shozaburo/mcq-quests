@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A5 デスクトップ片付け・ファイル整理　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=A5">クエストへ戻る</a></nav>
+<h1>A5 デスクトップ片付け・ファイル整理　解説</h1>
+<p>Claude編64／Aエリア「Claudeと出会い、任せてみよう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：A5 の動画（9分7秒）、スライド（14枚）、ソース原稿（A5_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>散らかったデスクトップやダウンロードフォルダを、Claude に「提案 → 確認 → 実行」の順で整理させられるようになる。</p>
+<h2>始める前に</h2>
+<ul>
+<li>A2でフォルダの許可とコンピューター操作の注意を学んでいること</li>
+<li>デスクトップアプリが入っていて、PCの電源が入り、アプリが開いていること</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>整理の主役は、フォルダへのアクセスの許可（Trusted folders に並ぶ）</li>
+<li>進め方は「提案 → 確認 → 実行」。まず案だけ出させ、まだ動かさない</li>
+<li>消す候補は一覧にさせ、人が一つずつ決める</li>
+<li>コンピューター操作は最後の手段。削除の確認もサンドボックスも効かない</li>
+</ul>
+<h2>2026年12月9日時点のしくみ</h2>
+<ul>
+<li>新しい Claude の画面では、チャットと Cowork を選ぶ必要がなく、ふつうに頼めば Claude が道具を選びます。</li>
+<li>2026年10月6日から、Pro・Max・Ultra の新しい Cowork の仕事はクラウドで動きます。</li>
+<li>PCのファイル・内蔵ブラウザ・コンピューター操作に手が届くのは、デスクトップアプリが開いているときだけです。</li>
+</ul>
+<h2>整理の主役：フォルダへのアクセスを許可する</h2>
+<ul>
+<li>デスクトップアプリで、整理したいフォルダ（例：ダウンロード）へのアクセスを Claude に許可します。Claude は、そのフォルダのファイルを読む・整える・作ることができます。許可したフォルダは設定の Trusted folders に並びます。</li>
+<li>公式の頼み方の例は「Organize my Downloads folder by file type and date（ダウンロードフォルダを種類と日付で整理して）」です。</li>
+<li>許可したフォルダのファイルを完全に削除する前は、ふつう Claude が確認します。</li>
+</ul>
+<h2>コンピューター操作は「ほかに方法がないとき」</h2>
+<ul>
+<li>コンピューター操作は、Claude が画面を見て、クリック・入力でアプリを直接動かす機能です。Claude は、つないだアプリ（コネクター）など、より正確な道具を先に使います。</li>
+<li>コンピューター操作は、許可したフォルダの外のファイルも開く・変える・消すことができます。削除の確認の保護は効きません。ほかの道具のようなサンドボックスもありません。</li>
+<li>最初は軽い仕事から。銀行や医療など見られたくないアプリは許可しません。</li>
+</ul>
+<h2>進め方：提案 → 確認 → 実行</h2>
+<ol>
+<li>案を出させる（まだ動かさない）。</li>
+<li>人が案を確かめる（大事なファイルが混ざっていないか）。</li>
+<li>「OK、この案で実行して」と頼む。</li>
+<li>消す候補は、人が一つずつ決める。</li>
+</ol>
+<h2>手順</h2>
+<ol>
+<li>デスクトップアプリを開き、整理したいフォルダ（例：ダウンロード）だけへのアクセスを許可する。</li>
+<li>「分ける案を出して。まだ動かさないで。消す候補は一覧に」と頼む。</li>
+<li>案を見て、大事なファイルが混ざっていないかを確かめ、違えば直させる。</li>
+<li>「OK、この案で実行して」と頼む。</li>
+<li>消す候補は、人が一つずつ決める。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>ダウンロードフォルダを見て、ファイルを種類と日付で分ける案を出してください。
+まだ動かさないでください。
+消してよさそうなファイルは、消さずに「候補」として一覧にしてください。
+</code></pre>
+<ul>
+<li>「まだ動かさないで」と書くと、提案だけで止まります。</li>
+<li>消す候補は「消さずに一覧に」と頼み、人が決めます。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>案に大事なファイルが混ざっていないか、実行の前に確かめる。</li>
+<li>消す候補は、人が一つずつ決める。</li>
+<li>許可したフォルダが、整理したいフォルダだけになっているか（Trusted folders）。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>スマホから頼んだのにPCのファイルに届かない</td>
+<td>PCの電源が入っていて、デスクトップアプリが開いているか確かめる。</td>
+</tr>
+<tr>
+<td>思った分け方と違う</td>
+<td>実行の前に「案」を見て直させる。</td>
+</tr>
+<tr>
+<td>大事なファイルを動かされたくない</td>
+<td>整理するフォルダだけを許可する。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の青葉社長のダウンロードフォルダには、見積書・写真・インストーラーが混ざっていました。フォルダへのアクセスを許可し、「種類と日付で分ける案」を出させてから実行。消す候補は一覧だけ作らせ、自分で選びました。</p>
+<h2>まとめ</h2>
+<p>フォルダを許可して、提案 → 確認 → 実行。コンピューター操作は最後の手段。</p>
+<p>次は A6「フォルダ構造の「型」を学ぶ」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Claude Cowork and chat are one Claude https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude</li>
+<li>Use Claude Cowork on web, desktop, and mobile https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile</li>
+<li>Get started with Claude Cowork https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork</li>
+<li>Let Claude use your computer in Cowork https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork</li>
+<li>Use Claude Cowork safely https://support.claude.com/en/articles/13364135-use-claude-cowork-safely</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/A5.py）</p>
+<p><a download href="A5_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

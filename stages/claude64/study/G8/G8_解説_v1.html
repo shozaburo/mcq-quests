@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G8 完全自動で走り切る　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=G8">クエストへ戻る</a></nav>
+<h1>G8 完全自動で走り切る　解説</h1>
+<p>Claude編64／Gエリア「寝てる間もAIを走らせよう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：G8 の動画（8分45秒）、スライド（13枚）、ソース原稿（G8_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>手順が固まっていて任せても安心な仕事を、Auto の設定で最後まで進めさせ、終わったときだけ報告を受け取れるようになる。削除や送信のような取り返しのつかない操作には、人の確認を残す。</p>
+<h2>始める前に</h2>
+<ul>
+<li>F3（スキル）とE1（Always ask の設定）を終えていること</li>
+<li>練習用のフォルダ</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>Manual はClaudeが動く前にたずね、一つずつ許可する。Auto は一つ一つたずねずに進み、動く前に自動の安全チェックが入る</li>
+<li>自動のチェックは危ない操作を見落とすこともある。送信や大事なファイルの変更は、そばで見て確かめる</li>
+<li>Auto に向くのは、手順が固まっていて結果を任せても安心な仕事</li>
+<li>送信や削除が入る仕事は、その手前で止めるか、そのツールを「Always ask」にする</li>
+<li>すべての承認を飛ばす設定は使わない</li>
+</ul>
+<h2>前提：承認の設定（Manual と Auto）（2026年12月9日時点）</h2>
+<ul>
+<li>メッセージ欄の承認の設定で、Claude がどのくらい自分で進めるかを決めます。設定は会話全体に効き、いつでも変えられます。</li>
+<li>Manual（手動で承認）：Claude は動く前にたずね、あなたが一つずつ許可します。</li>
+<li>Auto（自動で承認）：Claude は一つ一つたずねずに進みます。その代わり、動く前に自動の安全チェックが入り、危ないと判断したものは止めます。Pro・Max・Ultra・Team では、Auto が標準になりつつあります。</li>
+<li>公式は、自動のチェックは危ない操作を見落とすこともあり、メッセージの送信や大事なファイルの変更のように結果が重い仕事は、そばで見て確かめるよう勧めています。</li>
+<li>コネクタのツールを「Always ask」にしておくと、Auto でも、そのツールを使う前に Claude がたずねます。</li>
+</ul>
+<h2>「人がまったく関わらない」ではない</h2>
+<ul>
+<li>Auto でも、大事な操作の前には人の確認を残すのが、安全な使い方です。</li>
+<li>たとえば「レポートを整える所までは Auto、お客様へのメールの送信の前だけは人が確かめる」と線を引きます。</li>
+<li>すべての承認を飛ばす設定は使いません。</li>
+</ul>
+<h2>Claude Duet との関係（一言）</h2>
+<ul>
+<li>Claude Duet は、人にメッセージを送るように頼める Claude です（リサーチプレビュー・順番待ち。Pro・Max・Ultra プランで、日本も対象。招待は順番に届きます）。メッセージの送信・支払い・署名・削除の前には、承認を求める設計です。</li>
+<li>Duet も、仕事は任せたまま、メッセージの送信や支払いのような大事な操作の前だけ承認を取ります。すぐに承認できないときは、残りを終えてから承認を持ってきます。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>任せてよい仕事（手順が固まっていて、結果を任せても安心なもの）を選ぶ。</li>
+<li>送信や削除のツールは「Always ask」にするか、指示に「しないこと」を書く。</li>
+<li>承認の設定を Auto にして、「終わったら結果だけ報告」と頼む。</li>
+<li>最初は練習用のフォルダで試す。</li>
+<li>終わったら、出来上がったファイルを確かめる。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>（承認の設定を Auto にしてから）
+「週次レポート」フォルダの今週のExcelを、いつもの形（F3のスキル）に整えて、PDFにしてください。
+途中で確認は要りません。最後まで進めて、終わったら結果だけ報告してください。
+ファイルの削除と、メールやチャットへの送信はしないでください。
+</code></pre>
+<ul>
+<li>「終わったら結果だけ報告」と書くと、途中の確認を省き、終わったときに結果を受け取れます。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>終わったら、出来上がったファイルを確かめる。</li>
+<li>最初は練習用のフォルダで試す。</li>
+<li>お客様へのメールの送信の前は人が確かめる。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>途中で止まる</td>
+<td>自動のチェックが危ないと判断したか、「Always ask」のツールを使おうとした。理由を読んで判断する。</td>
+</tr>
+<tr>
+<td>思わぬ操作をしそう</td>
+<td>Manual に戻し、指示に「しないこと」を書く。</td>
+</tr>
+<tr>
+<td>会社のアカウントで Auto が出ない</td>
+<td>管理者が使えないようにしていることがある。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の経理担当は、Auto の設定で週次レポートの整形とPDF化を任せました。途中の確認なしで終わり、結果の報告だけが届きました。取引先へのメールは、これまでどおり自分で確かめて送っています。</p>
+<h2>まとめ</h2>
+<p>任せてよい仕事を選ぶ → Auto → 終わったら報告 → 送信・削除の前は人が確かめる。Gエリアはここまで。</p>
+<p>次は H1「Planモードで設計」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Claude Cowork and chat are one Claude https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude</li>
+<li>Get started with Claude Cowork https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork</li>
+<li>Use Claude Cowork safely https://support.claude.com/en/articles/13364135-use-claude-cowork-safely</li>
+<li>Get started with Claude Duet https://support.claude.com/en/articles/17631495-get-started-with-claude-duet</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/G8.py）</p>
+<p><a download href="G8_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

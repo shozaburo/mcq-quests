@@ -1085,6 +1085,7 @@
       + summary
       + arc
       + deep
+      + claudeStudyLinks()
       + '<button class="btn btn-primary" id="aWatched">見た！ <span class="pct pct-50">50%</span> → '
       + '5問クイズへ' + '</button>'
       + '<button class="btn btn-ghost" id="aSkip">'
@@ -1097,6 +1098,17 @@
     $('aSkip').onclick = function(){ bump(50); PRACTICE ? scenePractice() : sceneReport(false); };
     if(IS_GOOGLE64_B_AREA) $('slideBack').onclick = sceneVideo;
   }
+  function claudeStudyLinks(){
+    if(!IS_CLAUDE64 || !/^[A-H][1-8]$/.test(QID)) return '';
+    var base = 'study/' + QID + '/' + QID;
+    var explanation = QID === 'D6' || QID === 'H8' ? 'v2' : 'v1';
+    var exercise = QID === 'D6' ? 'v2' : 'v1';
+    return '<div>'
+      + '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + base + '_解説_' + explanation + '.html?v=1">📖 解説を読む</a>'
+      + '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + base + '_演習_' + exercise + '.html?v=1">✍ 演習を見る</a>'
+      + '</div>';
+  }
+
   /* 旧名。他所から呼ばれても動くように残す */
   function sceneArchive(){ return sceneSlide(); }
 

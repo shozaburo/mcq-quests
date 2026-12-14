@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A6 フォルダ構造の「型」を学ぶ　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=A6">クエストへ戻る</a></nav>
+<h1>A6 フォルダ構造の「型」を学ぶ　解説</h1>
+<p>Claude編64／Aエリア「Claudeと出会い、任せてみよう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：A6 の動画（10分7秒）、スライド（14枚）、ソース原稿（A6_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>AI と人が迷わず使えるフォルダの「型」（入口・作業中・保管）を決め、自分のPCに作れるようになる。</p>
+<h2>始める前に</h2>
+<ul>
+<li>A5で「提案 → 確認 → 実行」の整理を経験していること</li>
+<li>デスクトップアプリが開いていて、親になるフォルダへのアクセスを許可できること</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>型の例は 01_Inbox（入口）・02_Active（作業中）・03_Archive（保管）</li>
+<li>頭に番号を付けると並び順が固定される</li>
+<li>流れは「Inbox に入れる → Active で作業 → 終わったら Archive」</li>
+<li>使い方はメモとフォルダの指示に書いておく。置き場所が決まると AI への指示が短くなる</li>
+</ul>
+<h2>型の例：入口・作業中・保管</h2>
+<table>
+<thead>
+<tr>
+<th>フォルダ</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01_Inbox</td>
+<td>まだ整理していないものの入口（届いた資料、ダウンロード）</td>
+</tr>
+<tr>
+<td>02_Active</td>
+<td>いま作業中のもの（案件ごとにフォルダを作る）</td>
+</tr>
+<tr>
+<td>03_Archive</td>
+<td>終わったものの保管</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>頭に番号（01_、02_）を付けると、並び順が固定されます。</li>
+<li>流れは「Inbox に入れる → Active で作業 → 終わったら Archive」です。仕事の流れが、そのままフォルダの並びになります。</li>
+<li>01_Inbox はまだ整理していないものの入口、02_Active はいま作業中のもの、03_Archive は終わったものの保管です。</li>
+</ul>
+<h2>Claude に型を作らせる</h2>
+<ul>
+<li>デスクトップアプリで、親になるフォルダへのアクセスを Claude に許可すると、Claude はそこにフォルダやファイルを作れます。</li>
+<li>許可したフォルダのファイルを完全に削除する前は、ふつう Claude が確認します（公式の案内）。</li>
+</ul>
+<h2>使い方を Claude に覚えさせる</h2>
+<ul>
+<li>フォルダの指示（Folder instructions）：デスクトップで自分のPCのフォルダを選ぶと、そのフォルダ用の前提（使い方）を Cowork に渡せます。Claude が作業の中で更新することもあります。</li>
+<li>プロジェクト：関係する仕事を、ファイル・指示・メモリつきの作業場にまとめられます。</li>
+<li>全部の会話に効く前提は、Settings → Your Claude の Instructions（A2）です。</li>
+<li>CLAUDE.md は Claude Code の機能です。このマスでは Cowork のフォルダの指示と使い方メモを使います（CLAUDE.md は F1 で学びます）。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>型の親になるフォルダ（例：「〇〇_仕事」）を作り、デスクトップアプリでアクセスを許可する。</li>
+<li>01_Inbox・02_Active・03_Archive と使い方メモを作るよう頼む（今あるファイルはまだ動かさない）。</li>
+<li>使い方メモに、置き場所のルール（例：見積書は 02_Active の案件フォルダへ）を書かせる。</li>
+<li>フォルダの指示にも、同じ置き場所のルールを書く。</li>
+<li>次からは「Inbox を見て、案件ごとに Active へ分ける案を出して」と短く頼む。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>このフォルダの中に、01_Inbox・02_Active・03_Archive を作ってください。
+それぞれの役割を書いた「使い方メモ.txt」も、このフォルダの直下に作ってください。
+今あるファイルは、まだ動かさないでください。
+</code></pre>
+<ul>
+<li>「今あるファイルは、まだ動かさないで」と書き、移動は A5 と同じく案を見てから行います。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>フォルダが3つと使い方メモが、親フォルダの直下にできているか。</li>
+<li>今あったファイルが動いていないか。</li>
+<li>上の階層が3つまでになっているか。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>フォルダが増えすぎる</td>
+<td>上の階層は3つまで、と決める。</td>
+</tr>
+<tr>
+<td>AI が違う場所に置く</td>
+<td>使い方メモとフォルダの指示に、置き場所のルールを書く。</td>
+</tr>
+<tr>
+<td>古いファイルの移動が怖い</td>
+<td>まず「案」を出させ、確かめてから動かす（A5 と同じ）。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の青葉社長は、「青葉商事（架空）_仕事」フォルダを作り、その中に 01_Inbox／02_Active／03_Archive を Claude に作らせました。使い方メモには「見積書は 02_Active の案件フォルダへ」「終わった案件は月末に 03_Archive へ」と書かせました。次からは「Inbox を見て、案件ごとに Active へ分ける案を出して」と短く頼めます。</p>
+<h2>まとめ</h2>
+<p>入口・作業中・保管の型を決め、使い方を書いておく。置き場所が決まると、AI への指示が短くなります。</p>
+<p>次は A7「★LP作成（プロフィール＋自社サービス紹介）」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Claude Cowork and chat are one Claude https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude</li>
+<li>Get started with Claude Cowork https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork</li>
+<li>Understanding Claude's personalization features https://support.claude.com/en/articles/10185728</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/A6.py）</p>
+<p><a download href="A6_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>
