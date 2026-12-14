@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F6 AI自己学習の仕組み化　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=F6">クエストへ戻る</a></nav>
+<h1>F6 AI自己学習の仕組み化　解説</h1>
+<p>Claude編64／Fエリア「自分のやり方をAIに覚えさせよう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：F6 の動画（8分36秒）、スライド（12枚）、ソース原稿（F6_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>作業が終わるたびに Claude に振り返らせ、次にもっとうまくやるコツを決まりのファイルに書き足させることで、回を重ねるほど仕事が良くなる仕組みを作る。</p>
+<h2>始める前に</h2>
+<ul>
+<li>F1で CLAUDE.md（または Cowork のフォルダの指示・プロジェクトの指示）を作ったこと</li>
+<li>くり返す作業（記事・資料・集計など）</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>作業の終わりに、うまくいったこと・時間がかかったこと・次のコツ3つを振り返らせる</li>
+<li>コツを CLAUDE.md に書き足す案を見せてもらい、OK を出してから書き足す</li>
+<li>公式も、同じまちがいを2回したときなどに書き足すよう勧めている</li>
+<li>毎回振り返ることを CLAUDE.md 自体に書く。ときどき見直し、短く保つ</li>
+</ul>
+<h2>Fエリアの前提：Claude に「いつもの決まり」を覚えさせる場所（2026年12月9日時点）</h2>
+<ul>
+<li>CLAUDE.md は、Claude Code（デスクトップアプリの Code タブ、またはターミナル）が使うファイルです。普通の文章で書き、Claude は作業を始めるたびにこれを読みます。</li>
+<li>フォルダの直下に置いた CLAUDE.md は、そのフォルダ（プロジェクト）の決まりになります。自分だけの全体の決まりは ~/.claude/CLAUDE.md に書きます。</li>
+<li>デスクトップアプリの Code タブでは、Instructions からフォルダの CLAUDE.md を見たり直したりでき、空なら下書きを作らせることもできます。</li>
+<li>Cowork（チャットと一つになった新しい Claude）では、同じ役目を、フォルダの指示（Folder instructions）・プロジェクトの指示・設定の Your Claude にある Instructions が受け持ちます。フォルダの指示は、作業の途中で Claude が自分で書き足すこともあります。</li>
+</ul>
+<h2>仕組みの考え方</h2>
+<ul>
+<li>公式も、CLAUDE.md には「毎回説明し直していること」を書き、Claude が同じまちがいを2回したときなどに書き足すよう勧めています。</li>
+<li>Cowork では、フォルダの指示を Claude が作業の途中で自分で書き足すことがあります。プロジェクトのメモリーも、同じプロジェクトの次の仕事に生かされます。</li>
+<li>書き足す前に案を見せてもらうと、変な決まりが増えるのを防げます。</li>
+</ul>
+<h2>習慣にする</h2>
+<ul>
+<li>作業の終わりに毎回振り返る、と CLAUDE.md 自体に書いておくと忘れません。</li>
+<li>ときどき CLAUDE.md を見直し、古い決まりや重なっている決まりを消します。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>作業が終わったら、振り返り（うまくいったこと・時間がかかったこと・次のコツ3つ）を頼む。</li>
+<li>コツを CLAUDE.md に書き足す案を見せてもらう。</li>
+<li>コツが正しいか自分で読み、合わないものは消してから OK を出す。</li>
+<li>「作業の終わりに毎回振り返る」と CLAUDE.md に書いておく。</li>
+<li>月に1回、CLAUDE.md を見直して短く保つ。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>今回の作業を振り返ってください。
+1. うまくいったこと
+2. 時間がかかったこと、やり直したこと
+3. 次にもっとうまくやるコツを3つ
+3のコツを CLAUDE.md に書き足す案を見せてください。私が OK を出したら書き足してください。
+</code></pre>
+<ul>
+<li>コツがありきたりなときは「今回の作業で実際に起きたことから」と頼みます。</li>
+<li>ファイルが長くなるときは、月に1回まとめ直させます。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>書き足すコツが正しいか、自分で読んで判断する。</li>
+<li>ファイルが長くなりすぎると守られにくくなるので、短く保つ。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>コツがありきたり</td>
+<td>「今回の作業で実際に起きたことから」と頼む。</td>
+</tr>
+<tr>
+<td>ファイルが長くなる</td>
+<td>月に1回、まとめ直させる。</td>
+</tr>
+<tr>
+<td>合わないコツが入った</td>
+<td>OK を出す前に消す。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の広報担当は、記事を書き終えるたびに振り返らせ、コツを3つずつ CLAUDE.md に書き足しました。1か月後には、見出しの直しがほとんど要らなくなりました。</p>
+<h2>まとめ</h2>
+<p>振り返る → コツを3つ → 案を見る → 書き足す → 回を重ねて良くなる。</p>
+<p>次は F7「★AIマネジメント習得（強化版）」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Claude Code Docs: How Claude remembers your project（CLAUDE.md） https://code.claude.com/docs/en/memory</li>
+<li>Get started with Claude Cowork https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork</li>
+<li>Organize your tasks with projects in Claude Cowork https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/F6.py）</p>
+<p><a download href="F6_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

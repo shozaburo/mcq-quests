@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B8 マニュアルを壁打ち　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=B8">クエストへ戻る</a></nav>
+<h1>B8 マニュアルを壁打ち　解説</h1>
+<p>Claude編64／Bエリア「毎日の面倒作業を手放そう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：B8 の動画（7分44秒）、スライド（14枚）、ソース原稿（B8_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>分厚い業務マニュアルを Claude に読ませ、章ごとの要約をもらってから、分からない所を質問して解説してもらう「壁打ち」ができるようになる。</p>
+<h2>始める前に</h2>
+<ul>
+<li>A3でPDFを渡して要約させたことがあること</li>
+<li>壁打ちしたい業務マニュアル（PDFなど）</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>最初に「このマニュアルを読んだうえで、私の質問に順に答えて」と伝える</li>
+<li>章ごとの要約で全体の地図を先に持つ</li>
+<li>答えには「マニュアルの何ページに書いてあるか」を付けさせ、ページで確かめる</li>
+<li>「書いていないことは、書いていないと言って」と頼む</li>
+</ul>
+<h2>渡し方（2026年12月9日時点）</h2>
+<ul>
+<li>PDF は1,000ページまで渡せます。100ページ以下なら図や表も読みます。101ページ以上は文字だけです。</li>
+<li>何度も同じマニュアルで壁打ちするなら、プロジェクトに入れておきます。毎回渡し直さずに済みます。プロジェクトは Free でも使えます（5つまで）。</li>
+</ul>
+<h2>進め方</h2>
+<ol>
+<li>最初に「このマニュアルを読んだうえで、私の質問に順に答えてください」と伝える。</li>
+<li>章ごとの要約を出させる（全体の地図を先に持つ）。</li>
+<li>分からない所を質問する。「マニュアルの何ページに書いてあるか」も答えさせる。</li>
+<li>「マニュアルに書いていないことは、書いていないと言ってください」と頼む。</li>
+</ol>
+<h2>壁打ちが効く場面</h2>
+<ul>
+<li>長いマニュアルの分からない所を、自分のペースで聞きたいとき。</li>
+<li>新しく入った人の研修で、「よくある質問」を先に作るとき。</li>
+</ul>
+<h2>モデル（2026年12月9日時点）</h2>
+<ul>
+<li>迷ったら Opus 5.5 を使います。特に難しい読み解きには Fable 5.2 を使います。考える量は effort で調整します。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>マニュアルを渡す（何度も使うならプロジェクトに入れる）。</li>
+<li>最初の指示文で、順に答えること・章ごとの要約・ページ番号・書いていないことは書いていないと言うこと、を伝える。</li>
+<li>章ごとの要約で全体の地図を持つ。</li>
+<li>分からない所を質問する。</li>
+<li>答えのページをマニュアルで開いて確かめる。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>この業務マニュアルを読んだうえで、私の質問に順に答えてください。
+まず、章ごとに3行で要約してください。
+答えるときは、マニュアルの何ページに書いてあるかも書いてください。
+マニュアルに書いていないことは、書いていないと言ってください。
+</code></pre>
+<ul>
+<li>答えがマニュアルとずれるときは「マニュアルの記載だけで答えて」と言い直します。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>答えに付いたページを開いて、マニュアルの記載と合っているか確かめる。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>答えがマニュアルとずれる</td>
+<td>「マニュアルの記載だけで答えて」と言い直す。</td>
+</tr>
+<tr>
+<td>図の中身を聞いても答えない</td>
+<td>101ページ以上のPDFは図を読まない。図のあるページだけを別に渡す。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の新人は、120ページの「受発注マニュアル」をプロジェクトに入れ、章ごとの要約をもらってから「返品のときの手順は？」と質問しました。答えにページ番号が付いているので、マニュアルを開いて確かめられました。</p>
+<h2>まとめ</h2>
+<p>読ませる → 章ごとの要約 → 質問 → ページで確かめる。Bエリアはここまで。</p>
+<p>次は C1「CSVデータを分析」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Upload files to Claude https://support.claude.com/en/articles/8241126-upload-files-to-claude</li>
+<li>What are projects? https://support.claude.com/en/articles/9517075-what-are-projects</li>
+<li>How can I create and manage projects? https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects</li>
+<li>Change the model, effort, and thinking settings https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings</li>
+<li>Models overview https://platform.claude.com/docs/en/about-claude/models/overview</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/B8.py）</p>
+<p><a download href="B8_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

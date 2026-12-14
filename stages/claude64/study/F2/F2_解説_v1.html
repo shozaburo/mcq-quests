@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F2 事例をリファレンス化　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=F2">クエストへ戻る</a></nav>
+<h1>F2 事例をリファレンス化　解説</h1>
+<p>Claude編64／Fエリア「自分のやり方をAIに覚えさせよう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：F2 の動画（8分28秒）、スライド（13枚）、ソース原稿（F2_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>過去のうまくいった事例や自社の書式を references フォルダに集め、Claude がいつもそれを手本にして作るようにできる。</p>
+<h2>始める前に</h2>
+<ul>
+<li>F1で CLAUDE.md を作ったこと</li>
+<li>手本になる過去の事例（反応の良かった記事・よくできた資料など）と自社の書式</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>リファレンス化とは、手本になる事例や書式を一か所に集め、AI がいつでも参照できるようにすること</li>
+<li>references フォルダに手本を入れ、CLAUDE.md に「手本にする・同じ文は使わない」決まりを書き足す</li>
+<li>Cowork では、プロジェクトのファイルに手本を入れ、プロジェクトの指示に同じ決まりを書く</li>
+<li>同じ品質で何度も作るもの・人によってばらつくものに向く。手本の写しがないか確かめ、ときどき入れ替える</li>
+</ul>
+<h2>Fエリアの前提：Claude に「いつもの決まり」を覚えさせる場所（2026年12月9日時点）</h2>
+<ul>
+<li>CLAUDE.md は、Claude Code（デスクトップアプリの Code タブ、またはターミナル）が使うファイルです。普通の文章で書き、Claude は作業を始めるたびにこれを読みます。</li>
+<li>フォルダの直下に置いた CLAUDE.md は、そのフォルダ（プロジェクト）の決まりになります。自分だけの全体の決まりは ~/.claude/CLAUDE.md に書きます。</li>
+<li>デスクトップアプリの Code タブでは、Instructions からフォルダの CLAUDE.md を見たり直したりでき、空なら下書きを作らせることもできます。</li>
+<li>Cowork（チャットと一つになった新しい Claude）では、同じ役目を、フォルダの指示（Folder instructions）・プロジェクトの指示・設定の Your Claude にある Instructions が受け持ちます。フォルダの指示は、作業の途中で Claude が自分で書き足すこともあります。</li>
+</ul>
+<h2>リファレンス化のポイント</h2>
+<ul>
+<li>CLAUDE.md にも書いておくと、次からも「このフォルダを手本にする」決まりが自動でふまえられます。</li>
+<li>Cowork では、プロジェクトのファイルに手本を入れ、プロジェクトの指示に同じ決まりを書きます。</li>
+</ul>
+<h2>向いている場面</h2>
+<ul>
+<li>ブログ・提案書・見積書など、同じ品質で何度も作るもの。</li>
+<li>人によって仕上がりがばらつくもの。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>作業フォルダの中に references フォルダを作る。</li>
+<li>手本（良いものを5本ほど）と自社の書式を入れる。</li>
+<li>CLAUDE.md に「references を手本にする・同じ文は使わない」決まりを書き足させる（書く前に文面を見る）。</li>
+<li>次に作るとき、文体・構成・書式がそろうか確かめる。</li>
+<li>手本の文をそのまま写していないか確かめ、ときどき手本を入れ替える。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>このフォルダの中に references というフォルダを作りました。
+過去に反応の良かったブログ記事5本と、会社の資料の書式を入れてあります。
+CLAUDE.md に次の決まりを書き足してください。
+「ブログや資料を作るときは、必ず references フォルダの文体・構成・書式を手本にする。手本と同じ文は使わない。」
+書き足す前に、文面を見せてください。
+</code></pre>
+<ul>
+<li>手本が使われないときは、CLAUDE.md の決まりにフォルダの名前を正確に書きます。</li>
+<li>手本が多すぎるときは、良いものを5本ほどに絞ります。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>手本の文をそのまま写していないか確かめる。</li>
+<li>手本は古くなるので、ときどき入れ替える。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>手本が使われない</td>
+<td>CLAUDE.md の決まりに、フォルダの名前を正確に書く。</td>
+</tr>
+<tr>
+<td>手本と同じ文が出る</td>
+<td>「同じ文は使わない」と書く。</td>
+</tr>
+<tr>
+<td>手本が多すぎる</td>
+<td>良いものを5本ほどに絞る。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の広報担当は、反応の良かった記事5本を references に入れ、CLAUDE.md に決まりを書き足させました。次の記事から、見出しの付け方や長さがそろうようになりました。</p>
+<h2>まとめ</h2>
+<p>手本を集める → references → CLAUDE.md に決まり → 品質がそろう。</p>
+<p>次は F3「定型業務をスキル化」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Claude Code Docs: How Claude remembers your project（CLAUDE.md） https://code.claude.com/docs/en/memory</li>
+<li>Organize your tasks with projects in Claude Cowork https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/F2.py）</p>
+<p><a download href="F2_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

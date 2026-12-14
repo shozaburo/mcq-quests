@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C6 月次決算チェック　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=C6">クエストへ戻る</a></nav>
+<h1>C6 月次決算チェック　解説</h1>
+<p>Claude編64／Cエリア「Office仕事をAIで巻き取ろう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：C6 の動画（9分44秒）、スライド（13枚）、ソース原稿（C6_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>今月の試算表を Claude に読ませ、前月・前年同月と比べて大きく動いた科目を洗い出し、原因の候補と、仕訳ミスのおそれが高い科目を挙げさせられるようになる。</p>
+<h2>始める前に</h2>
+<ul>
+<li>ファイルを作る機能がオンであること</li>
+<li>今月・前月・前年同月の試算表（練習ではダミー）</li>
+<li>科目の名前が月ごとにそろっていること（C2の考え方）</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>今月・前月・前年同月の3つの試算表を比べさせる</li>
+<li>大きく動いた科目を表に（金額と増減率）。「10%以上」は例で、自社に合う基準に変えてよい</li>
+<li>原因の候補と、仕訳ミスのおそれが高い科目の★と理由を書かせる</li>
+<li>原因は候補。帳簿と証憑で確かめ、最後は税理士や経理の責任者が確かめる</li>
+</ul>
+<h2>Cエリアの前提：ファイルを作る機能をオンにする（2026年12月9日時点）</h2>
+<ul>
+<li>設定の Capabilities で「Code execution and file creation」（新しい設定画面では「Create and edit files」）をオンにします。</li>
+<li>Claude は自分専用の作業環境でコードを書いて動かし、Excel（.xlsx）・PowerPoint（.pptx）・Word（.docx）・PDF を作ります。できたファイルはダウンロードするか、Google Drive に保存できます。</li>
+<li>やり取りできるファイルは、1つ30MBまでです（アップロードもダウンロードも）。</li>
+<li>Excel・Word・PowerPoint・PDF 用の組み込みスキル（Anthropic のスキル）は、この機能がオンなら必要なときに自動で使われます。名前で呼ばなくてかまいません。</li>
+<li>数字はダミーか、人の名前を伏せたデータで練習します。</li>
+</ul>
+<h2>比べ方のポイント</h2>
+<ul>
+<li>「10%以上」は例です。自社に合う基準に変えてかまいません。</li>
+<li>発展：★の科目について「過去6か月の推移をグラフに」と頼むと、目で見て確かめられます。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>今月・前月・前年同月の試算表を渡す。</li>
+<li>基準（例：10%以上）・金額と増減率の表・原因の候補・★と理由・試算表にある数字だけ、を書いて頼む。</li>
+<li>★の科目から順に、帳簿と証憑で確かめる。</li>
+<li>必要なら★の科目の過去6か月の推移をグラフにさせる。</li>
+<li>決算の数字は、最後に税理士や経理の責任者が確かめる。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>添付の試算表（青葉商事（架空）、今月・前月・前年同月の3つ）を比べてください。
+1. 前月比または前年同月比で10%以上動いた科目を表にしてください（金額と増減率）。
+2. それぞれ、考えられる原因の候補を書いてください。
+3. 仕訳ミスのおそれが高いと思う科目に★を付け、理由を一言で書いてください。
+数字は試算表にあるものだけを使ってください。
+</code></pre>
+<ul>
+<li>★が多すぎるときは「★は3つまで」と頼みます。</li>
+<li>科目の名前が月ごとにちがうときは、先に科目をそろえます（C2の考え方）。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>原因は候補。帳簿と証憑（領収書や請求書）で確かめる。</li>
+<li>★は「見直す順番」の目安。</li>
+<li>決算の数字は、最後に税理士や経理の責任者が確かめる。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>科目の名前が月ごとにちがう</td>
+<td>先に科目をそろえる（C2の考え方）。</td>
+</tr>
+<tr>
+<td>★が多すぎる</td>
+<td>「★は3つまで」と頼む。</td>
+</tr>
+<tr>
+<td>グラフの期間が足りない</td>
+<td>6か月分の試算表を渡す。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の経理担当は、今月の試算表を前月・前年同月と比べさせました。「通信費」が前月の倍近くになっていて★が付き、確かめると年払いの費用を1か月で計上していたと分かりました。</p>
+<h2>まとめ</h2>
+<p>3つの試算表を比べる → 大きく動いた科目 → 原因の候補と★ → 人が証憑で確かめる。</p>
+<p>次は C7「給与計算サポート」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Create and edit files with Claude https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/C6.py）</p>
+<p><a download href="C6_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

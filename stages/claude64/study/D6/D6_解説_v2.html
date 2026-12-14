@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D6 記事にイラストをつける（ChatGPT・nanobanana使用）　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=D6">クエストへ戻る</a></nav>
+<h1>D6 記事にイラストをつける（ChatGPT・nanobanana使用）　解説</h1>
+<p>Claude編64／Dエリア「調べる・書く・発信を10倍速に」／版 v2／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：D6 の動画（8分53秒）、スライド（12枚）、ソース原稿（D6_ソース原稿_v1（2026-12-10））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>自分の記事1本を Claude に読ませ、記事に合うアイキャッチ画像のイメージを言葉にさせ（画像の指示文）、その指示文を ChatGPT またはナノバナナ（Nano Banana 3、Geminiアプリの画像モデル）の無料プランに渡してイラストを1点作り、記事に置けるようになる。</p>
+<h2>始める前に</h2>
+<ul>
+<li>イラストをつけたい自分の記事1本</li>
+<li>ChatGPT または Geminiアプリ のアカウント（無料プランで可）</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>役目を分ける：Claude は画像の指示文を書く、ChatGPT・ナノバナナ（Nano Banana 3）はイラストを作る</li>
+<li>Claude に記事の要点3つ・画像の指示文・置く場所の提案を出させる</li>
+<li>指示文は「主役・画風・色・構図・描かないもの」をそろえる。直しも具体的に頼む</li>
+<li>権利・人の写真・ロゴに気をつけ、記事に「画像はAIで作成」と書いておくと安心</li>
+</ul>
+<h2>3つの道具の役目</h2>
+<ul>
+<li>Claude：記事を読み、要点をつかみ、画像の指示文（プロンプト）を書く役です。</li>
+<li>ChatGPT・ナノバナナ（Nano Banana 3）：画像の指示文からイラストを作る役です。どちらも無料プランで画像を作れます（ナノバナナ（Nano Banana 3）は、Google の画像モデルで、Geminiアプリで使います）。</li>
+</ul>
+<h2>頼み方のポイント</h2>
+<ul>
+<li>画像の指示文は、「主役・画風・色・構図・描かないもの」をそろえると、思いどおりの絵に近づきます。</li>
+<li>直しの頼み方も具体的にします。例：「背景の物を減らし、全体を少し明るくして」。</li>
+</ul>
+<h2>無料でできること（2026年12月10日時点）</h2>
+<ul>
+<li>ChatGPT（無料プラン）：画像を作れます。作った画像を直せます。無料で作れる枚数は、公式で確かめられませんでした（2026年12月10日時点）。上限になると、いつまた使えるかが表示されます。</li>
+<li>ナノバナナ（Nano Banana 3、Geminiアプリ・Google AI プランなし）：画像を作れます（Nano Banana 3 は18歳以上）。1回の指示で最大4枚までです。1日に作れる枚数は、公式で確かめられませんでした（2026年12月10日時点）。</li>
+<li>ChatGPT の「Images with thinking」（考えてから画像を作る機能）は、Plus・Pro・Business プランです（有料）。無料の代わりに、ふつうの画像作成を使います。</li>
+<li>Google AI Studio（開発者向け）のナノバナナ系の画像モデルは、料金ページの無料枠が「なし」です。無料の代わりに、Geminiアプリを使います。</li>
+</ul>
+<h2>画像を作って記事に置く</h2>
+<ul>
+<li>Claude が書いた画像の指示文をコピーし、ChatGPT のチャットか Geminiアプリの「画像」に貼ってイラストを作ります。</li>
+<li>気になる所は具体的に頼んで直し、ダウンロードして記事の決めた場所（冒頭のアイキャッチなど）に置きます。</li>
+</ul>
+<h2>注意点（権利・人物・ロゴ・AIで作ったことの明記）</h2>
+<ul>
+<li>権利：OpenAI の利用規約は「アウトプットをお客様が所有する」、Google の利用規約は「生成したコンテンツの所有権を Google は主張しない」としています。</li>
+<li>人の写真：実在の人の顔や写真を、本人の許しなくアップロードしたり、似せて描かせたりしません。</li>
+<li>ロゴ：実在の会社やブランドのロゴ、有名なキャラクターを描かせません。</li>
+<li>AIで作ったことの明記：どちらの規約も、AIで作ったものを人が作ったものだと言うことを禁じています（Google は「だます目的で」と条件つき）。記事に「画像はAIで作成」と書いておくと安心です。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>記事を Claude に渡し、要点3つ・画像の指示文・置く場所の提案を頼む。</li>
+<li>指示文をコピーし、ChatGPT のチャットか Geminiアプリの「画像」に貼ってイラストを作る。</li>
+<li>気になる所を、どこをどう変えるか具体的に頼んで直す。</li>
+<li>ダウンロードし、記事の決めた場所に置く。</li>
+<li>権利・人の写真・ロゴを確かめ、「画像はAIで作成」と書く。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>添付の記事を読んで、この記事に合うアイキャッチ画像のイメージを言葉にしてください。
+1. 記事の要点を3つ挙げてください。
+2. その要点をもとに、画像生成AIに渡す指示文を1つ書いてください。
+   ・何を描くか（主役）
+   ・画風（例：やわらかい水彩、フラットなイラスト）
+   ・色づかいと雰囲気
+   ・構図（横長・正方形など、置く場所に合わせる）
+   ・描かないもの（実在の人物の顔、実在のロゴ、文字）
+3. 画像を記事のどこに置くか（冒頭のアイキャッチ、見出しの間など）を提案してください。
+</code></pre>
+<ul>
+<li>直しは「もっと良くして」ではなく、「背景の物を減らし、全体を少し明るくして」のように具体的に頼みます。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>実在の人の顔や写真、実在のロゴ・有名なキャラクターが入っていないか確かめる。</li>
+<li>記事に「画像はAIで作成」と書く。</li>
+<li>記事の内容と合った絵か、自分の目で確かめる。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>記事と関係のない絵になる</td>
+<td>記事の要点を3つ挙げさせ、その要点を指示文に入れさせる。</td>
+</tr>
+<tr>
+<td>無料の上限になった</td>
+<td>表示された時刻まで待つ。または、もう片方の無料の画像ツールを使う。</td>
+</tr>
+<tr>
+<td>直しが思いどおりにならない</td>
+<td>「もっと良くして」ではなく、どこをどう変えるかを具体的に頼む。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の広報担当は、自社ブログの記事1本を Claude に読ませ、アイキャッチ画像の指示文を作らせました。その指示文を Geminiアプリ（無料プラン）のナノバナナ（Nano Banana 3）に貼ってイラストを作り、背景がにぎやかだったので「背景の物を減らして」と頼んで直しました。記事の冒頭に置き、画像の下に「画像はAIで作成」と書きました。</p>
+<h2>まとめ</h2>
+<p>記事を Claude に渡す → 要点3つと画像の指示文 → ChatGPT かナノバナナ（Nano Banana 3、無料プラン）でイラスト → 具体的に直す → 記事に置き、注意点を確かめる。</p>
+<p>次は D7「★メール下書き自動作成」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>ChatGPT Free Tier FAQ https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq</li>
+<li>Images in ChatGPT https://help.openai.com/en/articles/11084440-images-in-chatgpt</li>
+<li>OpenAI Terms of Use https://openai.com/policies/row-terms-of-use/</li>
+<li>Generate &amp; edit images with Gemini Apps https://support.google.com/gemini/answer/14286560</li>
+<li>Gemini Apps limits &amp; feature availability https://support.google.com/gemini/answer/16275805</li>
+<li>Gemini Developer API pricing（Google AI Studio） https://ai.google.dev/gemini-api/docs/pricing</li>
+<li>Google Terms of Service https://policies.google.com/terms</li>
+<li>Generative AI Prohibited Use Policy https://policies.google.com/terms/generative-ai/use-policy</li>
+</ul>
+<p>確認日：2026-12-10（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/D6.py）</p>
+<p><a download href="D6_解説_v2.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

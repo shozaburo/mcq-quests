@@ -144,6 +144,11 @@
     font-weight:800;border-radius:999px;padding:10px 22px;font-size:.85rem;box-shadow:0 6px 24px rgba(0,0,0,.4);
     opacity:0;transition:opacity .25s;pointer-events:none;z-index:99;}
   .toast.on{opacity:1;}
+    .evo-badge{max-width:100%;margin:4px 0;padding:5px 9px;border:1px solid var(--gold);
+      border-radius:12px;background:#302440;color:#fff4cc;white-space:normal;
+      animation:evo-glow 1.6s ease-in-out infinite alternate;}
+    @keyframes evo-glow{to{box-shadow:0 0 10px rgba(245,197,66,.65);}}
+    @media (prefers-reduced-motion:reduce){.evo-badge{animation:none;}}
 </style>
 
 <!-- 2026-09-13 追記：不足していた canonical / OGP / favicon -->
@@ -266,14 +271,16 @@
 <script src="data/areas.js?v=8"></script>
 <script src="data/progress.js"></script>
 <script src="data/urls.js?v=43"></script>
-<script src="data/quests/A.js"></script>
-<script src="data/quests/B.js"></script>
-<script src="data/quests/C.js"></script>
-<script src="data/quests/D.js"></script>
-<script src="data/quests/E.js"></script>
-<script src="data/quests/F.js"></script>
-<script src="data/quests/G.js"></script>
-<script src="data/quests/H.js"></script>
+<script src="data/charscripts/evolve.js?v=1"></script>
+<script src="data/charscripts/evolve_logic.js?v=1"></script>
+<script src="data/quests/A.js?v=1"></script>
+<script src="data/quests/B.js?v=1"></script>
+<script src="data/quests/C.js?v=1"></script>
+<script src="data/quests/D.js?v=1"></script>
+<script src="data/quests/E.js?v=1"></script>
+<script src="data/quests/F.js?v=1"></script>
+<script src="data/quests/G.js?v=1"></script>
+<script src="data/quests/H.js?v=1"></script>
 <script>
 (function(){
   function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -356,6 +363,7 @@
       }
     });
     $('rewardGrid').innerHTML=html;
+    renderEvoBadge();
   }
   // キャッシュ表示→API更新
   try{ renderMe(JSON.parse(localStorage.getItem('mcq_me_cache')||'null')); }catch(e){}
@@ -390,20 +398,61 @@
       }).catch(function(){ btn.disabled=false; btn.textContent='🍙 サンクスを送る'; toast('⚠ 通信エラー'); });
   };
 
+  function evoMaterials(){
+    var cleared = JSON.parse(localStorage.getItem('mcq_cleared_γ') || '[]');
+    var score = localStorage.getItem('mcq_score_γ');
+    var names = (ME && Array.isArray(ME.rewards) ? ME.rewards : []).filter(Boolean)
+      .map(function(reward){ return reward.rewardName; });
+    return window.MCQ_EVOLVE.materialsNow({cleared:cleared, score:score, rewardNames:names});
+  }
+
+  function renderEvoBadge(){
+    var current = $('evoBadge');
+    if(current) current.remove();
+    try{
+      var evo = window.MCQ_EVOLVE, prompts = window.MCQ_EVOLVE_PROMPTS;
+      if(!evo || !prompts || !evo.available()) return;
+      var diff = evo.diff(evoMaterials(), evo.load(evo.KEY_SEEN));
+      if(!evo.hasNew(diff)) return;
+      var badge = document.createElement('button');
+      badge.id = 'evoBadge'; badge.type = 'button'; badge.className = 'evo-badge';
+      badge.title = prompts.common.badgeHint;
+      badge.textContent = evo.badgeText(diff, prompts.common);
+      badge.onclick = function(){ $('evolveBtn').click(); };
+      $('hudMe').after(badge);
+    }catch(e){}
+  }
+
   /* アバター進化 */
   $('evolveBtn').onclick=function(){
+    var button = this;
+    if(button.disabled) return;
     if(!API){ toast('⚠ サーバー未接続（questApiUrl未設定）'); return; }
     if(!TOKEN){ toast('⚠ マイページのリンクから入るとログインされます'); return; }
     if(!confirm('集めたお土産を素材に、アバターを進化させます。\n（1日3回まで／生成に20秒ほどかかります）')) return;
+    button.disabled = true;
     toast('🧬 進化の儀式中…（20秒ほどお待ちください）');
     var body=new URLSearchParams({action:'evolve',token:TOKEN});
     fetch(API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:body.toString()})
       .then(function(r){return r.json();})
       .then(function(j){
-        if(j&&j.ok){ toast('🎨 '+(j.message||'アバターが進化しました！'));
-          setTimeout(function(){location.reload();},1800); }
-        else toast('⚠ '+((j&&j.message)||(j&&j.error)||'進化に失敗しました'));
-      }).catch(function(){ toast('⚠ 通信エラー'); });
+        var evo = window.MCQ_EVOLVE, prompts = window.MCQ_EVOLVE_PROMPTS;
+        if(j&&j.ok){
+          try{ if(evo && evo.available()) evo.markEvolved(evoMaterials()); }catch(e){}
+          renderEvoBadge();
+          toast('🎨 '+(j.message||'アバターが進化しました！'));
+          setTimeout(function(){location.reload();},1800);
+          return;
+        }
+        button.disabled = false;
+        if(evo && prompts && evo.isLimitReply(j)){
+          var limit = evo.limitLine(prompts), t = $('toast');
+          t.textContent = limit.character + '　' + limit.text;
+          t.classList.add('on');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function(){t.classList.remove('on');},6000);
+        }else toast('⚠ '+((j&&j.message)||(j&&j.error)||'進化に失敗しました'));
+      }).catch(function(){ button.disabled = false; toast('⚠ 通信エラー'); });
   };
 
 

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F7 ★AIマネジメント習得（強化版）　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=F7">クエストへ戻る</a></nav>
+<h1>F7 ★AIマネジメント習得（強化版）　解説</h1>
+<p>Claude編64／Fエリア「自分のやり方をAIに覚えさせよう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：F7 の動画（8分19秒）、スライド（13枚）、ソース原稿（F7_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>実際の仕事で、①自分の願いを Claude に聞き出させて言葉にする ②計画を立てさせる ③自分が承認したら動かす ④節目ごとに報告させる、の流れを回し、AI に任せて承認する立場になれるようにする。</p>
+<h2>始める前に</h2>
+<ul>
+<li>F1〜F6を終えていること</li>
+<li>任せたい実際の仕事のテーマ（ぼんやりした願いでよい）</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>①願いを言葉にする：質問に1つずつ答え、本当に実現したいことを言葉にする</li>
+<li>②任せ方を決める：「まず計画を出して、承認したら動いて。迷ったら聞いて」</li>
+<li>③承認する：計画を読んで OK か直しかを決める。④節目ごとに短く報告させる</li>
+<li>承認と相性の良い機能：Claude Code の Plan モード、Cowork の Manual。人は願いと承認に集中する</li>
+</ul>
+<h2>4つの流れ</h2>
+<ul>
+<li>①願いの言葉にする：「こういう状態にしたい。やり方は任せる」と、ぼんやりした願いを言葉にします。</li>
+<li>②任せ方を決める：「まず計画を出して、私が承認したら動いて。迷ったら聞いて」と伝えます。</li>
+<li>③承認する：計画を読んで、OK か直しかを決めます。</li>
+<li>④節目ごとに報告させます。</li>
+</ul>
+<h2>承認と相性の良い機能</h2>
+<ul>
+<li>Claude Code の Plan モードは、Claude が調べて計画を書き、承認されるまでファイルを書き換えません。</li>
+<li>Cowork では、承認の設定を Manual にすると、Claude が動く前に毎回たずねます。</li>
+</ul>
+<h2>人が集中すること</h2>
+<ul>
+<li>何を実現したいか（願い）を言葉にすること。</li>
+<li>計画の承認と、最後の判断。</li>
+<li>実際の作業は AI に任せ、結果を確かめます。</li>
+</ul>
+<h2>Claude Duet との関係（一言）</h2>
+<ul>
+<li>Claude Duet は、人にメッセージを送るように頼める Claude です（リサーチプレビュー・順番待ち。Pro・Max・Ultra プランで、日本も対象。招待は順番に届きます）。メッセージの送信・支払い・署名・削除の前には、承認を求める設計です。</li>
+<li>Duet は、任せた仕事を進め、メッセージの送信などの前に承認を求めます。「任せて、大事な所だけ承認する」関係の一つの例です。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>ぼんやりした願いを伝え、質問を1つずつしてもらう。</li>
+<li>質問に答えて、本当に実現したいことを言葉にする。</li>
+<li>計画を出させ、承認するまで動かないよう伝える（Plan モードや Manual も使う）。</li>
+<li>計画を読んで OK か直しかを決める。</li>
+<li>動き出したら、節目ごとに短く報告させ、結果を確かめる。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>青葉商事（架空）の通販のお客様を増やしたいです。
+まず私に質問して、私が本当に実現したいことを言葉にするのを手伝ってください（質問は1つずつ）。
+そのあと、やることの計画を出してください。
+私が承認するまで動かないでください。迷ったら必ず聞いてください。
+動き出したら、節目ごとに短く報告してください。
+</code></pre>
+<ul>
+<li>質問がまとめて来るときは「質問は1つずつ」と書きます。</li>
+<li>報告が多すぎるときは「節目だけ、短く」と頼みます。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>何を実現したいか（願い）を自分の言葉で決める。</li>
+<li>計画の承認と、最後の判断は人が行う。</li>
+<li>実際の作業の結果を確かめる。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>質問がまとめて来る</td>
+<td>「質問は1つずつ」と書く。</td>
+</tr>
+<tr>
+<td>承認の前に動きそう</td>
+<td>「承認するまで動かない」と書き、Manual や Plan モードを使う。</td>
+</tr>
+<tr>
+<td>報告が多すぎる</td>
+<td>「節目だけ、短く」と頼む。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の青葉社長は、「通販のお客様を増やしたい」とだけ伝え、Claude の5つの質問に答えて「法人の定期注文を増やしたい」と言葉にしました。出てきた計画のうち2つを承認し、節目の報告を見ながら進めました。</p>
+<h2>まとめ</h2>
+<p>願いを言葉に → 計画 → 承認 → 実行 → 節目の報告。人は願いと承認に集中する。</p>
+<p>次は F8「ツール権限を設定」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Claude Code Docs: Permission modes https://code.claude.com/docs/en/permission-modes</li>
+<li>Get started with Claude Cowork https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork</li>
+<li>Get started with Claude Duet https://support.claude.com/en/articles/17631495-get-started-with-claude-duet</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/F7.py）</p>
+<p><a download href="F7_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

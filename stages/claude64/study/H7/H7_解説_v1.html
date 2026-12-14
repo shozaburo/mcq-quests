@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H7 疑似会社組織を構築　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=H7">クエストへ戻る</a></nav>
+<h1>H7 疑似会社組織を構築　解説</h1>
+<p>Claude編64／Hエリア「AIチームで組織を動かそう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：H7 の動画（8分16秒）、スライド（16枚）、ソース原稿（H7_ソース原稿_v2（2026-12-08）／動画・スライドは v1）。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>部署を模したフォルダーを作り、各フォルダーに役員の専門知識・口調・判断基準を書いた CLAUDE.md を置く。呼べば、その役員として答える。1人経営でも AI の役員会を持てる。最後に決めるのは自分。</p>
+<h2>始める前に</h2>
+<ul>
+<li>F1（CLAUDE.md）と H4（4つの視点）を終えていること</li>
+<li>Claude Code、または Cowork のプロジェクト</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>フォルダーを部署に見立てる（例：/CEO、/CFO、/CMO、/智慧の長老）</li>
+<li>各フォルダーの CLAUDE.md に、その役員の専門知識・口調・判断基準を具体的に書く</li>
+<li>「CMO に聞きたい」と呼ぶと、その CLAUDE.md に従って答える。/cd は会話を保ったまま作業フォルダーを移すコマンド</li>
+<li>上の階層の CLAUDE.md も一緒に読まれることがある。「完全に分かれる」とは考えない</li>
+<li>開発者でない人は、役員ごとに Cowork のプロジェクトを作り、プロジェクトの指示に役割を書く</li>
+</ul>
+<h2>フォルダーを部署にする</h2>
+<ul>
+<li>フォルダーを部署に見立てて作ります。例：/CEO、/CFO、/CMO、/智慧の長老。</li>
+</ul>
+<h2>各役員の CLAUDE.md</h2>
+<ul>
+<li>CLAUDE.md は、毎回の会話の最初に読まれる指示ファイルです。</li>
+<li>各フォルダーの CLAUDE.md に、その役員の専門知識・口調・判断基準を書きます。抽象的すぎると役がぶれるので、具体的に書きます。</li>
+<li>CEO：長期のビジョン、成長の方向。CFO：財務、費用、リスク。数字の根拠を示す。CMO：お客様の立場、伝え方。智慧の長老：中道・利他。「この決定は10年後の自分に恥じないか？」と問う。</li>
+</ul>
+<h2>呼び分け</h2>
+<ul>
+<li>「CMO に聞きたい」と呼ぶと、そのフォルダーの CLAUDE.md に従って、CMO として答えます。</li>
+<li>/cd は、会話を保ったまま、作業フォルダーを別のフォルダーに移すコマンドです。</li>
+</ul>
+<h2>注意：完全には分かれない</h2>
+<ul>
+<li>公式ドキュメントでは、作業フォルダーより上の階層にある CLAUDE.md は起動時に読まれます。下の階層（サブフォルダー）の CLAUDE.md は、そのフォルダーのファイルを読んだときに読み込まれます。</li>
+<li>つまり、フォルダーごとに CLAUDE.md を置くだけでは、上の階層の CLAUDE.md も一緒に読まれることがあります。「完全に分かれる」とは考えません。</li>
+<li>各役員の CLAUDE.md は、内容が古くならないよう、定期的に見直します。</li>
+</ul>
+<h2>開発者でない人の道：Cowork のプロジェクト</h2>
+<ul>
+<li>Cowork のプロジェクトは、関係するタスクをまとめる作業場所です。プロジェクトごとに、指示（口調・書式・ルール）・ファイル・メモリを持てます。</li>
+<li>役員ごとに Cowork のプロジェクトを作り、プロジェクトの指示に役員の役割を書けば、ターミナルを使わなくても役員ごとの相談ができます。</li>
+<li>H4 取締役会3視点議論と組み合わせると、各役員の考え方が一貫します。</li>
+</ul>
+<h2>一言：Duet の「チャンネル」</h2>
+<ul>
+<li>Claude Duet（リサーチプレビュー・順番待ち）では、話題ごとに別の「チャンネル」を始められ、チャンネルどうしは同じメモリを共有します。</li>
+<li>部署ごとに話題を分ける点で H7 のフォルダーと似ていますが、フォルダーごとに CLAUDE.md を置いて役員を演じ分ける仕組みではありません。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>部署に見立てたフォルダーを作る（/CEO、/CFO、/CMO、/智慧の長老）。</li>
+<li>各フォルダーの CLAUDE.md の下書きを、専門知識・口調・判断基準の3つに分けて作らせる。</li>
+<li>具体的に直して置く。</li>
+<li>「CMO に聞きたい」のように呼び、/cd でフォルダーを移って相談する。</li>
+<li>CLAUDE.md を定期的に見直す。最後に決めるのは自分。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>青葉商事（架空）の AI 役員会を作ります。
+/CEO /CFO /CMO /智慧の長老 のフォルダーを用意しました。
+それぞれのフォルダーに置く CLAUDE.md の下書きを、
+専門知識・口調・判断基準の3つに分けて作ってください。
+抽象的にならないよう、具体的に書いてください。
+最後に決めるのは私です。
+</code></pre>
+<ul>
+<li>呼び分けが面倒なときは、呼び方を決めておきます（「CMO に聞きたい」など）。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>役員の役割が具体的に書かれているか見る。</li>
+<li>上の階層の CLAUDE.md の内容が混ざっていないか見る。</li>
+<li>最後に決めるのは自分。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>役員の人格が混ざる</td>
+<td>フォルダーごとに CLAUDE.md を分け、役割を具体的に書く。上の階層の CLAUDE.md も読まれることがある点に注意する。</td>
+</tr>
+<tr>
+<td>知識が古くなる</td>
+<td>各役員の CLAUDE.md を定期的に見直す。</td>
+</tr>
+<tr>
+<td>呼び分けが面倒</td>
+<td>呼び方を決めておく（「CMO に聞きたい」など）。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の青葉社長は、大きな判断を相談する相手がいませんでした。/CEO・/CFO・/CMO・/智慧の長老 のフォルダーに CLAUDE.md を置き、「CFO に聞きたい」と呼んで費用の論点を確かめ、最後は自分で決めています。</p>
+<h2>まとめ</h2>
+<p>フォルダー＝部署。CLAUDE.md に専門知識・口調・判断基準。呼べばその役員として答える。分けても完全には分離しない。最後に決めるのは自分。</p>
+<p>次は H8「複数AIを並列指揮」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Commands（Claude Code Docs） https://code.claude.com/docs/en/commands</li>
+<li>How Claude remembers your project（Claude Code Docs） https://code.claude.com/docs/en/memory</li>
+<li>Organize your tasks with projects in Claude Cowork https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork</li>
+<li>Get started with Claude Duet https://support.claude.com/en/articles/17631495-get-started-with-claude-duet</li>
+</ul>
+<p>確認日：2026-12-08（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/H7.py）</p>
+<p><a download href="H7_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

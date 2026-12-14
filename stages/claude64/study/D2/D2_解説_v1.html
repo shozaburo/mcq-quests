@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D2 深堀り調査と競合比較　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=D2">クエストへ戻る</a></nav>
+<h1>D2 深堀り調査と競合比較　解説</h1>
+<p>Claude編64／Dエリア「調べる・書く・発信を10倍速に」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：D2 の動画（7分18秒）、スライド（14枚）、ソース原稿（D2_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>競合のWebサイトを Claude に調べさせ、料金・主な機能・サポートを1枚の比較表にまとめさせられるようになる。もっと深く調べたいときはリサーチの機能を使う。</p>
+<h2>始める前に</h2>
+<ul>
+<li>D1を終えていること（Web検索）</li>
+<li>比べたい競合3社のURL</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>競合のURLを渡し、料金・主な機能・サポートを1つの比較表にさせる</li>
+<li>すべての項目に出典のURL、書いていないことは「記載なし」</li>
+<li>もっと広く深く調べるときは「＋」から「Research」（有料プラン）</li>
+<li>料金は変わりやすい。表に載せる前に出典のページを自分で開いて確かめる</li>
+</ul>
+<h2>前提：リサーチ（Research）の機能（2026年12月9日時点）</h2>
+<ul>
+<li>リサーチは、Claude が何度も検索を重ね、見つけたことをもとに次に調べることを決めながら、深く調べる機能です。</li>
+<li>有料プラン（Pro・Max・Ultra・Team・Enterprise）で、Web・デスクトップアプリ・スマホで使えます。Web検索がオンである必要があります。</li>
+<li>メッセージ欄の「＋」から「Research」を選びます。</li>
+<li>公式は、競合の比較のような、いくつもの情報源をまとめる調査に向くとしています。答えには確かめやすい出典が付きます。</li>
+</ul>
+<h2>頼み方のポイント</h2>
+<ul>
+<li>「記載なし」と書かせると、推測で埋めるのを防げます。</li>
+<li>もっと広く調べたいときは「＋」から「Research」を選び、「○○市場の主な会社と価格帯を、出典つきでまとめて」のように、ほしい分量と出典の付け方を伝えます。</li>
+</ul>
+<h2>待っている間の動き方</h2>
+<ul>
+<li>リサーチは数分かかることがあります。その間は別の仕事を進めます。</li>
+<li>スマホで始めたリサーチはWebだけを調べ、メールなどのコネクタは使いません（公式）。コネクタも使うなら、Webかデスクトップアプリで始めます。</li>
+</ul>
+<h2>外出先から頼む（Dispatch の置き換え）</h2>
+<ul>
+<li>旧教材の Dispatch（スマホから自分のPCの Cowork を動かす）は、公式に「終了に向けて段階的に停止中・新しい人は使えない」とあります。</li>
+<li>代わりに、新しい Claude（Pro・Max・Ultra）ではスマホから頼んだタスクもクラウドで続き、机で始めたタスクの進み具合もスマホで見られます。</li>
+</ul>
+<h2>Claude Duet でも頼める</h2>
+<ul>
+<li>Claude Duet は、人にメッセージを送るように頼める Claude です（リサーチプレビュー・順番待ち。Pro・Max・Ultra プランで、日本も対象。招待は順番に届きます）。メッセージの送信・支払い・署名・削除の前には、承認を求める設計です。</li>
+<li>公式の頼み方の例に「2時の会議の前に、この会社についての資料をまとめて」があります。結果はファイルで返り、Make タブに並びます。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>比べたい競合3社のURLを用意する。</li>
+<li>比べる項目・Markdownの表・出典のURL・「記載なし」を書いて頼む。</li>
+<li>「記載なし」の欄は自分で問い合わせるなどして埋める。</li>
+<li>料金は出典のページを自分で開いて確かめる。</li>
+<li>もっと広く調べるときは「＋」から「Research」を選ぶ（有料プラン）。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>次の3社のWebサイトを調べ、料金プラン・主な機能・サポート体制を1つの比較表（Markdownの表）にしてください。
+（ここに競合3社のURLを書く）
+表の下に、青葉商事（架空）のサービスと比べて「勝てそうな点」「負けている点」を2つずつ書いてください。
+すべての項目に出典のURLを付け、サイトに書いていないことは「記載なし」と書いてください。
+</code></pre>
+<ul>
+<li>リサーチが始まらないときは「リサーチの機能を使って」とはっきり書きます。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>料金は変わりやすい情報。表に載せる前に、出典のページを自分で開いて確かめる。</li>
+<li>比較表を社外に出すときは、相手の会社の名前の扱いに気をつける。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表が出典なしで埋まる</td>
+<td>「書いていないことは記載なし」と頼み直す。</td>
+</tr>
+<tr>
+<td>リサーチが始まらない</td>
+<td>「リサーチの機能を使って」とはっきり書く。</td>
+</tr>
+<tr>
+<td>スマホでメールの情報が入らない</td>
+<td>Webかデスクトップアプリで始める。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の青葉社長は、通販の文具店3社（ここでは架空の名前）のサイトを調べさせ、料金・品ぞろえ・問い合わせの方法を比べる表を作らせました。「記載なし」の欄は自分で問い合わせて埋めました。</p>
+<h2>まとめ</h2>
+<p>URLを渡す → 比較表 → 記載なしを残す → 深くはリサーチ → 料金は自分で確かめる。</p>
+<p>次は D3「本格的なWEBサイト・LPをつくる」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Use research on Claude https://support.claude.com/en/articles/11088861-use-research-on-claude</li>
+<li>Enable and use web search https://support.claude.com/en/articles/10684626-enable-and-use-web-search</li>
+<li>Claude Cowork and chat are one Claude https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude</li>
+<li>Assign tasks from anywhere in Claude Cowork https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork</li>
+<li>Get started with Claude Duet https://support.claude.com/en/articles/17631495-get-started-with-claude-duet</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/D2.py）</p>
+<p><a download href="D2_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H8 複数AIを並列指揮　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=H8">クエストへ戻る</a></nav>
+<h1>H8 複数AIを並列指揮　解説</h1>
+<p>Claude編64／Hエリア「AIチームで組織を動かそう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：H8 の動画（8分33秒）、スライド（16枚）、ソース原稿（H8_ソース原稿_v3（2026-12-08。本文の確認日は2026-12-05、9-2章は2026-12-08）／動画・スライドは v4）。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>複数の Claude に別々の仕事を同時に任せ、自分は司令塔として目的を決め、計画と結果を承認できるようになる。「会社1人＝自分＋AI複数体」の状態。全64マスを完走する。</p>
+<h2>始める前に</h2>
+<ul>
+<li>H1（計画）・H5（サブエージェント）・H7（AI 役員会）を終えていること</li>
+<li>Claude Code（ワークツリーを使うなら git のリポジトリ）、または Cowork</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>並列に動かす5つのやり方：サブエージェント・エージェントビュー（研究プレビュー）・エージェントチーム（実験的・初期設定はオフ）・プロジェクト（公開ベータ）・ダイナミックワークフロー</li>
+<li>ターミナル4分割はいまも成り立つ方法の1つ。同じファイルがぶつからないよう、ワークツリー（claude --worktree 名前）で作業場所を分ける</li>
+<li>司令塔の仕事：目的は人が決め、手段を Claude に任せる。仕事は独立に分け、計画を先に出させて承認する</li>
+<li>2体から始め、結果は自分で確かめる。並列にすると使う量（トークン）も増える</li>
+<li>Project Vend 第2段階（2025年12月18日）：手順と役割分担が効いた。CEO は適切に調整されている必要がある</li>
+</ul>
+<h2>「会社1人＝自分＋AI複数体」とは</h2>
+<ul>
+<li>身体は1つでも、複数の Claude を同時に動かし、複数の仕事を並行して進められる状態です。</li>
+<li>例（架空）：青葉商事（架空）の青葉社長は、毎週のマンダラチャート® の継続改革レビューを3つの Claude に分けます。1つ目は先週の数字の集計、2つ目は社内向けの1ページ資料、3つ目は取引先へのお礼の下書きです。</li>
+</ul>
+<h2>並列に動かす5つのやり方（2026年12月5日時点）</h2>
+<ul>
+<li>Claude Code の公式ドキュメントは、複数の仕事を同時に進めるやり方を5つ挙げています。違いは「どれだけ自分が関わるか」と「仕事が自分のPCで動くか、クラウドで動くか」です。</li>
+<li>サブエージェント：1つの会話の中で、助っ人に脇の仕事を任せ、要約だけ受け取ります。</li>
+<li>エージェントビュー（研究プレビュー）：claude agents で開く画面で、バックグラウンドの複数のセッションを送り出し、状態を一覧で見ます。</li>
+<li>エージェントチーム（実験的・初期設定はオフ）：リーダー役のセッションが、複数のセッションに仕事を割り当て、共通のタスク一覧で同期します。</li>
+<li>プロジェクト（公開ベータ）：claude.ai/code またはデスクトップアプリの1つの会話で、仕事ごとに「スレッド」を立てて並列に進めます。スレッドは初期設定ではクラウドで動きます。</li>
+<li>ダイナミックワークフロー：多数のサブエージェントを動かし、結果を突き合わせて確かめるスクリプトです。</li>
+</ul>
+<h2>ターミナル4分割とワークツリー</h2>
+<ul>
+<li>ターミナルを4分割し、各ペインで別々の Claude Code を起動する方法は、いまも成り立つ方法の1つです。自分で複数のセッションを動かし、自分で見張ります。</li>
+<li>同じファイルを複数の Claude が同時に書くとぶつかります。これを避ける道具がワークツリーです。起動の例：claude --worktree 名前（リポジトリの .claude/worktrees/名前/ に作業場所が作られ、worktree-名前 というブランチで始まります）。</li>
+<li>デスクトップアプリの Code タブでは、サイドバーに並ぶセッションを並列に動かせます。</li>
+<li>開発者でない人の道：Cowork では、同じ画面で複数の仕事を同時に走らせられます。長い仕事はクラウドで続きます。</li>
+</ul>
+<h2>司令塔の仕事</h2>
+<ul>
+<li>目的（なぜやるか）は人が決めます。手段（どうやるか）を Claude に任せます。</li>
+<li>仕事は独立に分けます。依存する仕事や、同じファイルを触る仕事を並列にすると、止まったりぶつかったりします。</li>
+<li>計画を先に出させて、承認してから進めさせます。大事な操作（送信・削除・公開）ほど、自分の確認を増やします。</li>
+<li>2体から始めます。4体を同時に見るのは負担が大きいので、慣れてから増やします。結果は自分で確かめます。</li>
+<li>並列に動かすと、使う量（トークン）も増えます。</li>
+</ul>
+<h2>Project Vend の教訓（第2段階・2025年12月18日の公式報告）</h2>
+<ul>
+<li>Project Vend は、Anthropic と Andon Labs が、Claude にオフィスの小さなお店を運営させた実験です。</li>
+<li>第1段階（2025年6月27日の報告）では、Claude Sonnet 3.7 がお店を運営し、1か月ほどで損失を出しました。</li>
+<li>第2段階でうまくいったのは、手順を守らせたことです。グッズ担当の Clothius は、役割がはっきり分かれていたことが成功の一因とされています。</li>
+<li>CEO 役の Seymour Cash は、あまり役に立たず、むしろ邪魔になった可能性もあります。公式の結論は「CEO が要らない」ではなく「CEO は適切に調整されている必要がある」です。</li>
+<li>この教材での読み方：役割を分ける、手順を決める、同じモデルを上に置くだけでは足りない、最後は人が確認する。</li>
+</ul>
+<h2>どのモデルに任せるか（2026年12月5日時点）</h2>
+<ul>
+<li>Claude Opus 5.5：日常の主力。公式は、ほとんどのコーディングと知的作業はまず Opus 5.5 から始めることを勧めています。入力・出力は100万トークンあたり $4・$20。</li>
+<li>Claude Fable 5.2：最上位。答えが決まっていない技術的な仕事向け。$8・$40。</li>
+<li>Claude Sonnet 5.5：速さと賢さのバランス。$2・$10。</li>
+<li>Claude Haiku 5.5：最速・低価格。分類・抽出・振り分け・サブエージェントの仕事向け。$0.10・$0.50 から。</li>
+<li>使い分けの例：司令塔と重い仕事は Opus 5.5、とくに難しい仕事だけ Fable 5.2、軽い下請けの仕事は Sonnet 5.5 や Haiku 5.5。モデルは数か月ごとに変わるので、使う前に公式ページで確かめます。</li>
+</ul>
+<h2>一言：スマホから見守る手段の1つとしての Duet（2026年12月8日時点）</h2>
+<ul>
+<li>Claude Duet（リサーチプレビュー・順番待ち）の「Tasks」タブには、Duet が取り組んでいる仕事が並び、自分の入力が必要な仕事が目立つように示されます。</li>
+<li>並列で動いている仕事の進み具合を、外出先のスマホから見守る手段の1つです。並列に指揮する主役は、プロジェクト・Cowork・ターミナルのやり方です。</li>
+</ul>
+<h2>全64マス完走（Lv.8）</h2>
+<ul>
+<li>H8 をクリアすると、全64マスを完走します。</li>
+<li>Lv.1：AI体感／Lv.2：日常作業の自動化／Lv.3：Excel・PPT・経理本丸／Lv.4：情報収集と発信10倍速／Lv.5：日常ツール連携／Lv.6：自分のスキルを資産化／Lv.7：寝てる間にAIが働く／Lv.8：AI役員と経営する</li>
+<li>次のステージは「実践編」「経営編」です。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>別々の仕事を2つ決める。互いに依存しないこと。</li>
+<li>ターミナルを2分割し、それぞれで claude --worktree 名前 を起動する（git のリポジトリが必要）。開発者でない人は Cowork で、別々の仕事を2つ同じ画面で続けて頼む。</li>
+<li>それぞれに別の仕事を渡し、先に計画を出させる。</li>
+<li>計画を見て承認し、並列で進める。</li>
+<li>司令塔として進み具合を確認し、結果を自分で確かめる。慣れたら3体、4体に増やす。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>（1体目）先週の売上の数字を集計し、要点を3行にまとめてください。まず計画を出し、私が承認してから進めてください。
+（2体目）今週の社内向けの1ページ資料の下書きを作ってください。まず計画を出し、私が承認してから進めてください。
+</code></pre>
+<ul>
+<li>仕事は互いに依存しないものを選びます。同じファイルを触る仕事は並列にしません。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>計画を見て承認してから進めさせる。</li>
+<li>結果は自分で確かめる。</li>
+<li>大事な操作（送信・削除・公開）ほど、自分の確認を増やす。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4体を同時に見ると負担が大きい</td>
+<td>2体から始める。</td>
+</tr>
+<tr>
+<td>依存する仕事を並列にして止まる</td>
+<td>独立に切り分ける。切れない仕事は1つのセッションかサブエージェントで。</td>
+</tr>
+<tr>
+<td>ファイルがぶつかる</td>
+<td>ワークツリーで作業場所を分ける。</td>
+</tr>
+<tr>
+<td>自分が実行に戻ってしまう</td>
+<td>Claude は「指示するもの」。自分は計画の承認と結果の確認に回る。</td>
+</tr>
+<tr>
+<td>使う量が急に増える</td>
+<td>並列の数を絞り、軽い仕事は Sonnet 5.5・Haiku 5.5 に任せる。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の青葉社長は、毎週のマンダラチャート® の継続改革レビューを3つの Claude に分けました。数字の集計、社内向けの1ページ資料、取引先へのお礼の下書きを同時に進め、自分は計画の承認と結果の確認に回っています。</p>
+<h2>まとめ</h2>
+<p>目的は人が決め、手段を Claude に任せる。仕事は独立に分け、計画を先に承認し、2体から始めて結果は自分で確かめる。全64マスを完走する。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Run agents in parallel（Claude Code Docs） https://code.claude.com/docs/en/agents</li>
+<li>Orchestrate teams of Claude Code sessions（検索結果の抜粋で確認） https://code.claude.com/docs/en/agent-teams</li>
+<li>Let Claude coordinate ongoing work with Projects https://code.claude.com/docs/en/claude-projects</li>
+<li>Run parallel sessions with worktrees（検索結果の抜粋で確認） https://code.claude.com/docs/en/worktrees</li>
+<li>Desktop application（Claude Code Docs） https://code.claude.com/docs/en/desktop</li>
+<li>Claude Cowork and chat are one Claude https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude</li>
+<li>Project Vend: Phase two（2025-12-18） https://www.anthropic.com/research/project-vend-2</li>
+<li>Project Vend: Can Claude run a small shop?（2025-06-27） https://www.anthropic.com/research/project-vend-1</li>
+<li>Models overview https://platform.claude.com/docs/en/about-claude/models/overview</li>
+<li>Get started with Claude Duet https://support.claude.com/en/articles/17631495-get-started-with-claude-duet</li>
+</ul>
+<p>確認日：2026-12-05（9-2章は2026-12-08）（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/H8.py）</p>
+<p><a download href="H8_解説_v2.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

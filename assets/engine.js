@@ -20,6 +20,9 @@
   var AREA  = QID.charAt(0);
   var CH    = (window.MCQ_CHARS  || {})[AREA];
   var QUEST = (window.MCQ_QUESTS || {})[QID];
+  var IS_CLAUDE64 = CFG.goalId === 'γ' && CFG.goalName === 'Claude編';
+  var scripts = IS_CLAUDE64 && window.MCQ_CHAR_SCRIPTS;
+  var CHARS = scripts && scripts[QID];
   var URLS  = (window.MCQ_URLS   || {})[QID] || {};
   var PRACTICE = (window.MCQ_PRACTICE || {})[QID] || null;
   var API   = CFG.questApiUrl || '';
@@ -225,14 +228,16 @@
   })();
 
   /* トークンがあれば本体GASから本人情報を取得（非同期・失敗しても続行） */
+  var verifiedMemberId = "";
   function syncMe(){
     if(!API || !MEMBER.token) return;
     try{
-      fetch(API + '?action=me&token=' + encodeURIComponent(MEMBER.token))
+      return fetch(API + '?action=me&token=' + encodeURIComponent(MEMBER.token))
         .then(function(r){ return r.json(); })
         .then(function(j){
           if(!j || !j.ok || !j.member) return;
-          MEMBER.id = j.member.memberId || MEMBER.id;
+          verifiedMemberId = j.member.memberId || "";
+          MEMBER.id = verifiedMemberId || MEMBER.id;
           MEMBER.name = j.member.nick || MEMBER.name;
           MEMBER.avatarUrl = j.member.avatarUrl || '';
           try{
@@ -242,7 +247,7 @@
         }).catch(function(){});
     }catch(e){}
   }
-  syncMe();
+  var meReady = syncMe();
 
   /* ── DOM骨組み ── */
   var root = $('app');
@@ -350,7 +355,12 @@
       d.classList.toggle('on', s === n); d.classList.toggle('done', s < n);
     });
   }
-  function render(html){ $('action').innerHTML = '<div class="fade">' + html + '</div>'; window.scrollTo(0, 0); }
+  function render(html){
+    var action = $('action');
+    action.innerHTML = '<div class="fade">' + html + '</div>';
+    if(CHARS) action.parentElement.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
 
   /* 到達済みの最大% */
   var achieved = 0;
@@ -805,7 +815,7 @@
     }
 
     setStep(1);
-    say(L.intro);
+    say(scriptLine(CHARS, 'intro', L.intro));
     var op = CH.openingVideo
       ? '<a class="btn btn-ghost" href="' + esc(CH.openingVideo) + '" target="_blank" rel="noopener">🎬 サイドストーリー（見なくてもOK）</a>' : '';
     render(routeHtml()
@@ -1075,6 +1085,7 @@
       + summary
       + arc
       + deep
+      + claudeStudyLinks()
       + '<button class="btn btn-primary" id="aWatched">見た！ <span class="pct pct-50">50%</span> → '
       + '5問クイズへ' + '</button>'
       + '<button class="btn btn-ghost" id="aSkip">'
@@ -1082,11 +1093,22 @@
       + (IS_GOOGLE64_B_AREA ? '<button class="btn btn-ghost" id="slideBack">動画へ戻る</button>' : ''));
     $('aWatched').onclick = function(){
       bump(50);
-      answered = 0; ORDER = null; MISSED = []; sceneQuiz(0);
+      answered = 0; ORDER = null; MISSED = []; startQuizFlow();
     };
     $('aSkip').onclick = function(){ bump(50); PRACTICE ? scenePractice() : sceneReport(false); };
     if(IS_GOOGLE64_B_AREA) $('slideBack').onclick = sceneVideo;
   }
+  function claudeStudyLinks(){
+    if(!IS_CLAUDE64 || !/^[A-H][1-8]$/.test(QID)) return '';
+    var base = 'study/' + QID + '/' + QID;
+    var explanation = QID === 'D6' || QID === 'H8' ? 'v2' : 'v1';
+    var exercise = QID === 'D6' ? 'v2' : 'v1';
+    return '<div>'
+      + '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + base + '_解説_' + explanation + '.html?v=1">📖 解説を読む</a>'
+      + '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + base + '_演習_' + exercise + '.html?v=1">✍ 演習を見る</a>'
+      + '</div>';
+  }
+
   /* 旧名。他所から呼ばれても動くように残す */
   function sceneArchive(){ return sceneSlide(); }
 
@@ -1229,6 +1251,62 @@
   var ORDER = null;   // null = 全問。配列 = その番号だけ出す
   function quizOrder(){ return ORDER || QUEST.quiz.map(function(_, i){ return i; }); }
   var KANJI = '一二三四五六七八九十';
+  function scriptLine(script, key, fallback){
+    return script && typeof script[key] === 'string' && script[key] ? script[key] : fallback;
+  }
+
+  function validDiagnosis(d){
+    if(!d || !Array.isArray(d.questions) || d.questions.length !== 3 ||
+       !Array.isArray(d.bands) || d.bands.length !== 3) return false;
+    return d.questions.every(function(q){
+      return q && typeof q.q === 'string' && Array.isArray(q.choices) && q.choices.length === 3 &&
+        q.choices.every(function(c, i){ return c && typeof c.t === 'string' && c.pt === i; });
+    }) && d.bands.every(function(b, i){
+      return b && b.min === [0, 3, 5][i] && b.max === [2, 4, 6][i] &&
+        ['level', 'start', 'say'].every(function(k){ return typeof b[k] === 'string'; });
+    });
+  }
+
+  function startQuizFlow(){
+    try{
+      var diagnosis = CHARS && CHARS.diagnosis;
+      if(validDiagnosis(diagnosis)){
+        setStep(3);
+        showStage(true);
+        say(scriptLine(CHARS, 'quizIntro', ''));
+        render('<button class="btn btn-primary" id="beginDiagnosis">診断に答える</button>'
+          + '<button class="btn btn-ghost" id="skipDiagnosis">診断をとばして5問へ</button>');
+        $('beginDiagnosis').onclick = function(){ sceneDiagnosis(diagnosis, 0, 0); };
+        $('skipDiagnosis').onclick = function(){ sceneQuiz(0); };
+        return;
+      }
+    }catch(e){}
+    sceneQuiz(0);
+  }
+
+  function sceneDiagnosis(diagnosis, index, points){
+    if(index === diagnosis.questions.length){
+      var band = diagnosis.bands.find(function(b){ return points >= b.min && points <= b.max; });
+      if(!band) return sceneQuiz(0);
+      showStage(true);
+      say(band.say);
+      render('<div class="choice" style="margin:8px 0"><b>おすすめ：' + esc(band.level)
+        + '「' + esc(band.start) + '」</b></div>'
+        + '<button class="btn btn-primary" id="startFiveQuiz">5問クイズへ</button>');
+      $('startFiveQuiz').onclick = function(){ sceneQuiz(0); };
+      return;
+    }
+    showStage(false);
+    var question = diagnosis.questions[index];
+    render('<h2>診断 ' + (index + 1) + ' / 3</h2><p>' + esc(question.q) + '</p>'
+      + question.choices.map(function(choice, i){
+        return '<button class="choice" id="diagChoice' + i + '">' + esc(choice.t) + '</button>';
+      }).join(''));
+    question.choices.forEach(function(choice, i){
+      $('diagChoice' + i).onclick = function(){ sceneDiagnosis(diagnosis, index + 1, points + choice.pt); };
+    });
+  }
+
   /* qi は「出題順のインデックス」。実際の問題番号は quizOrder()[qi] */
   function sceneQuiz(qi){
     setStep(3);
@@ -1335,14 +1413,19 @@
     function fmt(s){ return Math.floor(s/60) + ':' + ('0' + (s%60)).slice(-2); }
     // キャラのセリフ（characters.js の各キャラ定義＝ゴーレムなら渋い激励、が自動で乗る）
     var line = (quizPct === 100) ? L.score100 : (quizPct === 75) ? L.score75 : L.scoreFail;
-    if(noMiss) line += SOFT ? ' しかも一度もまちがえずにクリア！すごい！' : ' しかも一度のミスもない、完璧なクリアだ。';
-    else if(quizPct === 100 && QUIZ_MISS > 0) line += SOFT ? ' 次はノーミスクリアをめざしてみよう！' : ' 次はノーミスの一発クリアを狙うがよい。';
+    var outro = !SOFT && CHARS && CHARS.outro;
+    line = scriptLine(outro, quizPct === 100 ? 'score100' : quizPct === 75 ? 'score75' : 'scoreFail', line);
+    if(noMiss) line += SOFT ? ' しかも一度もまちがえずにクリア！すごい！'
+      : ' ' + scriptLine(outro, 'noMiss', 'しかも一度のミスもない、完璧なクリアだ。');
+    else if(quizPct === 100 && QUIZ_MISS > 0) line += SOFT ? ' 次はノーミスクリアをめざしてみよう！'
+      : ' ' + scriptLine(outro, 'clearWithMiss', '次はノーミスの一発クリアを狙うがよい。');
     // v26: まだ落としている問題があるなら「下に何が出ているか」まで言い切る（突き放さない）
     if(MISSED.length){
       var nokori = MISSED.length + '問';
       line += SOFT
         ? ' 残りは' + nokori + '。下に「どこで分かれたか」を出しておいたよ。そこだけ読んで、もう一度その' + nokori + 'に挑もう！'
-        : ' 落としたのは' + nokori + 'だけじゃ。下に分かれ目を記しておいた。そこを掴んでその' + nokori + 'に挑み直せ——それで抜ける。';
+        : ' ' + scriptLine(outro, 'missed', '落としたのは{nokori}だけじゃ。下に分かれ目を記しておいた。そこを掴んでその{nokori}に挑み直せ——それで抜ける。')
+          .replace(/\{nokori\}/g, nokori);
     }
     say(line);
     if(quizPct > 0) bump(quizPct);
@@ -1752,7 +1835,20 @@
           }
           if(imgFailed && res) res.__imgFailed = true;   // 完了画面で軽く知らせる
           else if(imgFailed) res = { __imgFailed: true };
-          sceneDone(pct, practice, res);
+          if(!IS_CLAUDE64 || !CHARS || !res || res.ok !== true || !MEMBER.token){
+            sceneDone(pct, practice, res, []);
+            return;
+          }
+          function finish(){
+            var update = function(){ return recordClaudeTitles(pct, res); };
+            var awards = navigator.locks
+              ? navigator.locks.request('mcq_claude64_report_' + verifiedMemberId, update)
+              : Promise.resolve(update());
+            return awards.catch(function(){ return []; }).then(function(titles){
+              sceneDone(pct, practice, res, titles);
+            });
+          }
+          return verifiedMemberId ? finish() : Promise.resolve(meReady).then(finish);
         });
       }).catch(function(){
         // ここに来るのは通信断など。報告自体が送れなかったときだけ再試行を促す。
@@ -1906,7 +2002,128 @@
       + '</div>';
   }
 
-  function sceneDone(pct, practice, res){
+  function recordClaudeTitles(pct, res){
+    if(!verifiedMemberId) return [];
+    try{
+      // 同じブラウザーの別会員・別コースの報告を混ぜない。
+      var suffix = CFG.goalId + ':' + encodeURIComponent(verifiedMemberId);
+      var bestKey = 'mcq_best_pct_' + suffix;
+      var best = JSON.parse(localStorage.getItem(bestKey) || '{}');
+      if(!best || typeof best !== 'object' || Array.isArray(best)) return [];
+      var value = Number(pct);
+      if(Number.isFinite(value) && value > (Number(best[QID]) || 0)){
+        best[QID] = value;
+        localStorage.setItem(bestKey, JSON.stringify(best));
+      }
+      var h8 = scripts.H8;
+      var entries = h8 && h8.outro && h8.outro.extraTitleAwards;
+      if(!Array.isArray(entries)) return [];
+      var awardKey = 'mcq_title_awarded_' + suffix;
+      var awarded = JSON.parse(localStorage.getItem(awardKey) || '[]');
+      if(!Array.isArray(awarded)) return [];
+      var cleared = getCleared();
+      if(value >= 100) cleared = cleared.concat(QID);
+      var ids = 'ABCDEFGH'.split('').reduce(function(list, area){
+        for(var i = 1; i <= 8; i++) list.push(area + i);
+        return list;
+      }, []);
+      var selected = entries.filter(function(award){
+        if(!award || awarded.indexOf(award.key) >= 0) return false;
+        if(award.key === 'kurouto') return ids.every(function(id){ return cleared.indexOf(id) >= 0; });
+        return award.key === 'kuromaku' && ids.every(function(id){ return Number(best[id]) >= 150; });
+      });
+      if(selected.length){
+        localStorage.setItem(awardKey, JSON.stringify(awarded.concat(selected.map(function(award){ return award.key; }))));
+      }
+      return selected.filter(function(award){ return award.name !== res.title; });
+    }catch(e){ return []; }
+  }
+
+  function titleSpeech(text){
+    return String(text || '').replace(/\{memberName\}/g, function(){ return memberLabel(); });
+  }
+
+  function evoPromptHtml(res, scoreBefore, justFinishedArea, freshAreaClear){
+    try{
+      var evo = window.MCQ_EVOLVE, prompts = window.MCQ_EVOLVE_PROMPTS;
+      if(!CHARS || !evo || !prompts || !prompts[AREA] || !evo.available()) return '';
+      var cached = JSON.parse(localStorage.getItem('mcq_me_cache') || 'null');
+      var known = cached && Array.isArray(cached.rewards) ? cached.rewards : [];
+      var last = scripts[AREA + '8'];
+      var outro = last && last.outro || {};
+      evo.setLastArea(AREA);
+      var context = {
+        area: AREA, rewards: res && res.ok && res.rewards || [],
+        knownNames: known.map(function(reward){ return reward.rewardName; }),
+        scoreBefore: scoreBefore, scoreAfter: localScore(), justFinishedArea: justFinishedArea,
+        freshAreaClear: freshAreaClear, titleAward: outro.titleAward,
+        evolveSay: outro.evolveSay, memberName: memberLabel()
+      };
+      var pick = evo.pickScenes(prompts, context);
+      if(!pick.lines.length) return '';
+      var button = pick.showButton && (API && MEMBER.token
+        ? '<button type="button" class="btn btn-blue" id="claudeEvolve">' + esc(prompts.common.button) + '</button>'
+        : '<small>' + esc(prompts.common.needLogin) + '</small>');
+      return '<section id="claudeEvolvePrompt" class="choice" style="display:block;margin-top:10px;overflow-wrap:anywhere">'
+        + '<b>' + esc(prompts[AREA].character) + '</b>'
+        + pick.lines.map(function(line){
+          var title = line.scene === 'title' && (!res || res.title !== line.name)
+            ? '<strong>👑 称号『' + esc(line.name) + '』（' + esc(line.yomi) + '）</strong><br>' : '';
+          return '<p>' + title + esc(line.text) + '</p>';
+        }).join('') + (button || '') + '<div id="claudeEvolveStatus" role="status"></div></section>';
+    }catch(e){ return ''; }
+  }
+
+  function wireClaudeEvolve(res){
+    var button = $('claudeEvolve');
+    if(!button) return;
+    var status = $('claudeEvolveStatus');
+    var evo = window.MCQ_EVOLVE, prompts = window.MCQ_EVOLVE_PROMPTS, common = prompts.common;
+    button.onclick = async function(){
+      if(button.disabled || !confirm(common.confirm)) return;
+      button.disabled = true;
+      status.textContent = common.working;
+      try{
+        var body = new URLSearchParams({action:'evolve', token:MEMBER.token});
+        var response = await fetch(API, {
+          method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+          body:body.toString()
+        });
+        var result = await response.json();
+        if(result && result.ok){
+          var cache = null, fresh = null;
+          try{ cache = JSON.parse(localStorage.getItem('mcq_me_cache') || 'null'); }catch(e){}
+          try{
+            var me = await fetch(API + '?action=me&token=' + encodeURIComponent(MEMBER.token));
+            fresh = await me.json();
+          }catch(e){}
+          var rewards = fresh && fresh.ok && Array.isArray(fresh.rewards) ? fresh.rewards
+            : (cache && Array.isArray(cache.rewards) ? cache.rewards : []).concat(res && res.rewards || []);
+          var names = rewards.filter(Boolean).map(function(reward){ return reward.rewardName; });
+          evo.markEvolved(evo.materialsNow({cleared:getCleared(), score:localScore(), rewardNames:names}));
+          status.textContent = common.done;
+          if(typeof result.avatarUrl === 'string' && /^https?:\/\//i.test(result.avatarUrl)){
+            var image = document.createElement('img');
+            image.src = result.avatarUrl; image.alt = '進化したアバター';
+            image.style.cssText = 'display:block;width:96px;height:auto;margin:8px auto';
+            status.appendChild(image);
+          }
+          var link = document.createElement('a');
+          link.href = 'index.html'; link.className = 'btn btn-ghost'; link.textContent = common.boardLink;
+          status.appendChild(link);
+          button.hidden = true;
+        }else if(evo.isLimitReply(result)){
+          var limit = evo.limitLine(prompts);
+          status.textContent = limit.character + '　' + limit.text;
+        }else{
+          status.textContent = '⚠ ' + (result && (result.message || result.error) || '進化に失敗しました');
+        }
+      }catch(e){ status.textContent = '⚠ 通信エラー'; }
+      finally{ if(!button.hidden) button.disabled = false; }
+    };
+  }
+
+  function sceneDone(pct, practice, res, extraTitles){
     setStep(5);
     showStage(true); stageHero(false);
     say(L.done.replace('{pct}', pct));
@@ -1918,6 +2135,7 @@
       if(n>=200)return 300; if(n>=150)return 250; if(n>=125)return 225;
       if(n>=100)return 100; if(n>=75)return 75; return 0; })(pct);
     var pt = basePt + (noMiss ? 50 : 0);
+    var scoreBefore = IS_CLAUDE64 ? localScore() : 0;
     addLocalScore(pt);
     var hudS = document.getElementById('hudScore'); if(hudS) hudS.textContent = localScore();
     var elapsed = Math.round((Date.now() - QUEST_T0) / 1000);
@@ -2000,8 +2218,17 @@
        毎回フィナーレが来ると「1回目は面白いが、2回目からは邪魔」になる（塾長指摘 2026-08-03）。
        元の仕様どおり、エリアを走り切ったときだけの特別な演出に戻す。
        マスのクリア記録は全ステージで残す（今まではα専用だった）。 */
+    var areaBefore = IS_CLAUDE64 && areaCleared(AREA);
     if(Number(pct) >= 100) recordClear(QID);
     var justFinishedArea = areaCleared(AREA);
+    if(IS_CLAUDE64){
+      html += evoPromptHtml(res, scoreBefore, justFinishedArea, justFinishedArea && !areaBefore);
+      extraTitles.forEach(function(award){
+        html += '<section class="choice" style="display:block;margin-top:10px;overflow-wrap:anywhere">'
+          + '<strong>🎖 やり込み称号『' + esc(award.name) + '』（' + esc(award.yomi) + '）</strong>'
+          + '<p>' + esc(titleSpeech(award.say)) + '</p></section>';
+      });
+    }
 
     if(CFG.bondMovie){
       // ④ 先生のワンポイントアドバイス（動画があれば動画も）
@@ -2047,6 +2274,7 @@
       + '<a class="btn btn-ghost" href="index.html">🧩 全体マップ（マンダラ盤面）</a>'
       + '<button class="btn btn-ghost" id="again">このクエストを最初から</button>';
     render(html);
+    if(IS_CLAUDE64) wireClaudeEvolve(res);
 
     var setAv = $('setAvatar');
     if(setAv) setAv.onclick = function(){
@@ -2102,7 +2330,7 @@
   }
 
   /* 要点ページを見終えた場合だけ、説明を重ねず5問クイズから再開する。 */
-  if(new URLSearchParams(location.search).get('start') === 'quiz' && URLS.summaryPage){
+  if(new URLSearchParams(location.search).get('start') === 'quiz' && (IS_CLAUDE64 || URLS.summaryPage)){
     achieved = 50; answered = 0; ORDER = null; MISSED = []; sceneQuiz(0);
   } else {
     sceneIntro();

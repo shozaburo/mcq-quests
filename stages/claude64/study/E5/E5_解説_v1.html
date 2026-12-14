@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E5 チャットツールへ自動通知　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=E5">クエストへ戻る</a></nav>
+<h1>E5 チャットツールへ自動通知　解説</h1>
+<p>Claude編64／Eエリア「使う道具ぜんぶとAIを繋ごう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：E5 の動画（7分46秒）、スライド（14枚）、ソース原稿（E5_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>できあがったレポートを、コメントを付けてチャットの決まったチャンネルに投稿させられるようになる。まずは自分だけのテスト用チャンネルで試す。</p>
+<h2>始める前に</h2>
+<ul>
+<li>E4を終えていること（チャットから読み取る）</li>
+<li>自分だけのテスト用チャンネル</li>
+<li>投稿したいレポート（C3などで作ったもの）</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>E4はチャットから読み取る、E5はチャットへ送り出す</li>
+<li>レポートの要点を3行にし、コメントを付けて決まったチャンネルに投稿させる</li>
+<li>投稿の前に文面を見せてもらい、OK を出してから投稿。最初は必ずテスト用チャンネル</li>
+<li>投稿は取り消しにくいので、承認の設定は Manual か「Always ask」。数字は元のレポートと合わせる</li>
+</ul>
+<h2>Eエリアの前提：コネクタでアプリをつなぐ（2026年12月9日時点）</h2>
+<ul>
+<li>コネクタは、Claude がほかのアプリやサービスのデータを読み、そこで作業できるようにするしくみです。Customize &gt; Connectors から追加し、そのサービスにサインインして許可します。</li>
+<li>Claude が見られるのは、つないだ人がそのサービスで見られる範囲だけです。</li>
+<li>使えるコネクタは、公式のコネクタ一覧（Connectors Directory）で探せます。一覧にないサービスでも、MCP に対応していれば、カスタムコネクタとしてつなげます。</li>
+<li>Team・Enterprise プランでは、先に管理者がコネクタを有効にする必要があります。</li>
+<li>メッセージ欄の承認の設定が「Manual」なら、Claude は動く前に毎回たずねます。「Auto」では、送信などがたずねずに進むことがあります（自動の安全チェックはあります）。大事な送信をするときは、Manual にするか、そのツールを「Always ask」にしておきます。</li>
+</ul>
+<h2>送り出せるチャットツール</h2>
+<ul>
+<li>E4はチャットから読み取る、E5はチャットへ送り出す、という関係です。</li>
+<li>Slack：Slack のコネクタでメッセージを送れます。</li>
+<li>Teams：Microsoft 365 のコネクタ（会社のアカウント）で、管理者が書き込みの機能を有効にしていれば、Teams にメッセージを送れます。</li>
+<li>Chatwork のコネクタは、公式の一覧で確かめられませんでした（2026年12月9日時点）。</li>
+</ul>
+<h2>投稿のタイミング</h2>
+<ul>
+<li>レポートや分析ができたところで投稿させます。</li>
+<li>毎週決まった時刻に投稿させるなら、G1・G2のスケジュール機能と組み合わせます。</li>
+</ul>
+<h2>Claude Duet との関係（一言）</h2>
+<ul>
+<li>Claude Duet は、人にメッセージを送るように頼める Claude です（リサーチプレビュー・順番待ち。Pro・Max・Ultra プランで、日本も対象。招待は順番に届きます）。メッセージの送信・支払い・署名・削除の前には、承認を求める設計です。</li>
+<li>Duet は、あなたの判断が要るときに知らせ、ふだんは静かにしています。終わった仕事や決めてほしいことだけを、メインの画面に書きます。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>自分だけのテスト用チャンネルを用意する。</li>
+<li>承認の設定を Manual にする（または送信のツールを Always ask に）。</li>
+<li>レポートを渡し、要点・コメント・投稿先・文面を先に見せることを書いて頼む。</li>
+<li>文面と数字を元のレポートと照らし合わせ、OK を出す。</li>
+<li>うまくいったら、本番のチャンネルに切り替える。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>添付の「11月の売上レポート.xlsx」の要点を3行にまとめ、
+Slack の #テスト用 チャンネルに、次のコメントを付けて投稿してください。
+「11月の売上レポートです。要点は次の3つです。詳しくは添付をご覧ください。」
+投稿の前に、投稿する文面を見せて、私の OK を待ってください。
+</code></pre>
+<ul>
+<li>投稿先をまちがえそうなときは、チャンネルの名前をはっきり書き、文面を先に見せてもらいます。</li>
+<li>数字がずれるときは、要点の数字は元のレポートから引用させます。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>最初は必ずテスト用のチャンネルで試す。</li>
+<li>チャンネルへの投稿は取り消しにくいので、承認の設定は Manual にするか、送信のツールを「Always ask」にする。</li>
+<li>数字は元のレポートと合っているか確かめる。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>投稿先をまちがえそう</td>
+<td>チャンネルの名前をはっきり書き、文面を先に見せてもらう。</td>
+</tr>
+<tr>
+<td>Teams に送れない</td>
+<td>管理者が書き込みの機能を有効にしているか確かめる。</td>
+</tr>
+<tr>
+<td>数字がずれる</td>
+<td>要点の数字は元のレポートから引用させる。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の経理担当は、月次レポートの要点を3行にして、Slack のテスト用チャンネルに投稿させました。文面を確かめて OK を出し、うまくいったので、翌月から本番のチャンネルに切り替えました。</p>
+<h2>まとめ</h2>
+<p>レポート → 要点 → 文面を見る → OK → 投稿。最初はテスト用で。</p>
+<p>次は E6「ノート・DBへ自動記録」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Connectors Directory（Slack・Notion・Backlog などの掲載ページ） https://claude.com/connectors</li>
+<li>Connect to Microsoft 365 https://support.claude.com/en/articles/15183774-connect-to-microsoft-365</li>
+<li>Schedule recurring tasks in Claude Cowork https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork</li>
+<li>Get started with Claude Duet https://support.claude.com/en/articles/17631495-get-started-with-claude-duet</li>
+<li>Use connectors to extend Claude's capabilities https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/E5.py）</p>
+<p><a download href="E5_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

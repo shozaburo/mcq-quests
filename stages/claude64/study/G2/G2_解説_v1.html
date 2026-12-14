@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G2 経費・売上を定期集計　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=G2">クエストへ戻る</a></nav>
+<h1>G2 経費・売上を定期集計　解説</h1>
+<p>Claude編64／Gエリア「寝てる間もAIを走らせよう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：G2 の動画（8分56秒）、スライド（13枚）、ソース原稿（G2_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>経費と売上の集計を、毎週金曜の夕方に自動で動かし、レポートを Google Drive に保存して、終わったら知らせるようにする。</p>
+<h2>始める前に</h2>
+<ul>
+<li>G1（スケジュール機能）を終えていること</li>
+<li>F3で作った集計のスキル</li>
+<li>Google Drive のコネクタ、ファイルを作る機能がオン</li>
+<li>Slack のコネクタ（知らせ用）</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>F3で作ったスキルを、スケジュールのタスクから使える</li>
+<li>Google Drive のコネクタで、作ったファイルを Drive に保存できる（ファイルを作る機能がオン）</li>
+<li>金曜の夕方に動かすと、週末の前にレポートができあがる。一度登録すれば毎週くり返す</li>
+<li>最初の数回は数字を元の表で確かめ、「？」の欄は人が原本で埋める</li>
+</ul>
+<h2>Gエリアの前提：スケジュール機能（Scheduled tasks）（2026年12月9日時点）</h2>
+<ul>
+<li>スケジュール機能は、一度説明したタスクを、決まった間隔で Claude が自動で動かす機能です。有料プラン（Pro・Max・Ultra・Team・Enterprise）で使えます。</li>
+<li>新しい Claude では、会話の中で「毎週月曜の朝9時に、○○をまとめて」のように頼むと、Claude が名前・予定・指示を提案し、「Schedule」を押すと登録されます。左の「Scheduled」から一覧・編集・一時停止・削除・今すぐ実行ができます。</li>
+<li>自分で設定するときの頻度は、毎時・毎日・毎週・平日・手動から選びます。</li>
+<li>スケジュールのタスクはクラウドで動くので、PCが眠っていても、デスクトップアプリを閉じていても動きます（フォルダを選んで「Require this computer」がオンのときは除く）。</li>
+<li>つないだコネクタやスキルも使えます。ただし、コネクタのツールを「Always ask」にしていると、そのタスクは答えを待つか、そのツールなしで終わることがあります。</li>
+</ul>
+<h2>組み立てのポイント</h2>
+<ul>
+<li>F3で作ったスキルを、スケジュールのタスクから使えます。</li>
+<li>Google Drive のコネクタで、Claude が作ったファイルを Drive に保存できます（ファイルを作る機能がオンである必要があります）。</li>
+<li>金曜の夕方に動かすと、週末の前にレポートができあがった状態にできます。</li>
+<li>一度登録すれば、毎週くり返されます。止めたいときは一時停止します。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>F3のスキル、Google Drive と Slack のコネクタ、ファイルを作る機能を確かめる。</li>
+<li>スキルで集計→レポート→Drive に保存→知らせる、の手順を番号で書いてタスクを頼む。</li>
+<li>提案を確かめて「Schedule」を押し、「今すぐ実行」で確かめる。</li>
+<li>最初の数回は、レポートの数字を元の表で確かめる。</li>
+<li>「？」の欄は人が原本で埋める。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>毎週金曜の18時に、次のことをするスケジュールのタスクを作ってください。
+1. 「経費の集計」スキル（F3で作ったもの）で、今週の経費を集計する
+2. Google Drive の「週次レポート」フォルダの売上の表と合わせて、Excelの週次レポートにする
+3. そのレポートを Google Drive の「週次レポート」フォルダに保存する
+4. Slack の自分あてのメッセージで「今週のレポートができました」と知らせる
+</code></pre>
+<ul>
+<li>スキルが使われないときは、タスクの指示にスキルの名前と使う場面を書きます。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>最初の数回は、レポートの数字を元の表で確かめる。</li>
+<li>経費の「？」の欄は、人が原本で埋める。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>スキルが使われない</td>
+<td>タスクの指示にスキルの名前と使う場面を書く。</td>
+</tr>
+<tr>
+<td>Drive に保存されない</td>
+<td>Google Drive のコネクタとファイルを作る機能を確かめる。</td>
+</tr>
+<tr>
+<td>知らせが来ない</td>
+<td>Slack の送信のツールが「Always ask」になっていないか見る。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の経理担当は、金曜18時の週次の集計を登録しました。月曜の朝には Drive にレポートがあり、Slack の知らせから開いて、2か所の「？」だけ埋めればよくなりました。</p>
+<h2>まとめ</h2>
+<p>スキルで集計 → レポート → Drive に保存 → 知らせる → 毎週くり返す。</p>
+<p>次は G3「非同期タスク処理」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Schedule recurring tasks in Claude Cowork https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork</li>
+<li>Use Google Workspace connectors https://support.claude.com/en/articles/10166901-use-google-workspace-connectors</li>
+<li>Use skills in Claude https://support.claude.com/en/articles/12512180-use-skills-in-claude</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/G2.py）</p>
+<p><a download href="G2_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

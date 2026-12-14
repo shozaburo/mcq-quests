@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F1 CLAUDE.mdで記憶設定　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=F1">クエストへ戻る</a></nav>
+<h1>F1 CLAUDE.mdで記憶設定　解説</h1>
+<p>Claude編64／Fエリア「自分のやり方をAIに覚えさせよう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：F1 の動画（10分15秒）、スライド（14枚）、ソース原稿（F1_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>作業フォルダに CLAUDE.md を置き、社内の言葉の意味や守る決まりを書いておくことで、毎回説明しなくても Claude がそれをふまえて動くようにできる。</p>
+<h2>始める前に</h2>
+<ul>
+<li>Eエリアまでを終えていること</li>
+<li>Claude Code（デスクトップアプリの Code タブ）または Cowork が使えること</li>
+<li>作業用のフォルダ</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>CLAUDE.md は作業を始めるたびに読まれるファイル。フォルダの直下に置くとそのフォルダの決まりになる</li>
+<li>中身は 用語集・守る決まり・出力の方針 の3つ。「毎回説明し直していること」を書く</li>
+<li>短く、具体的に書くほどよく守る。部署ごとにフォルダを分けて使い分けられる</li>
+<li>次の作業で用語を説明せずに頼んで試す。お客様の名前やパスワードは書かない</li>
+</ul>
+<h2>Fエリアの前提：Claude に「いつもの決まり」を覚えさせる場所（2026年12月9日時点）</h2>
+<ul>
+<li>CLAUDE.md は、Claude Code（デスクトップアプリの Code タブ、またはターミナル）が使うファイルです。普通の文章で書き、Claude は作業を始めるたびにこれを読みます。</li>
+<li>フォルダの直下に置いた CLAUDE.md は、そのフォルダ（プロジェクト）の決まりになります。自分だけの全体の決まりは ~/.claude/CLAUDE.md に書きます。</li>
+<li>デスクトップアプリの Code タブでは、Instructions からフォルダの CLAUDE.md を見たり直したりでき、空なら下書きを作らせることもできます。</li>
+<li>Cowork（チャットと一つになった新しい Claude）では、同じ役目を、フォルダの指示（Folder instructions）・プロジェクトの指示・設定の Your Claude にある Instructions が受け持ちます。フォルダの指示は、作業の途中で Claude が自分で書き足すこともあります。</li>
+</ul>
+<h2>書き方のポイント</h2>
+<ul>
+<li>CLAUDE.md には、「毎回説明し直していること」を書きます。公式は、同じまちがいを2回したときなどに書き足すよう勧めています。</li>
+<li>短く、具体的に書くほど、Claude はよく守ります。</li>
+<li>部署ごとにフォルダを分け、それぞれに CLAUDE.md を置くと、部署ごとの言葉や決まりを使い分けられます。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>作業用のフォルダを開く（Code タブ、または Cowork のフォルダ）。</li>
+<li>用語集・守る決まり・出力の方針を書いて、CLAUDE.md を作らせる（OK まで保存しない）。</li>
+<li>中身を読み、お客様の名前やパスワードが入っていないか確かめて OK を出す。</li>
+<li>次に同じフォルダで作業を始め、用語を説明せずに頼んで正しく使われるか試す。</li>
+<li>守られない決まりは、短く具体的に書き直す。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>このフォルダに CLAUDE.md を作ってください。中身は次の3つです。
+1. 用語集：青葉商事（架空）の社内の言葉と意味（例：「朝会」＝毎朝9時の10分の打ち合わせ、「自社便」＝自社のトラックでの配送）
+2. 守る決まり：金額は税込で書く、日付はYYYY-MM-DD、お客様の名前は出さない
+3. 出力の方針：です・ます調、結論を先に、表を使う
+私が OK を出すまで保存しないでください。
+</code></pre>
+<ul>
+<li>同じまちがいを2回したら、その決まりを書き足します。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>次に同じフォルダで作業を始めたとき、用語を説明せずに頼んで、正しく使われるか試す。</li>
+<li>お客様の名前やパスワードなど、書いてはいけない情報を入れない。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>読まれていない気がする</td>
+<td>作業を始めるフォルダがその CLAUDE.md のあるフォルダか確かめる。</td>
+</tr>
+<tr>
+<td>守られない決まりがある</td>
+<td>短く、具体的に書き直す。</td>
+</tr>
+<tr>
+<td>長くなりすぎた</td>
+<td>大事なものだけ残し、ほかは別のファイルに分ける。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の青葉社長は、営業のフォルダに CLAUDE.md を作らせ、「朝会」「自社便」などの言葉を登録しました。翌日「自社便の締めの時間をお客様向けに説明して」と頼むと、説明なしで正しく使われました。</p>
+<h2>まとめ</h2>
+<p>CLAUDE.md に 用語集・決まり・方針 → 次から自動で読まれる → 試して確かめる。</p>
+<p>次は F2「事例をリファレンス化」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Claude Code Docs: How Claude remembers your project（CLAUDE.md） https://code.claude.com/docs/en/memory</li>
+<li>Claude Code Docs: Desktop application https://code.claude.com/docs/en/desktop</li>
+<li>Get started with Claude Cowork https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork</li>
+<li>Understanding Claude's personalization features https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/F1.py）</p>
+<p><a download href="F1_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

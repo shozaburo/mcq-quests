@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A1 Claudeアプリ導入（インストール＋ログイン）　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=A1">クエストへ戻る</a></nav>
+<h1>A1 Claudeアプリ導入（インストール＋ログイン）　解説</h1>
+<p>Claude編64／Aエリア「Claudeと出会い、任せてみよう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：A1 の動画（9分5秒）、スライド（14枚）、ソース原稿（A1_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>Claude のデスクトップアプリとスマホアプリを公式の入口から入れ、自分のアカウントでログインして、最初の1通を送れる状態になる。</p>
+<h2>始める前に</h2>
+<ul>
+<li>Claude編64の最初のマスなので、前提のマスはない</li>
+<li>パソコン（macOS・Windows。Linuxはベータ）かスマホ（iOS・Android）</li>
+<li>ログインに使うアカウント（仕事用か個人用かを決めておく）</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>入口は公式のダウンロードページ claude.com/download。検索広告や非公式のサイトからは入れない</li>
+<li>同じアカウントでログインすれば、会話・プロジェクト・メモリ・設定がデスクトップ・ウェブ・スマホで同じになる</li>
+<li>プランは Free・Pro・Max・Ultra。金額は料金ページで確かめる</li>
+<li>迷ったら Opus 5.5 から（Free では Sonnet と Haiku）</li>
+</ul>
+<h2>どこから入れるか（2026年12月9日時点）</h2>
+<ul>
+<li>入口は公式のダウンロードページ claude.com/download です。検索広告や非公式のサイトからは入れません。</li>
+<li>デスクトップ：macOS、Windows（arm64版もあり）。Linux（Ubuntu・Debian）はベータです。</li>
+<li>スマホ：iOS と Android のアプリがあります。</li>
+<li>アプリは Free を含むすべてのプランで使えます。一部の機能は有料プランだけです。</li>
+</ul>
+<h2>デスクトップアプリを入れる利点</h2>
+<ul>
+<li>いつでもドックやタスクバーから開け、すぐに入力できる（クイック入力）。</li>
+<li>デスクトップ拡張で、自分のPCのファイルや道具とつなげられる。</li>
+<li>PCのフォルダのファイルを読む・整える・作る、ブラウザやアプリを操作する、といった仕事は、デスクトップアプリが開いているときに使えます（A5で学びます）。</li>
+</ul>
+<h2>プランの違い（名前と違いだけ）</h2>
+<table>
+<thead>
+<tr>
+<th>プラン</th>
+<th>主な違い（公式の料金ページの記載）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>チャット、ウェブ検索、ファイル作成、メモリ、アプリとの連携など</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>Free に加えて、仕事を任せる・予定を組む、Claude Code、Claude in Chrome、Opus など</td>
+</tr>
+<tr>
+<td>Max</td>
+<td>Pro の5倍の利用枠</td>
+</tr>
+<tr>
+<td>Ultra</td>
+<td>5時間ごとの上限なし（確認済みアカウント）、週の利用枠は Pro の10倍</td>
+</tr>
+</tbody>
+</table>
+<p>プランはあとから変えられます。金額は公式の料金ページ claude.com/pricing で確かめます。</p>
+<h2>モデルの選び方（2026年12月9日時点）</h2>
+<ul>
+<li>迷ったら Claude Opus 5.5 から始める、と公式は案内しています。</li>
+<li>特に難しい考えごとや長い仕事には Claude Fable 5.2。</li>
+<li>速さと賢さのバランスは Sonnet 5.5、たくさんの軽い仕事は Haiku 5.5。</li>
+<li>Free プランでは Sonnet と Haiku が使えます。Opus は Pro 以上です。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>ブラウザで公式のダウンロードページ claude.com/download を開く（検索広告や非公式のサイトからは入れない）。</li>
+<li>自分のパソコン（macOS・Windows）に合うデスクトップアプリを入れる。スマホには iOS か Android のアプリを入れる。</li>
+<li>自分のアカウントでログインする。仕事用と個人用を分けている人は、どちらでログインしたかを確かめる。</li>
+<li>最初の1通を送る。</li>
+<li>返ってきた答えを読み、任せられそうな仕事を1つ選ぶ。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>私は青葉商事（架空）の社長です。従業員は10名ほどです。
+Claudeを今日から使い始めます。
+私の会社で、まず任せられそうな仕事を3つ挙げてください。
+</code></pre>
+<ul>
+<li>自分の立場（社長・担当者など）と会社の規模を最初に書くと、答えが自分向けになります。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>ダウンロードしたページのアドレスが claude.com/download か確かめる。</li>
+<li>ログインしたアカウントが、使いたいほう（仕事用・個人用）か確かめる。</li>
+<li>使いたい機能が自分のプランに入っているか、料金ページで確かめる。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ダウンロードの場所がわからない</td>
+<td>claude.com/download を開く。</td>
+</tr>
+<tr>
+<td>ログインしたのに会話が見えない</td>
+<td>別のアカウントでログインしていないか確かめる。</td>
+</tr>
+<tr>
+<td>使いたい機能が出てこない</td>
+<td>その機能が自分のプランに入っているか、料金ページで確かめる。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の青葉社長が、デスクトップアプリを入れてログインし、最初の1通（任せられそうな仕事を3つ挙げて）を送りました。返ってきた答えから「これなら任せられそう」という仕事を1つ選んで、次のマスに進みます。</p>
+<h2>まとめ</h2>
+<p>正しい入口（claude.com/download）から入れ、自分のアカウントでログインし、最初の1通を送る。これが Claude編のすべての出発点です。</p>
+<p>次は A2「初期設定を整える」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Download Claude https://claude.com/download</li>
+<li>Plans &amp; pricing https://claude.com/pricing</li>
+<li>Models overview https://platform.claude.com/docs/en/about-claude/models/overview</li>
+<li>Claude Cowork and chat are one Claude https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/A1.py）</p>
+<p><a download href="A1_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

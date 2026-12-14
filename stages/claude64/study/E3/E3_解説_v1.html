@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E3 Web会議要約＋議事録Word化（Zoom / Teams / Meet対応）　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=E3">クエストへ戻る</a></nav>
+<h1>E3 Web会議要約＋議事録Word化（Zoom / Teams / Meet対応）　解説</h1>
+<p>Claude編64／Eエリア「使う道具ぜんぶとAIを繋ごう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：E3 の動画（8分53秒）、スライド（12枚）、ソース原稿（E3_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>Web会議（Zoom・Teams・Google Meet）の文字起こしを Claude に渡し、決定事項・宿題・次回の議題の3つに分けたWordの議事録を作らせ、人が確かめてから配れるようになる。</p>
+<h2>始める前に</h2>
+<ul>
+<li>E2「カレンダー自動設定」まで終えていること（動画の対象はE2を終えた経営者・営業担当）</li>
+<li>Claude にファイルを作らせる設定（Code execution and file creation／新しい画面では Create and edit files）がオンになっていること</li>
+<li>会議ツールの機能などで作った、会議の文字起こしのテキストファイルが手元にあること</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>文字起こしはテキストのファイルで渡すのがいちばん確か</li>
+<li>議事録は「決定事項」「宿題（誰が・何を・いつまでに）」「次回の議題」の3つに分ける</li>
+<li>「文字起こしにないことは書かない」「期限が分からないものは『期限：要確認』」と頼み方に書く</li>
+<li>決定事項・名前・配る範囲は、人が確かめてから配る</li>
+</ul>
+<h2>前提：文字起こしとWordを作る機能（2026年12月9日時点）</h2>
+<ul>
+<li>Web会議の文字起こしは、使っている会議ツールの機能などで作り、テキストのファイルで Claude に渡すのがいちばん確かです。</li>
+<li>Wordのファイルを作るには、設定で「Code execution and file creation」（新しい設定画面では「Create and edit files」）をオンにします。オンにすると、組み込みのWordスキルが自動で使われます。</li>
+<li>会議のメモや文字起こしをつなぐコネクタも公式の一覧にあります（例：Fireflies）。Microsoft 365 のコネクタ（会社のアカウント）では、Outlook の予定から会議の要約を見ることもできます。</li>
+<li>Zoom のコネクタは、公式の一覧で確かめられませんでした（2026年12月9日時点）。Zoom の会議は、文字起こしをテキストで保存して渡します。</li>
+</ul>
+<h2>議事録は3つに分ける</h2>
+<ol>
+<li>決定事項：会議で何が決まったか</li>
+<li>宿題：誰が・何を・いつまでに</li>
+<li>次回の議題：次の会議で話すこと</li>
+</ol>
+<p>宿題は「誰が・何を・いつまでに」をそろえると、そのまま使えます。ここがあいまいだと、あとで仕事が抜けます。</p>
+<h2>手順</h2>
+<ol>
+<li>会議ツールの機能などで、会議の文字起こしをテキストのファイルで保存する。</li>
+<li>Claude の設定で、ファイルを作る機能（Code execution and file creation／Create and edit files）がオンか確かめる。</li>
+<li>文字起こしのファイルを Claude に添付し、決定事項・宿題・次回の議題の3つでWordの議事録を作るよう頼む。</li>
+<li>頼み方に「文字起こしにないことは書かない」「期限が分からない宿題は『期限：要確認』」を入れる。</li>
+<li>できたWordを開き、決定事項を出席者に確かめ、名前の聞きまちがいを直し、「期限：要確認」を埋める。</li>
+<li>社外の人が出た会議は、配る範囲を確かめてから配る。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>添付の文字起こし（青葉商事（架空）の営業会議）から、Wordの議事録を作ってください。
+1. 決定事項
+2. 宿題（誰が・何を・いつまでに）
+3. 次回の議題
+文字起こしにないことは書かないでください。
+宿題で「いつまで」が分からないものは「期限：要確認」と書いてください。
+</code></pre>
+<ul>
+<li>宿題は「誰が・何を・いつまでに」をそろえると、そのまま使えます。</li>
+<li>「文字起こしにないことは書かない」と書くと、作り話を防げます。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>決定事項は、会議に出た人に確かめてから配る。</li>
+<li>名前の聞きまちがい（文字起こしのまちがい）を直す。</li>
+<li>社外の人が出た会議は、配る範囲に気をつける。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>名前がまちがう</td>
+<td>出席者の名前の一覧を一緒に渡す。</td>
+</tr>
+<tr>
+<td>決定と意見がまざる</td>
+<td>「決まったことだけ」と言い直す。</td>
+</tr>
+<tr>
+<td>Wordにならない</td>
+<td>ファイルを作る機能がオンか確かめる。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の営業担当は、60分の会議の文字起こしからWordの議事録を作らせました。宿題が5つ並び、1つだけ「期限：要確認」になっていたので、担当者に聞いて埋めてから配りました。</p>
+<h2>まとめ</h2>
+<p>文字起こしを渡す → 3つに分ける → Wordで作る → 人が確かめて配る。</p>
+<p>次は E4「チャットツール横断検索」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Create and edit files with Claude https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude</li>
+<li>Use skills in Claude https://support.claude.com/en/articles/12512180-use-skills-in-claude</li>
+<li>Connect to Microsoft 365 https://support.claude.com/en/articles/15183774-connect-to-microsoft-365</li>
+<li>Connectors Directory https://claude.com/connectors</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/E3.py）</p>
+<p><a download href="E3_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

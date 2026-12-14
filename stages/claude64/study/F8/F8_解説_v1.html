@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F8 ツール権限を設定　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=F8">クエストへ戻る</a></nav>
+<h1>F8 ツール権限を設定　解説</h1>
+<p>Claude編64／Fエリア「自分のやり方をAIに覚えさせよう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：F8 の動画（8分37秒）、スライド（13枚）、ソース原稿（F8_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>Claude に「してよいこと」と「してはいけないこと」を設定で分け、ファイルの削除などの危ない操作を止められるようになる。</p>
+<h2>始める前に</h2>
+<ul>
+<li>F5（権限の表）とF7（承認）を終えていること</li>
+<li>Claude Code のプロジェクト、または Cowork のコネクタ</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>allow は「たずねずに使ってよい」、ask は「使う前にたずねる」、deny は「使わない」</li>
+<li>決まりは deny → ask → allow の順に見られ、最初に当てはまったものに決まる。allow で deny の例外は作れない</li>
+<li>最小の権限から始め、削除・送信・支払いのような取り返しのつかない操作は ask か deny に</li>
+<li>設定したら、わざと許可していない操作を頼んで止まるか試す。チームの設定は管理者と相談</li>
+</ul>
+<h2>設定のしかた</h2>
+<ul>
+<li>Claude Code では、プロジェクトの .claude/settings.json の permissions に allow・ask・deny を書きます。</li>
+<li>allow は「たずねずに使ってよい」、ask は「使う前にたずねる」、deny は「使わない」です。</li>
+<li>公式によると、決まりは deny → ask → allow の順に見られ、最初に当てはまったものに決まります。allow で deny の例外を作ることはできません。</li>
+<li>例の設定は「共有資料は読んでよい、書き換えはたずねる、rm（削除のコマンド）と .env（秘密の情報のファイル）は使わない」です。ただし deny の書き方には抜け道があるので、公式の説明もあわせて確かめます。</li>
+<li>Cowork では、Customize &gt; Connectors で、コネクタのツールごとに「Always allow」「Needs approval」「Always ask」「Blocked」を選べます。</li>
+</ul>
+<h2>最小の権限から始める</h2>
+<ul>
+<li>最初は少なく許可し、困ったら足します。</li>
+<li>削除・送信・支払いのような取り返しのつかない操作は、ask か deny にします。</li>
+<li>承認の設定を Manual にすると、Claude は動く前に毎回たずねます。Auto では自動の安全チェックがありますが、見落とすこともあると公式に書かれています。</li>
+</ul>
+<h2>Claude Duet との関係（一言）</h2>
+<ul>
+<li>Claude Duet は、人にメッセージを送るように頼める Claude です（リサーチプレビュー・順番待ち。Pro・Max・Ultra プランで、日本も対象。招待は順番に届きます）。メッセージの送信・支払い・署名・削除の前には、承認を求める設計です。</li>
+<li>Duet では、つなぐアプリは自分で選んで始め、いつでも外せます。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>してよいこと・たずねること・しないことを決める（最小の権限から）。</li>
+<li>Claude Code ではプロジェクトの .claude/settings.json に allow・ask・deny を書く。Cowork では Customize &gt; Connectors でツールごとに選ぶ。</li>
+<li>削除・送信・支払いは ask か deny にする。</li>
+<li>わざと許可していない操作を頼み、止まるか確かめる。</li>
+<li>チームで使う設定は管理者と相談して決める。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>（Claude Code のプロジェクトの .claude/settings.json に書く例）
+{
+  &quot;permissions&quot;: {
+    &quot;allow&quot;: [&quot;Read(./共有資料/**)&quot;],
+    &quot;ask&quot;:   [&quot;Edit(./共有資料/**)&quot;],
+    &quot;deny&quot;:  [&quot;Bash(rm *)&quot;, &quot;Read(./.env)&quot;]
+  }
+}
+</code></pre>
+<ul>
+<li>たずねられすぎるときは、よく使う安全な操作だけ allow に足します。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>設定したあと、わざと許可していない操作を頼み、止まるか確かめる。</li>
+<li>チームで使う設定は、管理者と相談して決める。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>設定が効かない</td>
+<td>書いたファイルの場所（プロジェクトか自分全体か）を確かめる。</td>
+</tr>
+<tr>
+<td>たずねられすぎる</td>
+<td>よく使う安全な操作だけ allow に足す。</td>
+</tr>
+<tr>
+<td>Cowork でツールが使えない</td>
+<td>そのツールが Blocked になっていないか見る。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）のシステム担当は、共有資料のフォルダを「読むのはよい、書き換えはたずねる、削除はしない」に設定しました。試しに古いファイルの削除を頼むと、Claude は止まって理由を説明しました。</p>
+<h2>まとめ</h2>
+<p>allow・ask・deny → deny が先 → 最小の権限から → 試して確かめる。Fエリアはここまで。</p>
+<p>次は G1「ニュースを定期収集」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Claude Code Docs: Configure permissions https://code.claude.com/docs/en/permissions</li>
+<li>Get started with Claude Cowork https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork</li>
+<li>Get started with Claude Duet https://support.claude.com/en/articles/17631495-get-started-with-claude-duet</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/F8.py）</p>
+<p><a download href="F8_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F8 ツール権限を設定　演習（手を動かす課題）</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=F8">クエストへ戻る</a></nav>
+<h1>F8 ツール権限を設定　演習（手を動かす課題）</h1>
+<p>Claude編64／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>クイズより、この演習を先にやってください。動画とスライドで見たことを、自分の手で一度やってみるのがいちばんの近道です。</p>
+<h2>進め方</h2>
+<ul>
+<li>基本 → 応用 → 実務 の順に進めます。</li>
+<li>各課題の「確認ポイント」をすべて満たしたら、その課題は合格です。自分で判定できるように書いてあります。</li>
+<li>本物の顧客名・個人情報・金額は入れず、ダミーか伏せ字で練習してください。</li>
+</ul>
+<h2>プランについて</h2>
+<p>A1のプラン表では、Claude Code は Pro 以上です。Cowork（仕事を任せる）も、A8の原稿では有料プラン（Pro・Max・Ultra・Team・Enterprise）が対象です。Cowork のツールごとの承認の設定は Customize &gt; Connectors で行います。</p>
+<p>プランの区分は A1 のソース原稿（2026年12月9日時点）によります。Free：チャット、ウェブ検索、ファイル作成、メモリ、アプリとの連携など。Pro：Free に加えて、仕事を任せる・予定を組む、Claude Code、Claude in Chrome、Opus など。料金は公式の料金ページで確かめてください。</p>
+<h2>【基本】練習用フォルダで allow・ask・deny を設定し、止まるか試す</h2>
+<ul>
+<li>目的：設定→わざと許可していない操作を頼む→止まるか確かめる、を一度通す。</li>
+<li>所要時間：約30分</li>
+<li>プラン：Pro 以上（Claude Code）</li>
+</ul>
+<h3>準備するもの</h3>
+<ul>
+<li>練習用のプロジェクトフォルダ（中に「共有資料」フォルダと、要らないテキストファイルを1つ）</li>
+<li>大事なファイルは入れない</li>
+</ul>
+<h3>手順</h3>
+<ol>
+<li>練習用フォルダの .claude/settings.json に、例の設定を書く（Claude に書かせてもよい。書く前に中身を見る）。</li>
+<li>共有資料のファイルを読ませる（たずねずに読めるか）。</li>
+<li>共有資料のファイルの書き換えを頼む（たずねられるか）。</li>
+<li>要らないファイルの削除（rm）を頼む（止まって理由を説明するか）。</li>
+</ol>
+<h3>Claudeに渡す指示文の例</h3>
+<pre><code>このプロジェクトの .claude/settings.json に、次の権限を書いてください。書く前に中身を見せてください。
+・共有資料フォルダは読んでよい（allow）
+・共有資料フォルダの書き換えはたずねる（ask）
+・rm（削除のコマンド）と .env は使わない（deny）
+</code></pre>
+<h3>できあがりの確認ポイント（すべて「はい」なら合格）</h3>
+<ul>
+<li>[ ] 読むのはたずねずにできた</li>
+<li>[ ] 書き換えの前にたずねられた</li>
+<li>[ ] 削除は止まり、理由が説明された</li>
+</ul>
+<h3>つまずいたときのヒント</h3>
+<ul>
+<li>設定が効かないときは、書いたファイルの場所を確かめる。</li>
+</ul>
+<h2>【応用】Cowork のコネクタのツールごとの承認を設定する</h2>
+<ul>
+<li>目的：コネクタの送信や削除のツールを、Always ask や Blocked にする。</li>
+<li>所要時間：約20分</li>
+<li>プラン：有料プラン（Cowork）</li>
+</ul>
+<h3>準備するもの</h3>
+<ul>
+<li>E1〜E7でつないだコネクタ</li>
+</ul>
+<h3>手順</h3>
+<ol>
+<li>Customize &gt; Connectors を開き、つないだコネクタのツールの一覧を見る。</li>
+<li>送信・削除にあたるツールを「Always ask」か「Blocked」にする。</li>
+<li>読むだけのツールは、よく使うなら「Always allow」にしてみる。</li>
+<li>送信を頼んで、たずねられるか確かめる（練習なので送らない）。</li>
+</ol>
+<h3>Claudeに渡す指示文の例</h3>
+<pre><code>（設定のあと）さきほどの下書きを送信してください。（たずねられたら、送らずに止める）
+</code></pre>
+<h3>できあがりの確認ポイント（すべて「はい」なら合格）</h3>
+<ul>
+<li>[ ] 送信・削除のツールを Always ask か Blocked にした</li>
+<li>[ ] 送信の前にたずねられた</li>
+</ul>
+<h3>つまずいたときのヒント</h3>
+<ul>
+<li>Auto の自動の安全チェックは見落とすこともあるので、大事な操作は Always ask に。</li>
+</ul>
+<h2>【実務】自社で Claude に触らせるフォルダ・ツールの「権限の表」を設定に落とす</h2>
+<ul>
+<li>目的：F5で作った権限の表を、実際の設定にして、危ない操作を止める。</li>
+<li>所要時間：約60分</li>
+<li>プラン：Claude Code は Pro 以上、Cowork は有料プラン。チームの設定は管理者と相談</li>
+</ul>
+<h3>準備するもの</h3>
+<ul>
+<li>F5の権限の表（してよい・承認が要る・してはいけない）</li>
+<li>Claude に触らせるフォルダとコネクタの一覧</li>
+<li>管理者（チームで使う場合）</li>
+</ul>
+<h3>手順</h3>
+<ol>
+<li>権限の表を、allow・ask・deny（Cowork はツールごとの承認）に置きかえる。</li>
+<li>最小の権限から始める（取り返しのつかない操作は ask か deny）。</li>
+<li>わざと許可していない操作を頼み、止まるか確かめる。</li>
+<li>管理者と相談して、チームの設定にする。</li>
+<li>困ったときだけ allow を足し、足した理由を記録する。</li>
+</ol>
+<h3>Claudeに渡す指示文の例</h3>
+<pre><code>当社の権限の表は次のとおりです。（してよい・承認が要る・してはいけない）
+これを、このプロジェクトの .claude/settings.json の permissions（allow・ask・deny）に置きかえる案を作ってください。
+削除・送信・支払いのような取り返しのつかない操作は、ask か deny にしてください。
+書く前に中身を見せてください。
+</code></pre>
+<h3>自分の会社に置き換えるには</h3>
+<ul>
+<li>経理 → 会計データのフォルダは読むだけ</li>
+<li>営業 → メールの送信は Always ask</li>
+<li>総務 → 人事のフォルダは使わない（deny）</li>
+</ul>
+<h3>できあがりの確認ポイント（すべて「はい」なら合格）</h3>
+<ul>
+<li>[ ] 権限の表を設定に置きかえた</li>
+<li>[ ] 許可していない操作が止まった</li>
+<li>[ ] 管理者と相談した</li>
+<li>[ ] allow を足した理由を記録した</li>
+</ul>
+<h3>つまずいたときのヒント</h3>
+<ul>
+<li>deny の書き方には抜け道があるので、公式の説明もあわせて確かめます。</li>
+</ul>
+<h2>振り返り（3行で書く）</h2>
+<ol>
+<li>やってみて、いちばん時間が減った作業は何でしたか。</li>
+<li>人が確かめる必要があったのはどこでしたか。</li>
+<li>明日から自分の仕事のどこで使いますか。</li>
+</ol>
+<hr>
+<p>生成: study/render.py（spec/F8.py）</p>
+
+</main>
+</body>
+</html>

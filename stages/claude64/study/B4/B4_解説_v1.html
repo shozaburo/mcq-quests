@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B4 重複ファイル削除　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=B4">クエストへ戻る</a></nav>
+<h1>B4 重複ファイル削除　解説</h1>
+<p>Claude編64／Bエリア「毎日の面倒作業を手放そう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：B4 の動画（7分51秒）、スライド（13枚）、ソース原稿（B4_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>たまった重複ファイルの「候補」を Claude に一覧にさせ、人が確かめてから片付けられるようになる。</p>
+<h2>始める前に</h2>
+<ul>
+<li>B1〜B3でフォルダの許可と「案 → 確認 → 実行」を経験していること</li>
+<li>PCの電源が入り、デスクトップアプリが開いていること</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>重複の候補（中身が同じ、名前・サイズ・日付が似ている）を一覧にさせ、残す案も付けさせる</li>
+<li>Claude の見つけ方は完璧ではない。人が最後に確かめる</li>
+<li>いきなり消さず、まず「削除候補」フォルダへ移す</li>
+<li>しばらく困らなければ、人がOKを出して消す</li>
+</ul>
+<h2>Bエリアの前提：フォルダへのアクセスを許可する（2026年12月9日時点）</h2>
+<ul>
+<li>デスクトップアプリで、PCのフォルダへのアクセスを Claude に許可すると、そのフォルダのファイルを読む・整える・作ることができます。許可したフォルダは設定の Trusted folders に並びます。</li>
+<li>PCのファイルに手が届くのは、PCの電源が入っていて、デスクトップアプリが開いているときだけです。仕事そのものはクラウドで進みます。</li>
+<li>許可したフォルダのファイルを完全に削除する前は、ふつう Claude が確認します。ただし、この保護は「コンピューター操作」には効きません。</li>
+<li>進め方はいつも「案を出させる → 人が確かめる → 実行」です。</li>
+</ul>
+<h2>いきなり消さない：「削除候補」フォルダ</h2>
+<ol>
+<li>候補の一覧を見て、残すものに印を付ける。</li>
+<li>消すものは、まず「削除候補」フォルダに移動させる（すぐには消さない）。</li>
+<li>しばらく困らなければ、人がOKを出して消す。</li>
+</ol>
+<ul>
+<li>Claude の見つけ方は完璧ではありません。必要なファイルを重複と見まちがえることがあります。だから人が最後に確かめます。</li>
+<li>許可したフォルダのファイルを完全に削除する前は、ふつう Claude が確認します。確認が出たら、一覧と見比べてから答えます。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>片付けたいフォルダへのアクセスを許可する。</li>
+<li>重複の候補の一覧と、残す案を出させる（削除はまだしない）。</li>
+<li>一覧を見て、残すものに印を付ける。大事なファイルは一覧の段階で外させる。</li>
+<li>消すものを「削除候補」フォルダへ移させる。</li>
+<li>しばらく困らなければ、人がOKを出して消す（確認が出たら一覧と見比べる）。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>このフォルダの中で、中身が同じか、名前・サイズ・日付が似ているファイルを探して、
+重複の候補を一覧にしてください。どれを残すとよいかの案も付けてください。
+削除はまだしないでください。
+</code></pre>
+<ul>
+<li>候補が多すぎるときは「サイズが同じものだけ」から始めます。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>候補の一覧を見て、似ているが別のファイル（別の日の写真など）を残す。</li>
+<li>消す前に、しばらく「削除候補」フォルダに置いて困らないか確かめる。</li>
+<li>完全に削除する前の確認が出たら、一覧と見比べてから答える。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>候補が多すぎる</td>
+<td>「サイズが同じものだけ」から始める。</td>
+</tr>
+<tr>
+<td>大事なファイルが候補に入った</td>
+<td>一覧の段階で外させる。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の青葉社長の「写真」フォルダには、同じ商品写真が何枚も入っていました。候補の一覧を見ると、似ているが別の日の写真も混ざっていたので、それは残しました。残りを「削除候補」に移し、1週間後に消しました。</p>
+<h2>まとめ</h2>
+<p>候補を一覧に → 人が確かめる → 削除候補へ → 人がOKを出して消す。</p>
+<p>次は B5「領収書を自動整理」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Get started with Claude Cowork https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork</li>
+<li>Claude Cowork and chat are one Claude https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude</li>
+<li>Use Claude Cowork on web, desktop, and mobile https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile</li>
+<li>Use Claude Cowork safely https://support.claude.com/en/articles/13364135-use-claude-cowork-safely</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/B4.py）</p>
+<p><a download href="B4_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>

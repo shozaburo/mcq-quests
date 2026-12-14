@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A3 PDFや画像を読ませて要約させる　解説</title>
+<style>
+  body{margin:0;background:#f7f5ef;color:#222c46;font:1rem/1.7 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;}
+  main{width:min(760px,calc(100% - 2rem));margin:2rem auto 4rem;overflow-wrap:anywhere;}
+  h1,h2,h3{line-height:1.4;} h2{margin-top:2rem;border-bottom:1px solid #b9becb;}
+  a{color:#234581;} pre{padding:1rem;background:#e9eaf1;overflow:auto;}
+  table{display:block;overflow:auto;border-collapse:collapse;}
+  th,td{border:1px solid #b9becb;padding:.4rem .6rem;text-align:left;}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="クエストへのリンク"><a href="../../quest.html?id=A3">クエストへ戻る</a></nav>
+<h1>A3 PDFや画像を読ませて要約させる　解説</h1>
+<p>Claude編64／Aエリア「Claudeと出会い、任せてみよう」／版 v1／作成 2026-12-10（JST）／教材開発担当</p>
+<p>もとにした素材：A3 の動画（9分36秒）、スライド（14枚）、ソース原稿（A3_ソース原稿_v1（2026-12-09））。食い違いはソース原稿を正としています。</p>
+<h2>このマスでできるようになること</h2>
+<p>手元のPDFや画像を Claude に渡し、要点と大事な数字を抜き出させ、原本で確かめてから、次の成果物（プレゼンの構成など）につなげられるようになる。</p>
+<h2>始める前に</h2>
+<ul>
+<li>A2で初期設定（学習の設定・Instructions など）を整えていること</li>
+<li>要約させたいPDFや画像（練習ではダミーか公開資料）</li>
+</ul>
+<h2>要点（まず押さえる3〜4つ）</h2>
+<ul>
+<li>「＋」→「Add files or photos」か、ドラッグ＆ドロップで渡す</li>
+<li>PDFは100ページ以下なら図・表・画像も読む。101〜1,000ページは文字だけ</li>
+<li>「要点を3つ」「重要な数字も」「何ページにあったか」と頼む</li>
+<li>抜き出した数字（金額・日付・人名）は原本で確かめる</li>
+</ul>
+<h2>渡し方</h2>
+<ul>
+<li>メッセージ欄の左下の「＋」→「Add files or photos」→ ファイルを選ぶ。または、ファイルをチャットの画面にドラッグ＆ドロップする。画像はコピーして貼り付けてもよい。</li>
+<li>スマホ（iOS・Android）は「＋」→ カメラ・写真・ファイル。</li>
+<li>何度も使う資料は、プロジェクトのファイルに入れておくと、そのプロジェクトのどの会話からも参照できます。</li>
+</ul>
+<h2>読めるファイルと上限（公式の記載・2026年12月9日時点）</h2>
+<ul>
+<li>文書：PDF、DOCX、CSV、TXT、HTML、ODT、RTF、EPUB、JSON、XLSX（XLSX はコード実行とファイル作成をオンにする必要があります）。</li>
+<li>画像：JPEG、PNG、GIF、WebP。</li>
+<li>チャットに渡すファイルは、1ファイル 500MB まで、1つの会話に20ファイルまで、画像は 8000×8000 ピクセルまでです。</li>
+<li>PDFは1,000ページまでです。100ページ以下なら文字に加えて図・表・画像も読みます。101〜1,000ページは文字だけを読みます。</li>
+<li>プロジェクトのファイルは1ファイル 30MB までです。</li>
+<li>PDF以外の文書（Word など）は、文字だけを読みます。中に貼った画像は読みません。</li>
+<li>画像は 1000×1000 ピクセル以上だと読み取りやすい、と公式は案内しています。</li>
+<li>ページを指定するときは、PDFの閲覧ソフトに出るページ番号で伝えます（資料に印刷されたページ番号ではありません）。</li>
+</ul>
+<h2>成果物につなげる</h2>
+<ul>
+<li>「この資料をもとに、5分で話すプレゼンの構成案を作って」と頼むと、次の成果物に変わります。</li>
+<li>Claude は、PowerPoint で開けるプレゼンや、表計算のファイルも作れます（C4・C3 で詳しく学びます）。</li>
+</ul>
+<h2>手順</h2>
+<ol>
+<li>要約させたいPDFや画像を用意する（PDFが101ページ以上で図も読ませたいときは、100ページ以下に分ける）。</li>
+<li>「＋」→「Add files or photos」か、ドラッグ＆ドロップで渡す。</li>
+<li>要点の数・重要な数字・ページ番号を指定して頼む。</li>
+<li>抜き出した数字（金額・日付・人名）を原本と照らし合わせる。</li>
+<li>確かめた内容をもとに、プレゼンの構成案など次の成果物を頼む。</li>
+</ol>
+<h2>頼み方の例（そのまま使える形）</h2>
+<pre><code>この資料の要点を3つにまとめてください。
+重要な数字（金額・件数・日付）も抜き出して、表にしてください。
+数字は、資料の何ページにあったかも書いてください。
+</code></pre>
+<ul>
+<li>「要点を3つ」と数を決めると、短くまとまります。</li>
+<li>「重要な数字も抜き出して」と添えると、金額や件数などの具体的な数字も拾います。</li>
+<li>「何ページにあったか」も書かせると、あとで原本と照らし合わせやすくなります。</li>
+</ul>
+<h2>人が確かめること</h2>
+<ul>
+<li>抜き出した数字は、原本と照らし合わせて確かめる。特に金額・日付・人名。</li>
+<li>図やグラフが多い長いPDF（101ページ以上）は図を読まないので、必要な部分だけに分けて渡す。</li>
+</ul>
+<h2>よくあるつまずきと対策</h2>
+<table>
+<thead>
+<tr>
+<th>つまずき</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「Uploaded file is too large」と出る</td>
+<td>PDFが1,000ページを超えている。分けて渡す。</td>
+</tr>
+<tr>
+<td>図の中身を読んでくれない</td>
+<td>100ページ以下に分ける。Word の中の画像は、画像として別に渡す。</td>
+</tr>
+<tr>
+<td>写真の文字が読めない</td>
+<td>明るく、正面から、大きく撮り直す。</td>
+</tr>
+</tbody>
+</table>
+<h2>見本の例（架空）</h2>
+<p>青葉商事（架空）の青葉社長は、取引先から届いた20ページの提案書（PDF）を渡し、「要点3つ・重要な数字・判断が必要な点」をまとめさせました。数字を原本で確かめてから、社内会議の資料の構成案を作らせます。</p>
+<h2>まとめ</h2>
+<p>渡して、要点と数字を抜き出させ、原本で確かめ、次の成果物につなげる。</p>
+<p>次は A4「★領収書・名刺をAIに読ませる」です。</p>
+<h2>出典（ソース原稿に書かれた公式ページ）</h2>
+<ul>
+<li>Upload files to Claude https://support.claude.com/en/articles/8241126-upload-files-to-claude</li>
+<li>Claude Cowork and chat are one Claude https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude</li>
+</ul>
+<p>確認日：2026-12-09（ソース原稿の確認日）</p>
+<hr>
+<p>生成: study/render.py（spec/A3.py）</p>
+<p><a download href="A3_解説_v1.docx?v=1">解説をWordで保存</a></p>
+</main>
+</body>
+</html>
