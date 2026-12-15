@@ -8,7 +8,7 @@ RewriteEngine On
 # token つきの入場（マイページから）と、旧版の控え（_old・archive）は今までどおりゲートを通す
 RewriteCond %{QUERY_STRING} !(^|&)token=
 RewriteCond %{REQUEST_URI} !/(_old|archive)/
-RewriteRule ^(google64|claude64|chatgpt64)/ - [L]
+RewriteRule ^(google64|google64-trial|claude64|chatgpt64)/ - [L]
 # ==== ここまで ====
 RewriteCond %{REQUEST_URI} ^/mcq-site/stages/
 RewriteRule ^(.+/(video|slide|info)/.+)$ /mcq-site/gate/serve.php?f=stages/$1 [L,B]
