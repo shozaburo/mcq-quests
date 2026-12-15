@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<script src="assets/trial-session.js"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>クエスト | みんなのAI実践塾</title>
+<link rel="stylesheet" href="assets/style.css?v=4">
+
+<!-- 2026-09-13 追記：不足していた canonical / OGP / favicon -->
+<link rel="canonical" href="https://re-gi.jp/mcq-site/stages/google64-trial/quest.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="みんなのAI実践塾">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://re-gi.jp/mcq-site/stages/google64-trial/quest.html">
+<meta property="og:title" content="クエスト | みんなのAI実践塾">
+<meta property="og:image" content="https://re-gi.jp/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<div id="app"></div>
+<form id="gform" method="POST" target="_blank" style="display:none"></form>
+<!-- ?id=A1 で表示するクエストを指定（64マス共通の1ファイル） -->
+<script>window.PAGE={questId:(new URLSearchParams(location.search).get('id')||new URLSearchParams(location.search).get('q')||'A1').toUpperCase()};</script>
+<!-- C1-C8 six-minute landscape lessons -->
+<script>if(/^C[1-8]$/.test(window.PAGE.questId)){var cStyle=document.createElement('style');cStyle.textContent='video{aspect-ratio:16/9!important;max-height:75vh;object-fit:contain}.head{margin-top:54px!important}';document.head.appendChild(cStyle);}</script>
+<script src="data/config.js?v=9"></script>
+<script src="assets/devtools.js?v=1"></script>
+<script src="data/characters.js?v=11"></script>
+<script src="data/urls.js?v=51"></script>
+<script>
+/* v19: 1マス表示に必要なエリア分だけ読む（初期ロード軽量化。全64マス分は読まない） */
+(function(){
+  var a=((window.PAGE&&window.PAGE.questId)||'A1').charAt(0);
+  if('ABCDEFGH'.indexOf(a)<0)a='A';
+  var v=a==='B'?'T0022c-2':(a==='C'?'20260827':'20260825');
+  document.write('<script src="data/quests/'+a+'.js?v='+v+'"><\/script>');
+  document.write('<script src="data/missions/'+a+'.js?v='+v+'"><\/script>');
+})();
+</script>
+<script src="data/revision-20261015.js?v=20261001b"></script>
+<!-- B改訂の課題文を維持しながら、既存の動画・スライドURLを保つ。 -->
+<script>if(/^B[1-8]$/.test(window.PAGE.questId)){window.PAGE.mediaUrls=window.MCQ_URLS[window.PAGE.questId];}</script>
+<script src="data/b-area-20261118.js?v=T0032"></script>
+<script>if(window.PAGE.mediaUrls){window.MCQ_URLS[window.PAGE.questId]=window.PAGE.mediaUrls;delete window.PAGE.mediaUrls;}</script>
+<script>
+if(/^(H1|F2)$/.test(window.PAGE.questId)){
+  var trialStyle = document.createElement('link');
+  trialStyle.rel = 'stylesheet';
+  trialStyle.href = 'trial-h1f2.css?v=2';
+  document.head.appendChild(trialStyle);
+  document.write('<script src="quiz/trial-h1f2.js?v=1"><\/script>');
+  document.write('<script src="data/trial-h1f2.js?v=1"><\/script>');
+}
+</script>
+<script src="assets/engine.js?v=T0032b"></script>
+<script>
+if(/^(H1|F2)$/.test(window.PAGE.questId)){
+  document.write('<script src="data/trial-h1f2-view.js?v=1"><\/script>');
+}
+</script>
+</body>
+</html>

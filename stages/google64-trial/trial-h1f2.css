@@ -1,0 +1,18 @@
+﻿.trial-lesson .btn-ghost,
+.trial-lesson .trial-rewards {
+  color: #44536f;
+}
+
+.trial-lesson .btn-blue:disabled {
+  color: #5d6b83;
+  opacity: 1;
+}
+
+.trial-lesson .trial-rewards {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.trial-lesson .trial-rewards summary {
+  cursor: pointer;
+}
