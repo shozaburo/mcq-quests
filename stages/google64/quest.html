@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>クエスト | みんなのAI実践塾</title>
-<link rel="stylesheet" href="../../assets/style.css?v=2">
+<link rel="stylesheet" href="../../assets/style.css?v=3">
 
 <!-- 2026-09-13 追記：不足していた canonical / OGP / favicon -->
 <link rel="canonical" href="https://re-gi.jp/mcq-site/stages/google64/quest.html">
@@ -45,6 +45,21 @@
 <script>if(/^B[1-8]$/.test(window.PAGE.questId)){window.PAGE.mediaUrls=window.MCQ_URLS[window.PAGE.questId];}</script>
 <script src="data/b-area-20261118.js?v=T0032"></script>
 <script>if(window.PAGE.mediaUrls){window.MCQ_URLS[window.PAGE.questId]=window.PAGE.mediaUrls;delete window.PAGE.mediaUrls;}</script>
+<script>
+if(/^(H1|F2)$/.test(window.PAGE.questId)){
+  var trialStyle = document.createElement('link');
+  trialStyle.rel = 'stylesheet';
+  trialStyle.href = 'trial-h1f2.css?v=1';
+  document.head.appendChild(trialStyle);
+  document.write('<script src="quiz/trial-h1f2.js?v=1"><\/script>');
+  document.write('<script src="data/trial-h1f2.js?v=1"><\/script>');
+}
+</script>
 <script src="../../assets/engine.js?v=T0032b"></script>
+<script>
+if(/^(H1|F2)$/.test(window.PAGE.questId)){
+  document.write('<script src="data/trial-h1f2-view.js?v=1"><\/script>');
+}
+</script>
 </body>
 </html>

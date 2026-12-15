@@ -140,6 +140,7 @@ h2.qh{margin:22px 0 8px;font-size:1rem;color:var(--gold)}
 <script src="data/quests/F.js"></script>
 <script src="data/quests/G.js"></script>
 <script src="data/quests/H.js"></script>
+<script src="data/trial-h1f2.js?v=1"></script>
 <!-- Preserve existing B1-B8 media URLs while applying the B-area quest revision. -->
 <script>
 (function(){
@@ -258,6 +259,12 @@ h2.qh{margin:22px 0 8px;font-size:1rem;color:var(--gold)}
                     : '<a class="none">📑 スライド</a>';
       mat+= U.info ? '<a href="'+esc(matUrl(U.info))+'" target="_blank" rel="noopener">📊 まとめ</a>'
                    : '<a class="none">📊 まとめ</a>';
+      if(U.trial){
+        mat = '<a href="'+esc(U.trial.explanation)+'">解説</a>'
+            + '<a href="'+esc(U.trial.exercise)+'">演習</a>'
+            + '<span class="none">動画（準備中）</span>'
+            + '<span class="none">スライド（準備中）</span>';
+      }
       /* 📼 朝活の録画。日付ごとに1本ずつ出す。
          ここは復習の索引なので「あの日の回が見たい」に直接応えられるようにする。
          同じ日に2本ある回（前半／後半）はラベルで見分ける。
