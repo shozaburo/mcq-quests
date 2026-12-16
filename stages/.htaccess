@@ -3,13 +3,9 @@
 # 戻すときはこのファイルを消す。
 <IfModule mod_rewrite.c>
 RewriteEngine On
-# ==== 2026-12-16 塾長指示 T0259：192スキル（Gemini編・Claude編・ChatGPT編）を入場券なしで公開 ====
-# 入場条件をまた効かせるときは、下の RewriteRule の行の先頭に # をつける（ゲートの本体はそのまま残してある）
-# token つきの入場（マイページから）と、旧版の控え（_old・archive）は今までどおりゲートを通す
 RewriteCond %{QUERY_STRING} !(^|&)token=
 RewriteCond %{REQUEST_URI} !/(_old|archive)/
-RewriteRule ^(google64|claude64|chatgpt64)/ - [L]
-# ==== ここまで ====
+RewriteRule ^google64-trial/ - [L]
 RewriteCond %{REQUEST_URI} ^/mcq-site/stages/
 RewriteRule ^(.+/(video|slide|info)/.+)$ /mcq-site/gate/serve.php?f=stages/$1 [L,B]
 # 動画の隠しフォルダ（_m…、このフォルダへの実体リンク）経由のときは何もしない
