@@ -22,6 +22,21 @@ $public = [
 $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
 
 $tier = gate_tier();
+if ($tier === 'tau' && !preg_match(
+    '#\Astages/chatgpt64/(?:data/(?:quests|missions)/A\.js|video/A[1-8]\.mp4|slide/A[1-8]\.pdf|info/A[1-8]\.jpg)\z#',
+    $rel
+)) {
+    header('Cache-Control: no-store');
+    if ($ext === 'js') {
+        header('Content-Type: application/javascript; charset=utf-8');
+        echo "location.replace('" . GATE_BASE . "gate/tau-upgrade.html');";
+        exit;
+    }
+    http_response_code(403);
+    header('Content-Type: text/html; charset=utf-8');
+    if ($_SERVER['REQUEST_METHOD'] !== 'HEAD') readfile(__DIR__ . '/tau-upgrade.html');
+    exit;
+}
 // 無料（お試し）は各コースのエリアAだけ（A.js と A1〜A8 の動画・スライド・図）
 if ($tier === 'free' && !in_array($rel, $public, true) && !preg_match('#/(A\.js|A[1-8]\.[a-z0-9]+)$#', $rel)) {
     header('Cache-Control: no-store');

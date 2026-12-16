@@ -12,7 +12,7 @@ define('GATE_API', (string) getenv('MCQ_GATE_API'));
 const GATE_COOKIE = 'mcq_pass';
 const GATE_DAYS   = 30;
 const GATE_BASE   = '/mcq-site/';
-// 192日の旅（3,300円）は別の仕組みで合言葉を持つ（tau_token）。status=active なら全部
+// 192日の旅（3,300円）は別の仕組みで合言葉を持つ（tau_token）。status=active でプラン別の入場券
 define('GATE_TAU_API', (string) getenv('MCQ_GATE_TAU_API'));
 const GATE_FREE_DAYS = 1;   // 無料（お試し）の入場券は1日。有料になったら翌日から全部開く
 
@@ -40,14 +40,16 @@ function gate_make(string $memberId, string $tier): string {
     return $body . '.' . gate_sign($body);
 }
 
-// 有効なら段（full/free）、無効なら null
+// 署名を検証し、既発行の tau- の full も tau の範囲で扱う
 function gate_tier(): ?string {
     $c = (string)($_COOKIE[GATE_COOKIE] ?? '');
     $p = explode('.', $c);
     if (count($p) !== 4) return null;
     [$mid, $tier, $exp, $sig] = $p;
-    if ((int)$exp < time() || !in_array($tier, ['full', 'free'], true)) return null;
-    return hash_equals(gate_sign($mid . '.' . $tier . '.' . $exp), $sig) ? $tier : null;
+    if ((int)$exp < time() || !in_array($tier, ['full', 'free', 'tau', 'tau6600'], true)) return null;
+    if (!hash_equals(gate_sign($mid . '.' . $tier . '.' . $exp), $sig)) return null;
+    if (strpos($mid, 'tau-') === 0) return $tier === 'tau6600' ? 'full' : 'tau';
+    return in_array($tier, ['full', 'free'], true) ? $tier : null;
 }
 
 function gate_fetch(string $url, ?string $post = null): ?array {
@@ -63,7 +65,7 @@ function gate_fetch(string $url, ?string $post = null): ?array {
 
 // token を確かめて [memberId, 段] を返す。10分だけ結果を覚える（同じ人が何枚も開くたびに GAS を呼ばない）
 //   ① 塾生（MCQ110）… 退会は拒否。会員ステータスが「お試し」（無料・手帳ユーザー・お試し）は free、それ以外は full
-//   ② 192日の旅 … status=active なら full
+//   ② 192日の旅 … status=active でプラン別の段
 function gate_check_token(string $token): ?array {
     if (GATE_API === '' || GATE_TAU_API === '') return null;
     if (!preg_match('/\A[A-Za-z0-9_-]{16,200}\z/', $token)) return null;
@@ -87,7 +89,8 @@ function gate_check_token(string $token): ?array {
         $t = gate_fetch(GATE_TAU_API, http_build_query(['action' => 'state', 'token' => $token]));
         if ($t === null) return null;
         if (!empty($t['ok']) && ($t['status'] ?? '') === 'active' && !empty($t['memberId'])) {
-            $mid = 'tau-' . (string)$t['memberId']; $tier = 'full';
+            $mid = 'tau-' . (string)$t['memberId'];
+            $tier = (string)($t['plan'] ?? '') === '6600' ? 'tau6600' : 'tau';
         }
     }
     file_put_contents($cf, json_encode(['mid' => $mid, 'tier' => $tier]), LOCK_EX);
