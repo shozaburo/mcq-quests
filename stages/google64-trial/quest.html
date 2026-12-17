@@ -8,7 +8,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>クエスト | みんなのAI実践塾</title>
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
 
 <!-- 2026-09-13 追記：不足していた canonical / OGP / favicon -->
 <link rel="canonical" href="https://re-gi.jp/mcq-site/stages/google64-trial/quest.html">
@@ -28,11 +28,9 @@
 <form id="gform" method="POST" target="_blank" style="display:none"></form>
 <!-- ?id=A1 で表示するクエストを指定（64マス共通の1ファイル） -->
 <script>window.PAGE={questId:(new URLSearchParams(location.search).get('id')||new URLSearchParams(location.search).get('q')||'A1').toUpperCase()};</script>
-<!-- C1-C8 six-minute landscape lessons -->
-<script>if(/^C[1-8]$/.test(window.PAGE.questId)){var cStyle=document.createElement('style');cStyle.textContent='video{aspect-ratio:16/9!important;max-height:75vh;object-fit:contain}.head{margin-top:54px!important}';document.head.appendChild(cStyle);}</script>
 <script src="data/config.js?v=9"></script>
 <script src="assets/devtools.js?v=1"></script>
-<script src="data/characters.js?v=11"></script>
+<script src="data/characters.js?v=12"></script>
 <script src="data/urls.js?v=51"></script>
 <script>
 /* v19: 1マス表示に必要なエリア分だけ読む（初期ロード軽量化。全64マス分は読まない） */
@@ -46,10 +44,10 @@
 </script>
 <script src="data/revision-20261015.js?v=20261001b"></script>
 <script>
-if(/^([AB][1-8]|H1|F2)$/.test(window.PAGE.questId)){
+if(/^([ABC][1-8]|H1|F2)$/.test(window.PAGE.questId)){
   var trialStyle = document.createElement('link');
   trialStyle.rel = 'stylesheet';
-  trialStyle.href = 'trial-h1f2.css?v=4';
+  trialStyle.href = 'trial-h1f2.css?v=5';
   document.head.appendChild(trialStyle);
   document.write('<script src="quiz/trial-h1f2.js?v=1"><\/script>');
   if(/^A[1-8]$/.test(window.PAGE.questId)){
@@ -60,12 +58,16 @@ if(/^([AB][1-8]|H1|F2)$/.test(window.PAGE.questId)){
     document.write('<script src="quiz/trial-areaB.js?v=1"><\/script>');
     document.write('<script src="data/trial-lessons-areaB.js?v=1"><\/script>');
   }
-  document.write('<script src="data/trial-h1f2.js?v=3"><\/script>');
+  if(/^C[1-8]$/.test(window.PAGE.questId)){
+    document.write('<script src="quiz/trial-areaC.js?v=1"><\/script>');
+    document.write('<script src="data/trial-lessons-areaC.js?v=1"><\/script>');
+  }
+  document.write('<script src="data/trial-h1f2.js?v=4"><\/script>');
 }
 </script>
 <script src="assets/engine.js?v=T0255-B1"></script>
 <script>
-if(/^([AB][1-8]|H1|F2)$/.test(window.PAGE.questId)){
+if(/^([ABC][1-8]|H1|F2)$/.test(window.PAGE.questId)){
   document.write('<script src="data/trial-h1f2-view.js?v=2"><\/script>');
 }
 </script>
