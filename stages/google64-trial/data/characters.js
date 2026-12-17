@@ -55,18 +55,18 @@ window.MCQ_CHARS = {
     openingVideo: "cutscene.html?area=C&scene=op",
     endingVideo:  "cutscene.html?area=C&scene=ed",
     lines: {
-      intro: "ZUNDA…（訳：ここで学ぶのは時間と会議。時間は増やせない。だが、カレンダーとMeetを使えば「奪われない工夫」ができる…）",
-      video: "ZUNDA…（訳：まず動画を見よ。段取りは、始める前の3分で決まる…）",
-      archive: "ZUNDA…ZUNDA（訳：次はアーカイブ。手際の良い人の画面操作は、それ自体が教科書…）",
+      intro: "ZUNDA…（訳：ここでは広く調べ、比べ、要点をまとめる。何を持ち帰るか、先に決めると調べ物が進む…）",
+      video: "ZUNDA…（訳：動画とスライドは準備中だ。まず解説を読んでみよ…）",
+      archive: "ZUNDA…ZUNDA（訳：解説を読んだら三つの問いだ。大事なところを思い出せ…）",
       impression: "ZUNDA…？（訳：見終わったか。気づいた点をひとつ、聞かせてほしい…）",
-      impressionDone: "ZUNDA！（訳：良い着眼だ。【50%】。では確認の問い。時間は有限、簡潔にいく…）",
-      correct: ["ZUNDA！（正解！）","ZUNDA…（その通り、無駄がない）","ZUNDA！！（お見事。段取りの感覚が育っている）","ZUN…DA…（完璧。時間の使い手だ）"],
-      wrong: "ZUNDA…（そこで時間をロスしたな。こういうことだ——）",
-      score100: "ZUNDAAA！（全問正解！{memberName}の段取りに、もう口を挟むことはない。【100%】…）",
+      impressionDone: "ZUNDA！（訳：良い着眼だ。【50%】。では確認の問い。根拠を思い出すのだ…）",
+      correct: ["ZUNDA！（正解！）","ZUNDA…（その通り、無駄がない）","ZUNDA！！（お見事。大事なところを押さえたな）","ZUN…DA…（完璧。根拠まで押さえたな）"],
+      wrong: "ZUNDA…（迷ったところは、根拠をたどれば見えてくる…）",
+      score100: "ZUNDAAA！（全問正解！{memberName}は要点をつかんだな。【100%】…）",
       score75: "ZUNDA（合格、【75%】。満点まであと一歩、再挑戦も良い…）",
-      scoreFail: "ZUNDA…（急ぐ者ほど基本で転ぶ。だが転んだ場所さえ分かれば、時間は取り戻せる…）",
-      ladder: "ZUNDA！（実践だ。自分のカレンダーで、今日学んだことを実際に設定してみよ…）",
-      done: "ZUNDA…！（【{pct}%】、記録した。あなたの1日は、少し長くなったはず…）"
+      scoreFail: "ZUNDA…（もう一度、解説から要点を拾い直してみよ…）",
+      ladder: "ZUNDA！（実践だ。調べたことを、次の仕事で使える形にまとめてみよ…）",
+      done: "ZUNDA…！（【{pct}%】、記録した。まとめたことを、次の仕事に生かしてみよ…）"
     }
   },
 
