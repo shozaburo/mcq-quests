@@ -1,4 +1,4 @@
-/* 共通エンジンの操作はそのまま使い、試作2マスの教材リンクと表示文言を補う。 */
+/* 共通エンジンの操作はそのまま使い、試作の教材リンクと表示文言を補う。 */
 (function(){
   'use strict';
   var id = window.PAGE.questId;
@@ -54,19 +54,6 @@
 
     var backVideo = action.querySelector('#backVideo');
     if(backVideo) backVideo.textContent = '教材に戻る';
-
-    var submit = action.querySelector('#submit');
-    if(submit && !submit.disabled){
-      var note = document.createElement('p');
-      note.textContent = '試作表示です。報告や画像の送信は現在停止中です。';
-      if(action.querySelector('#rDrop')){
-        submit.before(lessonLink(lesson.exercise, '演習と提出条件を見る'));
-      }
-      submit.before(note);
-      submit.disabled = true;
-      var toPractice = action.querySelector('#toPractice');
-      if(toPractice) toPractice.classList.replace('btn-primary', 'btn-ghost');
-    }
 
     var again = action.querySelector('#again');
     if(again && !action.querySelector('.trial-avatar')){

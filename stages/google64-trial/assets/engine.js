@@ -1498,8 +1498,33 @@
        画面1 sceneReport         … 学習の報告。証拠なしで出せる。
        画面2 sceneReportPractice … 実践の報告（125/150/200%）。証拠が要る。
      fromSkip=true（クイズを飛ばして実践から報告）は画面2へ直行する。 */
+  function sceneTrialReport(practice){
+    setStep(5);
+    showStage(true); stageHero(false);
+    say(L.ladder);
+    var lesson = URLS.trial;
+    var pct = practice ? 125 : (achieved >= 100 ? 100 : achieved >= 75 ? 75 : achieved >= 50 ? 50 : 25);
+    var heading = practice ? '実践の報告' : '学習の報告';
+    var condition = practice
+      ? '<p>' + esc(lesson.task) + '</p><p>提出する画像：' + esc(lesson.evidence) + '</p>'
+        + '<p>個人情報や機密情報は画像に含めないでください。提出後に実践内容を確認します。</p>'
+        + '<a href="' + esc(lesson.exercise) + '" target="_blank" rel="noopener">演習を読む</a>'
+      : '<p>クイズ全問正解で100%。学習の報告に画像は不要です。実践の報告にはスクリーンショットが必要です。</p>';
+    render('<h2>' + heading + '</h2>'
+      + '<p class="trial-report-guide">試作中のため報告と画像の送信は停止中です。</p>'
+      + '<p>' + (practice ? '実践の達成目安' : '今回の学習到達') + ' <strong>' + pct + '%</strong></p>'
+      + '<input type="radio" name="lv" value="' + pct + '" checked hidden>'
+      + '<details class="trial-report-details"><summary>条件と注意</summary>' + condition + '</details>'
+      + '<button class="btn btn-ghost" id="submit" disabled>報告する</button>'
+      + (practice ? '<button class="btn btn-primary" id="backBasic">学習の報告に戻る</button>'
+                  : '<button class="btn btn-primary" id="toPractice">実践の報告へ（125%）</button>'));
+    if(practice) $('backBasic').onclick = function(){ sceneReport(false); };
+    else $('toPractice').onclick = function(){ sceneReportPractice(false); };
+  }
+
   function sceneReport(fromSkip){
     if(fromSkip) return sceneReportPractice(true);
+    if(URLS.trial) return sceneTrialReport(false);
     setStep(5);
     showStage(true); stageHero(false);
     say(L.ladder);
@@ -1545,6 +1570,7 @@
 
   // 画面2：実践の報告（125%以上・証拠が要る）
   function sceneReportPractice(fromSkip){
+    if(URLS.trial) return sceneTrialReport(true);
     setStep(5);
     showStage(true); stageHero(false);
     say(IS_GOOGLE64_B_AREA ? '完成した画面を1枚提出しよう。' : L.ladder);
