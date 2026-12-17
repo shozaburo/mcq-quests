@@ -18,3 +18,10 @@
 }
 .trial-lesson .trial-report-details{margin:.75rem 0;overflow-wrap:anywhere}
 .trial-lesson .trial-report-details summary{cursor:pointer}
+
+.trial-lesson .trial-media-status {
+  margin: 0.5rem 0 0.75rem;
+  color: #44536f;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}

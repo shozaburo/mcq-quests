@@ -217,7 +217,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;
 <script src="data/config.js?v=6"></script>
 <script src="assets/devtools.js?v=1"></script>
 <script src="assets/myhud.js?v=1"></script>
-<script src="data/areas.js?v=10"></script>
+<script src="data/areas.js?v=11"></script>
 <script src="data/characters.js?v=10"></script>
 <script>
 (function(){
@@ -333,9 +333,9 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;
 /* 2026-09-30 このワールドの達人。ログインしている人（mcq_member_token）にだけ出す。
    マイページのGAS ?api=masters から取る（ログイン情報は付けない＝どのGoogleアカウントでも同じ） */
 (function(){
-  var MY = API;
+  var MY = (window.MCQ_CONFIG || {}).questApiUrl;
   var tk = ''; try { tk = MCQTrialStorage.getItem('mcq_member_token') || ''; } catch (e) {}
-  if (!tk || !window.fetch) return;
+  if (!MY || !tk || !window.fetch) return;
   var gid = ((window.MCQ_CONFIG || {}).goalId) || '';
   var key = { 'θ': 'chatgpt', 'β': 'gemini', 'γ': 'claude' }[gid];
   if (!key) return;
