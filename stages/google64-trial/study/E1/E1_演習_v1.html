@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../../assets/trial-session.js"></script>
+<title>フォームで集めて自動で表にする（演習）</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=E1">学習画面に戻る</a>
+<a href="E1_解説_v1.html">解説を読む</a>
+</nav>
+<h1>フォームで集めて自動で表にする（演習）</h1>
+<p>青葉商事は架空の会社です。練習には架空データか個人情報・機密情報を除いたコピーを使います。</p>
+<h2>練習用の見本</h2>
+<p>部署／満足度／コメントの順に「営業／5／資料が見やすい」「総務／3／説明をもう少し」「開発／2／実演を増やして」の3件で試します。</p>
+<h2>【基本】架空アンケートフォームを作りスプレッドシートと連携する</h2>
+<ul>
+<li>「青葉商事 社内勉強会アンケート」をGoogleフォームで作成する（設問例：①部署［プルダウン：営業／総務／開発］、②満足度［1〜5］、③良かった点・改善点［記述式］）。</li>
+<li>［回答］タブから新しいスプレッドシートにリンクし、プレビューからテスト回答を3件送信して自動追記を確認する。</li>
+<li>提出するスクショ：テスト回答3件が自動反映されたスプレッドシートの画面。</li>
+</ul>
+<p><strong>確認ポイント</strong>　回答の数だけ行が増え、部署と満足度が別の列に入ります。</p>
+<h2>【応用】セクション分岐と別シート参照を作る</h2>
+<ul>
+<li>フォームに「次回も参加したいですか？（はい／いいえ）」を追加し、「いいえ」の場合だけ理由を聞くセクションへ分岐させる。</li>
+<li>スプレッドシートに「集計用」タブを追加し、原本シートを直接編集せずに参照する形を作る。</li>
+<li>提出するスクショ：セクション分岐の設定画面、または「フォームの回答 1」と「集計用」の2タブが見える画面。</li>
+</ul>
+<p><strong>確認ポイント</strong>　「はい」と「いいえ」の両方で分岐を試し、集計用タブの行数を原本と照合します。</p>
+<h2>【実務】自分の業務で使える収集フォームを1つ設計する</h2>
+<ul>
+<li>日報・備品申請・セミナー申込みなど、自分の業務で使えるフォームを1つ作り、テスト回答を1件入れて自動連携を確認する（実名や機密情報は入れない）。</li>
+<li>提出するスクショ：自動反映されたスプレッドシートの画面（架空データまたは個人情報マスク済み）。</li>
+</ul>
+<p><strong>確認ポイント</strong>　テスト1件が自動で入り、原本と集計用タブの両方で読めます。</p>
+<h2>機能が表示されないとき</h2>
+<p>外部公開に制限がある場合は、許可された範囲のテスト用フォームを使います。フォーム自体が利用できない場合は、架空回答を原本タブに1行ずつ追加し、別タブの参照と集計が更新される画面で提出できます。</p>
+<h2>125%の実践</h2>
+<p>実際の業務やチームで使うGoogleフォーム（アンケート・申込み・日報など）を1つ作成し、スプレッドシートへ自動連携して別シートで集計する仕組みを動かす（テスト回答で動作確認まで）。</p>
+<p>代替演習でも、操作結果と確認内容の画面を提出できます。</p>
+<p>フォームと自動連携したスプレッドシート（原本タブ＋集計用タブ）が見えるスクリーンショット（実名・連絡先などの個人情報は隠す）。</p>
+<h2>スクリーンショット提出</h2>
+<p>確認ポイントが読める画面を用意します。個人情報と機密情報は隠します。試作では報告受付を停止しています。</p>
+</main>
+</body>
+</html>
