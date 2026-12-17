@@ -28,8 +28,8 @@
   var API   = CFG.questApiUrl || '';
   /* Google編固有の改訂を、同じQIDを持つChatGPT編・Claude編へ波及させない。 */
   var IS_GOOGLE64 = CFG.goalId === 'β' && CFG.goalName === 'Google編';
-  var IS_GOOGLE64_B_AREA = IS_GOOGLE64 && /^B[1-8]$/.test(QID);
-  var IS_GOOGLE64_B1 = IS_GOOGLE64 && QID === 'B1';
+  var IS_GOOGLE64_B_AREA = IS_GOOGLE64 && !URLS.trial && /^B[1-8]$/.test(QID);
+  var IS_GOOGLE64_B1 = IS_GOOGLE64_B_AREA && QID === 'B1';
   var IS_GOOGLE64_REVIEWED_EVIDENCE = IS_GOOGLE64 && (QID === 'A8' || /^B[1-8]$/.test(QID));
   var B1_EVIDENCE_API = IS_GOOGLE64_REVIEWED_EVIDENCE
     ? (CFG.reviewEvidenceApiUrl || (IS_GOOGLE64_B1 ? CFG.b1EvidenceApiUrl : '')) : '';
@@ -935,6 +935,12 @@
     setStep(1);
     showStage(true); stageHero(false);
     say(L.video);
+    if(URLS.trial && URLS.trial.mediaStatus){
+      render('<p class="trial-media-status">動画：' + esc(URLS.trial.mediaStatus) + '</p>'
+        + '<button class="btn btn-primary" id="watched">解説・クイズへ</button>');
+      $('watched').onclick = function(){ bump(25); sceneSlide(); };
+      return;
+    }
     // mp4も動画概要も無い時の外部ボタン。
     //   ※ 以前はここでアーカイブ生録画（30〜60分・1GB級）へ飛ばしていたため
     //     「動画を押すといきなり長い録画が始まって分かりにくい」状態だった。
@@ -1080,7 +1086,9 @@
       ? '<a class="btn btn-blue" href="' + esc(URLS.summaryPage) + '">'
         + '🎬 朝活の要点と切り抜き動画を見る</a>'
       : '';
-    var sl = slideHtml();
+    var sl = URLS.trial && URLS.trial.mediaStatus
+      ? '<p class="trial-media-status">スライド：' + esc(URLS.trial.mediaStatus) + '</p>'
+      : slideHtml();
     render((sl || '<button class="btn btn-blue" disabled>📑 スライド（準備中）</button>')
       + summary
       + arc
@@ -1154,7 +1162,7 @@
   function scenePractice(){
     setStep(2);
     showStage(true); stageHero(false);
-    say('ここからは操作練習だ。完成見本を先に見て、同じ状態まで手を動かそう。');
+    say(URLS.trial && URLS.trial.mediaStatus ? L.ladder : 'ここからは操作練習だ。完成見本を先に見て、同じ状態まで手を動かそう。');
     var p = PRACTICE || {}, files = p.files || [], h = '';
     if(IS_GOOGLE64_B_AREA){
       say('プロンプトをコピーして演習し、完成した画面を1枚提出しよう。');
