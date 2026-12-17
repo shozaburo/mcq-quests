@@ -13,7 +13,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans",sans-serif;line-height:1.75;overflow:hidden}
-.stage{height:100dvh;max-width:720px;margin:0 auto;display:flex;flex-direction:column;position:relative;
+.stage{overflow-x:clip;height:100dvh;max-width:720px;margin:0 auto;display:flex;flex-direction:column;position:relative;
   background:#1a1426 center top/cover no-repeat;}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,18,.35),rgba(10,8,18,.82) 70%);pointer-events:none}
 .inner{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
@@ -81,7 +81,7 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
 
 <script src="assets/bgm.js?v=10"></script>
 <script src="assets/navs.js?v=5"></script>
-<script src="data/areas.js?v=12"></script>
+<script src="data/areas.js?v=13"></script>
 <script src="data/intro.js?v=10"></script>
 <script>
 (function(){

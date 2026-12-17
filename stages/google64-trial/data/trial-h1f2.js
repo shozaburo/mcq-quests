@@ -29,7 +29,7 @@
         ladder:'直す前と後を並べて、指定したところが変わったか確かめてね。'
       }
     }
-  }, window.MCQ_TRIAL_AREA_A || {}, window.MCQ_TRIAL_AREA_B || {}, window.MCQ_TRIAL_AREA_C || {});
+  }, window.MCQ_TRIAL_AREA_A || {}, window.MCQ_TRIAL_AREA_B || {}, window.MCQ_TRIAL_AREA_C || {}, window.MCQ_TRIAL_AREA_D || {});
 
   Object.keys(lessons).forEach(function(id){
     var lesson = lessons[id];
