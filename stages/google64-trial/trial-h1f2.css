@@ -16,3 +16,5 @@
 .trial-lesson .trial-rewards summary {
   cursor: pointer;
 }
+.trial-lesson .trial-report-details{margin:.75rem 0;overflow-wrap:anywhere}
+.trial-lesson .trial-report-details summary{cursor:pointer}

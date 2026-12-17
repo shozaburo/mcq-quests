@@ -1,8 +1,8 @@
-/* H1・F2 の試作ページと町・盤面に共通する表示情報。 */
+/* 試作ページと町・盤面に共通する表示情報。 */
 (function(){
   'use strict';
 
-  var lessons = {
+  var lessons = Object.assign({
     H1: {
       name: 'タスクで調べ物や作業を任せる',
       task: '公開資料の調査を依頼し、結果と出典を確認する。',
@@ -29,7 +29,7 @@
         ladder:'直す前と後を並べて、指定したところが変わったか確かめてね。'
       }
     }
-  };
+  }, window.MCQ_TRIAL_AREA_A || {});
 
   Object.keys(lessons).forEach(function(id){
     var lesson = lessons[id];
@@ -61,7 +61,7 @@
 
   // 試作画面の報告、アバター進化には確認用の同一オリジンだけを使う。
   var avatarPreview = new URLSearchParams(location.search).get('trialAvatar');
-  if(page || /^(H1|F2)$/.test(avatarPreview)){
+  if(page || Object.prototype.hasOwnProperty.call(lessons, avatarPreview)){
     window.MCQ_CONFIG.questApiUrl = new URL('trial-quest-api', location.href).href;
     window.MCQ_CONFIG.logApiUrl = '';
   }
