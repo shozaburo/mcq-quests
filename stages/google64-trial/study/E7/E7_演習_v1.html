@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../../assets/trial-session.js"></script>
+<title>Gemini Notebookで表の数字を計算させる（演習）</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=E7">学習画面に戻る</a>
+<a href="E7_解説_v1.html">解説を読む</a>
+</nav>
+<h1>Gemini Notebookで表の数字を計算させる（演習）</h1>
+<p>青葉商事は架空の会社です。練習には架空データか個人情報・機密情報を除いたコピーを使います。</p>
+<h2>練習用の見本</h2>
+<p>12月・文具・1200、12月・文具・800、12月・備品・600、1月・備品・1400。4明細の合計は4000、文具の合計は2000です。会議メモの例は「12月の会議で文具の陳列を変更した」です。</p>
+<h2>【基本】架空の売上表をGemini Notebookで集計して検算する</h2>
+<ul>
+<li>架空の「青葉商事 月別売上表」（20行：月・商品カテゴリ・金額・件数、小計行なし）をスプレッドシートまたはCSVで用意し、Gemini Notebook へソース追加する。</li>
+<li>「商品カテゴリ別の売上合計と平均を出して」と指示し、出てきた数字を元表の <code>SUM</code> / <code>AVERAGE</code> と突き合わせて一致を確かめる（未展開環境では代替演習も可）。</li>
+<li>提出するスクショ：Gemini Notebook の分析結果と、元表での検算結果が分かる画面。</li>
+</ul>
+<p><strong>確認ポイント</strong>　元表で総合計・件数・代表カテゴリを照合し、対象行が同じか確かめます。</p>
+<h2>【応用】会議メモ＋売上表を横断して傾向をまとめる</h2>
+<ul>
+<li>架空の「青葉商事 営業会議メモ（テキスト）」を同じノートブックに追加し、「売上表の数字の変化と、営業会議メモの施策を結びつけて3つの要点にまとめて」と依頼する。</li>
+<li>引用（ソース番号）をクリックして根拠を確認する。</li>
+<li>提出するスクショ：引用つきの横断分析結果が見える画面。</li>
+</ul>
+<p><strong>確認ポイント</strong>　引用を開き、数字と会議メモの発言を個別に確認します。</p>
+<h2>【実務】自分の業務の表（架空・匿名化）で傾向分析＋検算を行う</h2>
+<ul>
+<li>自分の業務に近い架空データ（または匿名化済み集計データ）を1つ用意し、合計・平均・傾向を出させて2点以上検算する。</li>
+<li>提出するスクショ：分析結果と検算メモが分かる画面（機密情報はマスク）。</li>
+</ul>
+<p><strong>確認ポイント</strong>　総合計と件数など2点以上を検算し、差があれば原因と修正値を残します。</p>
+<h2>機能が表示されないとき</h2>
+<p>コード実行を選べない場合は、スプレッドシートで先に集計し、集計表とメモの傾向を Gemini Notebook に尋ねます。ノートブックが使えない場合は、許可された Gemini アプリに架空表を渡すか、スプレッドシートだけで同じ検算と根拠メモを作ります。</p>
+<h2>125%の実践</h2>
+<p>業務で扱う表データ（匿名化・テスト版可）と関連メモを Gemini Notebook（未展開環境は代替手段）へ入れ、合計・平均・傾向を分析させたうえで元表と2点以上検算し、要点メモにまとめる。</p>
+<p>代替演習でも、操作結果と確認内容の画面を提出できます。</p>
+<p>分析結果と検算の一致が確認できるスクリーンショット（社外秘・個人情報は隠す）。</p>
+<h2>スクリーンショット提出</h2>
+<p>確認ポイントが読める画面を用意します。個人情報と機密情報は隠します。試作では報告受付を停止しています。</p>
+</main>
+</body>
+</html>

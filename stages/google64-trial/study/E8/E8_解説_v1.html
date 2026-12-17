@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../../assets/trial-session.js"></script>
+<title>Apps Scriptの自動通知をGeminiに書かせる</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=E8">学習画面に戻る</a>
+<a href="E8_演習_v1.html">演習を読む</a>
+<a href="E8_解説_v1.docx">解説DOCX</a>
+<a href="E8_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>Apps Scriptの自動通知をGeminiに書かせる</h1>
+<p>学習目標は「フォーム送信後の通知などを自動にできる」です。Google Workspace Business Standard を前提に、架空のデータで練習します。</p>
+<h2>フォーム送信をきっかけに通知を作る</h2>
+<p>Googleフォームに回答が届くと、連携したスプレッドシートのフォーム送信トリガーを使って処理できます。青葉商事の演習では、送るはずの通知を「通知ログ」タブに記録します。Apps Script のコードは Gemini に作成を依頼し、人が処理と権限を確認します。</p>
+<h2>テスト用の通知ログを設定する</h2>
+<ol>
+<li>
+<p>E1の練習用連携表に「通知ログ」タブを作り、1行目に「日時、部署、満足度、件名、コメント」を置きます。</p>
+</li>
+<li>
+<p>［拡張機能］から Apps Script を開きます。Gemini には「スプレッドシート側のインストール型フォーム送信トリガーで呼ぶ関数 <code>logFormSubmission(e)</code> を書いてください。回答行の並びはタイムスタンプ、部署、満足度、コメントです。<code>e.values</code> から取り出し、満足度が2以下なら件名に【要フォロー】を付け、このファイルの『通知ログ』に1行追記してください。メール送信や外部通信を行う処理は入れないでください」と指定します。</p>
+</li>
+<li>
+<p>エディタで列順とログの書き込み先を確認し、メール処理や外部通信が含まれないことを確かめてから保存します。</p>
+</li>
+<li>
+<p>［トリガー］で <code>logFormSubmission</code> を1件追加し、イベントのソースにスプレッドシート、イベントの種類にフォーム送信時を選びます。権限画面の内容を確認し、組織の許可範囲で進めます。</p>
+</li>
+<li>
+<p>フォーム画面から架空の回答を1件送信し、ログが1行だけ増えることを確認します。エディタの［実行］ではフォーム送信のイベントが渡りません。</p>
+</li>
+</ol>
+<h2>重複と誤送信を防ぐ</h2>
+<ul>
+<li>回答の編集で何度も動く <code>onEdit</code> ではなく、フォーム送信時のイベントを使います。ログが重複したときは、同じ関数のトリガーが複数ないかを確認します。演習後はテスト用トリガーを削除します。</li>
+<li>実務でメール通知を設計する場合は、初回テスト前に、コードの宛先が自分のテスト用アドレスだけであることを目視確認します。この演習の提出は通知ログで行います。</li>
+<li>エラーは、個人情報・識別子・秘密情報を伏せたエラー文、該当コード、列構成を Gemini に示して原因と修正の候補を尋ねます。</li>
+</ul>
+<h2>Business Standard で使うとき</h2>
+<p>Apps Script は Business Standard で利用できます。組織の設定によってサービスへのアクセスや権限承認に制限があります。制限があるときは、別タブで数式による通知ログを作って条件を検証します。</p>
+<h2>機能が表示されないとき</h2>
+<p>Apps Script を利用できない場合は、別タブにIF関数で満足度2以下を「【要フォロー】」とする通知ログを作り、架空回答2件で条件を照合します。</p>
+<h2>青葉商事の例</h2>
+<p>テスト回答の部署は総務、満足度は2、コメントは「資料の例を増やしてほしい」です。通知ログに1行追加され、件名欄は「【要フォロー】勉強会アンケート」になります。</p>
+<details>
+<summary>公式ヘルプと発表</summary>
+<p>2026年12月18日確認</p>
+<ul>
+<li><a href="https://developers.google.com/apps-script/guides/triggers/events?hl=ja">イベント オブジェクト（Apps Script - Google for Developers）</a></li>
+<li><a href="https://developers.google.com/apps-script/guides/triggers/installable?hl=ja">インストール型トリガー（Apps Script - Google for Developers）</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>

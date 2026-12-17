@@ -125,8 +125,8 @@ h2.qh{margin:22px 0 8px;font-size:1rem;color:var(--gold)}
 <script src="data/config.js?v=6"></script>
 <script src="assets/devtools.js?v=1"></script>
 <script src="assets/myhud.js?v=1"></script>
-<script src="data/areas.js?v=13"></script>
-<script src="data/characters.js?v=13"></script>
+<script src="data/areas.js?v=14"></script>
+<script src="data/characters.js?v=14"></script>
 <script src="data/urls.js?v=48"></script>
 <script src="data/missions/A.js"></script>
 <script src="data/missions/B.js?v=T0029b"></script>
@@ -148,7 +148,8 @@ h2.qh{margin:22px 0 8px;font-size:1rem;color:var(--gold)}
 <script src="data/trial-lessons-areaB.js?v=1"></script>
 <script src="data/trial-lessons-areaC.js?v=1"></script>
 <script src="data/trial-lessons-areaD.js?v=1"></script>
-<script src="data/trial-h1f2.js?v=5"></script>
+<script src="data/trial-lessons-areaE.js?v=1"></script>
+<script src="data/trial-h1f2.js?v=6"></script>
 <script>
 (function(){
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
@@ -169,7 +170,7 @@ h2.qh{margin:22px 0 8px;font-size:1rem;color:var(--gold)}
   document.getElementById('cGoal').textContent=(CFG.goalName||'');
   document.getElementById('tName').textContent=(ar.emoji||'')+' '+(ar.town||('エリア'+A));
   document.getElementById('tTitle').textContent=ar.title||'';
-  if((A==='C'||A==='D') && ar.sub){
+  if((A==='C'||A==='D'||A==='E') && ar.sub){
     var subtitle=document.createElement('p');
     subtitle.textContent=ar.sub;
     document.getElementById('tTitle').after(subtitle);

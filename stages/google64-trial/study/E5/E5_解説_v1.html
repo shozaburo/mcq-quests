@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../../assets/trial-session.js"></script>
+<title>AI関数で自由記述を分類・要約する</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=E5">学習画面に戻る</a>
+<a href="E5_演習_v1.html">演習を読む</a>
+<a href="E5_解説_v1.docx">解説DOCX</a>
+<a href="E5_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>AI関数で自由記述を分類・要約する</h1>
+<p>学習目標は「アンケートのコメントをセルの中で分類・要約できる」です。Google Workspace Business Standard を前提に、架空のデータで練習します。</p>
+<h2>AI関数（=AI()）で何ができるのか</h2>
+<ul>
+<li>アンケートの自由記述コメントや問合せ文を1件ずつ読んで「クレーム／要望／お礼」に分類したり、1文で要約したりする作業は、件数が増えるほど大変になる。</li>
+<li>Googleスプレッドシートの <strong>AI関数（<code>=AI()</code> または <code>=Gemini()</code>）</strong> を使うと、セルの数式として「分類・要約・感情分析・テキスト生成・Google検索からの最新情報取得」を実行できる。生成には利用上限があり、複数セルを選んだ場合は最初の350セルまでが対象。</li>
+</ul>
+<h2>基本の構文と手順</h2>
+<p><code>=AI("プロンプト", [範囲（省略可）])</code>
+- 分類の例：<code>=AI("顧客コメントを『お褒め』『改善要望』『質問』の3つのうち1つだけで分類してください", B2)</code>
+- 要約の例：<code>=AI("次のコメントを30文字以内の1文で要約してください", B2)</code>
+- 感情分析の例：<code>=AI("このコメントの感情を『肯定的』『否定的』『中立的』のいずれかで答えてください", B2)</code>
+- 手順：
+  1. セルに <code>=AI(...)</code> を入力する（またはメニュー［挿入］＞［関数］＞［AI］）。
+  2. 該当セルを選び、表示される <strong>［生成して挿入］</strong> をクリックして結果を確定する（更新したいときは［更新して挿入］）。
+  3. テーブル形式の表なら、右上の <strong>［右に AI 列を挿入］</strong> を使うと1行目のAI関数を下の行へまとめて適用できる。</p>
+<h2>知っておくべき制限事項と実務のコツ</h2>
+<ul>
+<li><strong>回答はテキストに限定される</strong>（計算や数値の厳密な集計は SUM・QUERY などの通常関数を使う）。</li>
+<li><strong>参照できるのは指定した範囲だけ</strong>：スプレッドシート全体やGoogleドライブの別ファイルは読めないため、必要な列を第2引数（範囲）に明示する。</li>
+<li><strong>元に戻す・やり直しは不可</strong>（やり直したいときは再生成する）。</li>
+<li><strong>他の関数の中に埋め込めない</strong>：<code>=IF(AI(...))</code> のような入れ子はサポートされていない。AI関数の結果セルを別の列の関数から参照する形にする。</li>
+<li><strong>分類ラベルを固定する</strong>：プロンプトで「『〜』『〜』『〜』のいずれか1語だけで出力」と指定すると、あとで COUNTIF やピボットテーブルで集計しやすくなる。</li>
+</ul>
+<h2>Business Standard で使うとき（対象プランと代替演習）</h2>
+<ul>
+<li>Google Workspace Business Standard 以上（管理者設定で Gemini in Sheets が有効）で利用できる。</li>
+<li>Business Starter や個人の無料アカウントなどで <code>=AI()</code> が使えない場合は、コメント列（10件程度）をコピーして Gemini アプリ（gemini.google.com）へ貼り、「『お褒め』『改善要望』『質問』に分類して表で出力して」と依頼し、結果をスプレッドシートへ貼り戻す方法で同じ実務フローを実践できる。</li>
+</ul>
+<h2>機能が表示されないとき</h2>
+<p>AI 関数が使えない場合は、組織で許可された Gemini アプリに架空コメントとIDを渡します。AIを利用できない場合は分類ルールを3つ決めて手で分類・要約し、同じ件数照合を行います。</p>
+<h2>青葉商事の例</h2>
+<p>「資料が読みやすい」「開始時刻を早めてほしい」「録画はありますか」「実演が役立った」「休憩を増やしてほしい」「資料はいつ届きますか」「手順が分かりやすい」「字幕を付けてほしい」「次回はいつですか」「事例が参考になった」の10件を、ID 01〜10で使います。</p>
+<details>
+<summary>公式ヘルプと発表</summary>
+<p>2026年12月18日確認</p>
+<ul>
+<li><a href="https://support.google.com/docs/answer/15877199?hl=ja">Google スプレッドシートで AI 関数を使用する（Google ドキュメント エディタ ヘルプ）</a></li>
+<li><a href="https://support.google.com/docs/answer/13952129?hl=ja">Google Workspace with Gemini の機能と対象プラン</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>
