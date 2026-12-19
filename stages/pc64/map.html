@@ -6,37 +6,693 @@ header{background:#1f4e79;color:#fff;padding:14px 16px}header h1{margin:0;font-s
 .badge{display:inline-block;background:#ffd34d;color:#222;font-weight:bold;padding:3px 10px;border-radius:12px;margin-top:6px}
 .note{font-size:13px;margin-top:6px;opacity:.9}
 .testnote{font-size:12px;margin-top:8px;opacity:.85}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding:14px}
-.ch{background:#fff;border-radius:10px;box-shadow:0 1px 4px #0002;padding:10px}
-.ch h2{font-size:16px;margin:0 0 4px}.ch .g{font-size:12px;color:#666;margin-bottom:6px}
-.sq{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.s{border:2px solid #cfd8e3;border-radius:8px;padding:6px;font-size:12px;cursor:pointer;min-height:70px;background:#fafcff}
-.s.on{border-color:#2e8b57;background:#eefaf2}.s b{display:block;color:#1f4e79}
-.s .st{font-size:11px;color:#888}.s.on .st{color:#2e8b57;font-weight:bold}
-#dlg{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:12px}
+/* T0238g 2026-12-11 一本道（章ごと）表示：他の64（google64・claude64・chatgpt64）のエリアマップと同じ見た目
+   ＝暗い紫の背景・金色の点線の道・「駅」の丸・左右に交互に並ぶカード・番号の金色バッジ・細い進み具合バー。
+   スマホは1列で、左に道を通す。 */
+.pv{display:none;background:linear-gradient(180deg,#14101c,#1d1530 45%,#241a33);color:#f2f0ea;padding:18px 12px 46px;--gold:#f5c542}
+.pv .pvin{max-width:860px;margin:0 auto}
+.pv .pvhead{text-align:center;padding:6px 0 0}
+.pv .pvgoal{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:3px 16px;font-size:.72rem;font-weight:900;letter-spacing:.14em}
+.pv .pvhead h2{font-size:1.4rem;font-weight:900;margin:10px 0 0;color:#fff}
+.pv .pvhead p{color:#b9b2a6;font-size:.85rem;margin:4px 0 0;line-height:1.7}
+.pv .pvhead p b{color:var(--gold)}
+.pv .pvall{max-width:460px;margin:14px auto 4px;display:flex;align-items:center;gap:10px;font-size:.8rem;color:#b9b2a6}
+.pv .pvall .bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.pv .pvall .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffe082,#f5c542);border-radius:99px;transition:width .8s}
+.pv .pvall b{color:var(--gold);white-space:nowrap}
+.pv .pvback{display:inline-block;margin-top:10px;background:rgba(255,255,255,.07);color:#ddd;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 16px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.pv .pvback:hover{border-color:var(--gold);color:var(--gold)}
+.pv .towns{display:grid;grid-template-columns:1fr 1fr;gap:38px 74px;margin-top:22px;position:relative;padding-bottom:64px;align-items:start}
+.pv .ch{position:relative;z-index:1;border-radius:16px;padding:12px;color:#fff;background:rgba(22,16,34,.9);border:2px solid rgba(255,255,255,.16);border-top:4px solid var(--lt,#f5c542)}
+.pv .ch .ctop{display:flex;align-items:center;gap:10px}
+.pv .ch .stepno{display:grid;place-items:center;width:28px;height:28px;flex:none;background:var(--gold);color:#1a1206;border-radius:8px;font-size:1.02rem;font-weight:900}
+.pv .ch .cin{min-width:0;flex:1}
+.pv .ch .lv{font-size:.68rem;font-weight:800;color:#ffe9b3}
+.pv .ch h2{font-size:1.02rem;font-weight:900;line-height:1.4;margin:0;color:#fff}
+.pv .ch .cdone{font-size:1.15rem;flex:none}
+.pv .ch .g{font-size:.72rem;color:#b9b2a6;margin:6px 0 4px}
+.pv .ch .cpb{margin:8px 0 2px}
+.pv .ch .cpb .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.pv .ch .cpb .bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--lt,#f5c542);transition:width .8s}
+.pv .ch .cpbt{font-size:.74rem;color:#ddd5c8;margin-top:4px;font-weight:700}
+.pv .ch .sq{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.pv .ch .s{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);border-left:4px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);cursor:pointer;min-height:46px;color:#ece7dd;transition:border-color .15s,background .15s}
+.pv .ch .s:hover,.pv .ch .s:focus-visible{border-color:var(--gold);outline:none;background:rgba(255,255,255,.1)}
+.pv .ch .s .sid{flex:none;min-width:32px;text-align:center;font-weight:900;font-size:.8rem;border-radius:8px;padding:3px 0;background:rgba(255,255,255,.14);color:#cfc6b8}
+.pv .ch .s .stt{flex:1;min-width:0;font-size:.84rem;line-height:1.5;font-weight:700}
+.pv .ch .s .sst{flex:none;display:flex;gap:5px;align-items:center;font-size:1rem;font-weight:900}
+.pv .ch .s.seen{background:linear-gradient(90deg,rgba(255,255,255,.13),rgba(255,255,255,.06));border-color:var(--lt);border-left:4px solid var(--lt)}
+.pv .ch .s.seen .sid{background:var(--c);color:#fff;box-shadow:inset 0 0 0 1px var(--lt)}
+.pv .ch .s .ck{color:#6fe3a0}.pv .ch .s .st2{color:#ffd34d;font-size:1.05rem}
+.pv .ch .s.prep{opacity:.6;border-style:dashed;border-left-style:dashed}
+.pv .ch .s .pp{font-style:normal;font-size:.7rem;font-weight:700;color:#b9b2a6;border:1px dashed rgba(255,255,255,.35);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.pv .ch.prep{opacity:.92}
+.pv .ch.full{border-color:rgba(245,197,66,.7);border-top-color:var(--lt)}
+@media(min-width:641px){
+ .pv .towns::before{content:'';position:absolute;left:50%;top:40px;bottom:40px;width:0;border-left:3px dashed rgba(245,197,66,.42);transform:translateX(-50%);z-index:0}
+ .pv .ch:nth-child(even){transform:translateY(64px)}
+ .pv .ch::before{content:'';position:absolute;top:46px;width:34px;height:0;border-top:3px dashed rgba(245,197,66,.42);z-index:0}
+ .pv .ch:nth-child(odd)::before{right:-38px}
+ .pv .ch:nth-child(even)::before{left:-38px}
+ .pv .ch::after{content:'';position:absolute;top:39px;width:15px;height:15px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(245,197,66,.22);z-index:1}
+ .pv .ch:nth-child(odd)::after{right:-47px}
+ .pv .ch:nth-child(even)::after{left:-47px}
+}
+@media(max-width:640px){
+ .pv{padding:16px 10px 40px}
+ .pv .towns{grid-template-columns:1fr;gap:16px;margin-left:16px;padding-bottom:10px}
+ .pv .towns::before{content:'';position:absolute;left:-10px;top:30px;bottom:30px;width:0;border-left:3px dashed rgba(245,197,66,.42);z-index:0}
+ .pv .ch::after{content:'';position:absolute;left:-18px;top:22px;width:15px;height:15px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(245,197,66,.22);z-index:1}
+ .pv .ch::before{content:'';position:absolute;left:-10px;top:29px;width:12px;height:0;border-top:3px dashed rgba(245,197,66,.42)}
+ .pv .ch .s .stt{font-size:.82rem}
+}
+.vlink{text-align:center;padding:38px 16px 0;font-size:12px}
+.vlink button{background:none;border:0;padding:2px 4px;font:inherit;font-size:12px;color:#8793a3;text-decoration:underline dotted;cursor:pointer}
+.vlink button:hover{color:#1f4e79}
+.xpslot{padding:14px 10px 0}.xpslot+.mwrap{padding-top:0}
+#dlg{position:fixed;inset:0;z-index:90;background:#0007;display:none;align-items:center;justify-content:center;padding:12px}
 #dlg .box{background:#fff;border-radius:12px;max-width:560px;width:100%;padding:18px}
 #dlg a.btn{display:inline-block;margin:6px 8px 0 0;padding:8px 14px;background:#1f4e79;color:#fff;border-radius:8px;text-decoration:none}
 #dlg .close{float:right;cursor:pointer;font-size:20px}
 footer{font-size:12px;color:#666;padding:10px 16px 30px}
+
+/* T0238d 2026-12-11 インフォグラフィック・アイコン／立体ブロック／進捗でカラーに */
+.mwrap{padding:14px 10px 6px;overflow-x:clip}
+.mbar{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto 10px;min-height:40px}
+.mbar .back{display:none;align-items:center;gap:4px;border:2px solid #1f4e79;background:#fff;color:#1f4e79;font:inherit;font-weight:bold;font-size:14px;border-radius:999px;padding:7px 16px;cursor:pointer;box-shadow:0 3px 0 #16395a,0 6px 12px #0002;transition:transform .12s,box-shadow .12s}
+.mbar .back:active{transform:translateY(2px);box-shadow:0 1px 0 #16395a,0 2px 6px #0002}
+.mbar .ttl{font-weight:bold;color:#1f4e79;font-size:16px;line-height:1.3}
+.mwrap.inch .mbar .back{display:inline-flex}
+.mwrap:not(.inch) .mbar{display:none}
+.mhint{font-size:13px;color:#444;text-align:center;margin:0 auto 12px;max-width:640px}
+.stage{position:relative;max-width:640px;margin:0 auto;perspective:1000px}
+.tilt{position:relative;transform:rotateX(7deg);transform-origin:50% 30%}
+.bd{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:18px 16px 24px;border-radius:26px;
+ background:radial-gradient(120% 90% at 50% 0%,#2a5d93 0%,#17406a 55%,#0f2c4a 100%);
+ box-shadow:0 22px 44px #0b1f3566,0 6px 0 #0a2038,inset 0 2px 0 #ffffff33,inset 0 -8px 18px #0005}
+#ov{transition:opacity .3s,transform .3s}
+#chv{position:absolute;inset:0}
+.chv-hide{visibility:hidden;pointer-events:none}
+.bd.hideov{opacity:0;transform:scale(1.06);pointer-events:none}
+/* --- 立体ブロック（押したくなる厚み） --- */
+.mc3{--c:#1f4e79;--d:#16395a;--l:#dbe7f5;--dd:var(--d);position:relative;aspect-ratio:1;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;color:#243447}
+.mc3 .gs{position:absolute;left:10%;right:10%;bottom:-4px;height:14px;border-radius:50%;background:#000;opacity:.4;filter:blur(7px);transition:transform .14s,opacity .14s}
+.mc3 .face{position:absolute;inset:0;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:20px 6px 8px;text-align:center;
+ background:linear-gradient(180deg,#fff 0%,#f8fbff 38%,#e3ebf5 100%);
+ box-shadow:inset 0 2px 0 #fff,inset 0 0 0 2px #ffffffaa,inset 0 -3px 0 #0000000d,0 4px 0 var(--dd),0 8px 0 var(--dd),0 9px 10px #0006;
+ transform:translateY(var(--ly,0px)) scale(var(--sc,1));transition:transform .14s,box-shadow .14s}
+.mc3 .face::before{content:"";position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(180deg,#ffffffcc,#ffffff00);pointer-events:none}
+.mc3 .band{position:absolute;left:0;right:0;top:0;height:7px;background:var(--c)}
+@media(hover:hover){
+ .mc3.chap:hover .face,.mc3.sk.on:hover .face{transform:translateY(calc(var(--ly,0px) - 5px)) scale(var(--sc,1))}
+ .mc3.chap:hover .gs,.mc3.sk.on:hover .gs{transform:scale(1.06);opacity:.5}
+}
+.mc3.chap:active .face,.mc3.sk:active .face{transform:translateY(6px) scale(1)!important;animation:none!important;box-shadow:inset 0 2px 0 #fff,inset 0 0 0 2px #ffffffaa,0 2px 0 var(--dd),0 3px 5px #0006;transition-duration:.05s}
+.mc3.chap:active .gs,.mc3.sk:active .gs{transform:scaleX(.9);opacity:.25}
+.mc3 .no{font-weight:bold;font-size:12px;color:var(--c);position:relative}
+.mc3 .sid{position:absolute;left:8px;top:11px;font-size:11px;font-weight:bold;color:var(--c);z-index:1}
+.mc3 .ic{position:relative;display:block;width:50%;aspect-ratio:1;flex:none}
+.mc3 .ic svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.mc3 .sc{font-size:13px;font-weight:bold;line-height:1.25;color:#243447;position:relative;margin-top:2px}
+.mc3 .cnt{font-size:11px;font-weight:bold;color:#5b6b7d;position:relative}
+.mc3 .tick{position:absolute;right:7px;top:9px;width:18px;height:18px;border-radius:50%;background:#2fa56a;color:#fff;font-size:12px;line-height:18px;font-weight:bold;box-shadow:0 1px 3px #0004;z-index:1}
+.mc3 .pp{position:absolute;right:6px;top:10px;font-size:10px;font-weight:bold;color:#6b7280;background:#e5e8ec;border-radius:999px;padding:1px 6px;z-index:1}
+/* アイコンの色（共通部品） */
+.ic .a{fill:var(--c)}.ic .b{fill:var(--l)}.ic .k{fill:#2f3e52}.ic .w{fill:#fff}.ic .y{fill:#ffc531}.ic .r{fill:#ea5455}.ic .g{fill:#33a86b}
+.ic .sa,.ic .sk,.ic .sw,.ic .sg,.ic .sr,.ic .sy{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.ic .sa{stroke:var(--c)}.ic .sk{stroke:#2f3e52}.ic .sw{stroke:#fff}.ic .sg{stroke:#33a86b}.ic .sr{stroke:#ea5455}.ic .sy{stroke:#ffc531}
+/* 章マス */
+.mc3.chap .face{padding-top:24px;box-shadow:inset 0 2px 0 #fff,inset 0 0 0 2px #ffffffaa,0 5px 0 var(--dd),0 9px 0 var(--dd),0 10px 12px #0007}
+.mc3.chap .ic{width:46%}
+.mc3.chap .g0{filter:grayscale(1);opacity:.5}
+.mc3.chap .g1{clip-path:inset(calc((1 - var(--p,0)) * 100%) 0 0 0);transition:clip-path .9s cubic-bezier(.2,.8,.2,1) .25s}
+.mc3.chap.full .face{box-shadow:inset 0 2px 0 #fff,inset 0 0 0 3px #ffd34d,0 4px 0 var(--dd),0 8px 0 var(--dd),0 9px 10px #0006}
+.mc3.chap.next{--ly:-12px;--sc:1.06;z-index:2}
+.mc3.chap.next .face{animation:pc64bob 2.6s ease-in-out infinite;box-shadow:inset 0 2px 0 #fff,inset 0 0 0 3px #ffd34d,0 5px 0 var(--dd),0 10px 0 var(--dd),0 15px 0 var(--d),0 17px 20px #0008}
+.mc3.chap.next .gs{height:18px;left:6%;right:6%;bottom:-12px;animation:pc64gs 2.6s ease-in-out infinite}
+.mc3 .glow{display:none}
+.mc3.next .glow{display:block;position:absolute;inset:-12px;border-radius:30px;background:radial-gradient(closest-side,#ffd34dcc,#ffd34d00);animation:pc64glow 2.6s ease-in-out infinite;pointer-events:none}
+.mc3 .shine{display:none}
+.mc3.next .shine{display:block;position:absolute;top:-30%;bottom:-30%;left:0;width:38%;background:linear-gradient(105deg,#fff0,#ffffffcc,#fff0);transform:translateX(-170%) skewX(-14deg);animation:pc64shine 3.6s ease-in-out infinite;pointer-events:none}
+.mc3 .go{display:none}
+.mc3.next .go{display:inline-block;position:relative;background:#ffc531;color:#1f2a3a;font-size:11px;font-weight:bold;border-radius:999px;padding:2px 10px;box-shadow:0 2px 0 #b8860b;white-space:nowrap}
+@keyframes pc64bob{0%,100%{transform:translateY(-12px) scale(1.06)}50%{transform:translateY(-20px) scale(1.06)}}
+@keyframes pc64gs{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(.82);opacity:.3}}
+@keyframes pc64glow{0%,100%{opacity:.35;transform:scale(.96)}50%{opacity:.9;transform:scale(1.06)}}
+@keyframes pc64shine{0%,52%{transform:translateX(-170%) skewX(-14deg)}100%{transform:translateX(420%) skewX(-14deg)}}
+/* 章マス：章番号は左上、数は右上の小さな札 */
+.mc3.chap .no{position:absolute;left:8px;top:11px;font-size:11px;z-index:1}
+.mc3.chap .cnt{position:absolute;right:6px;top:9px;background:#e8edf3;border-radius:999px;padding:1px 7px;font-size:11px;z-index:1;color:#4a5968}
+.mc3.chap.full .cnt{background:#2fa56a;color:#fff}
+.mc3.chap.next .cnt{background:#fff3c4;color:#6b4e00}
+/* 準備中（平たく沈んだ灰色） */
+.mc3.prep .face{--dd:#9aa3ad;background:linear-gradient(180deg,#d6dbe0,#c6ccd3);border:2px dashed #a6aeb8;box-shadow:inset 0 3px 6px #0003;transform:translateY(8px);animation:none;cursor:pointer}
+.mc3.prep .face::before,.mc3.prep .band{display:none}
+.mc3.prep .gs,.mc3.prep .glow,.mc3.prep .shine{display:none}
+.mc3.prep .ic svg{filter:grayscale(1) contrast(.6) brightness(1.15);opacity:.65}
+.mc3.prep .no,.mc3.prep .sid,.mc3.prep .sc,.mc3.prep .cnt{color:#7a838d}
+.mc3.prep:active .face{transform:translateY(8px)!important;box-shadow:inset 0 3px 6px #0003!important}
+/* 中央（タイトル：押せない見た目） */
+.mc3.cen{cursor:default}
+.mc3.cen .face{background:radial-gradient(circle at 50% 28%,#fff3bf,#ffd34d 70%,#f2bd2a);box-shadow:inset 0 2px 0 #fff9,0 3px 0 #b8860b,0 5px 8px #0005;gap:3px;padding:8px 6px}
+.mc3.cen .face::before{display:none}
+.mc3.cen .gs{display:none}
+.mc3.cen .c1{font-weight:bold;font-size:14px;color:#1f4e79;line-height:1.2;position:relative}
+.mc3.cen .c3{font-weight:bold;font-size:26px;color:#1f4e79;line-height:1;position:relative}
+.mc3.cen .c3 small{font-size:12px;margin-left:2px}
+.mc3.cen .pb{width:70%;height:7px;border-radius:99px;background:#fff8;overflow:hidden;position:relative}
+.mc3.cen .pb i{display:block;height:100%;background:linear-gradient(90deg,#2fa56a,#6fd29a);border-radius:99px;transition:width .8s .2s}
+.mc3.cen .c2{font-size:11px;color:#3a3320;position:relative}
+/* 章の中（スキルマス） */
+.mc3.sk .face{padding:26px 6px 8px;--dd:var(--d)}
+.mc3.sk .ic{width:52%}
+.mc3.sk.unseen:not(.prep) .face{--dd:#98a2ae;background:linear-gradient(180deg,#fff,#f1f3f6 40%,#dde2e8)}
+.mc3.sk.unseen:not(.prep) .band{background:#b4bcc6}
+.mc3.sk.unseen:not(.prep) .sid{color:#8a95a1}
+.mc3.sk.unseen:not(.prep) .ic svg{filter:grayscale(1);opacity:.55}
+.mc3.sk.seen .face{background:linear-gradient(180deg,#fff,var(--l))}
+.mc3.sk.pop .ic svg{animation:pc64pop .75s cubic-bezier(.2,.9,.3,1.3)}
+.mc3.sk.pop .face{animation:pc64flash .75s ease-out}
+@keyframes pc64pop{0%{filter:grayscale(1);opacity:.55;transform:scale(.8)}45%{filter:grayscale(0);opacity:1;transform:scale(1.28)}100%{filter:grayscale(0);opacity:1;transform:scale(1)}}
+@keyframes pc64flash{0%{box-shadow:inset 0 2px 0 #fff,0 4px 0 #98a2ae,0 8px 0 #98a2ae,0 9px 10px #0006}40%{box-shadow:inset 0 2px 0 #fff,0 0 0 4px #ffd34d,0 4px 0 var(--d),0 8px 0 var(--d),0 9px 10px #0006}100%{box-shadow:inset 0 2px 0 #fff,inset 0 0 0 2px #ffffffaa,0 4px 0 var(--d),0 8px 0 var(--d),0 9px 10px #0006}}
+.mc3.sk:hover.unseen{}
+/* 章の中央 */
+.mc3.chc{cursor:default}
+.mc3.chc .face{background:linear-gradient(180deg,var(--c),var(--d));color:#fff;box-shadow:inset 0 2px 0 #ffffff55,0 3px 0 #0006,0 5px 8px #0005;padding:8px 6px;gap:3px}
+.mc3.chc .face::before{opacity:.5}
+.mc3.chc .gs{display:none}
+.mc3.chc .plate{position:relative;width:46%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 2px 0 #0003}
+.mc3.chc .plate .ic{position:absolute;inset:14%;width:auto;aspect-ratio:auto}
+.mc3.chc .plate .g0{filter:grayscale(1);opacity:.5}
+.mc3.chc .plate .g1{clip-path:inset(calc((1 - var(--p,0)) * 100%) 0 0 0);transition:clip-path .8s ease .1s}
+.mc3.chc .no{color:#ffd34d}
+.mc3.chc .cnt{color:#fff}
+.tip{display:none}
+#rkChap{max-width:640px;margin:26px auto 0;display:none}
+#rkChap .rk{margin:0}
+@media(max-width:640px){
+ .bd{gap:10px;padding:12px 10px 16px;border-radius:20px}
+ .mc3 .face{border-radius:14px;padding:18px 3px 5px;box-shadow:inset 0 2px 0 #fff,inset 0 0 0 1.5px #ffffffaa,0 3px 0 var(--dd),0 6px 0 var(--dd),0 7px 8px #0006}
+ .mc3.chap .face{padding-top:16px}
+ .mc3.chap.next .face{box-shadow:inset 0 2px 0 #fff,inset 0 0 0 2px #ffd34d,0 3px 0 var(--dd),0 6px 0 var(--dd),0 9px 0 var(--d),0 10px 10px #0007}
+ .mc3 .no,.mc3.chap .no{font-size:10px;left:6px;top:9px}.mc3 .sid{font-size:10px;left:6px;top:9px}
+ .mc3.chap .cnt{font-size:9.5px;right:4px;top:7px;padding:0 5px}
+ .mc3 .sc{font-size:10.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .mc3 .cnt{font-size:10px}
+ .mc3 .tick{width:15px;height:15px;line-height:15px;font-size:10px;right:5px;top:7px}
+ .mc3 .pp{font-size:8px;padding:0 4px;right:4px;top:8px}
+ .mc3.sk .face{padding-top:20px;gap:1px}
+ .mc3.sk .ic{width:44%}.mc3.chap .ic{width:42%}
+ .mc3.chap .face{padding-top:20px}
+ .mc3.chc .face{padding-top:6px}
+ .mc3.next .go{font-size:9.5px;padding:1px 7px}
+ .mc3.cen .c1{font-size:11px}.mc3.cen .c3{font-size:20px}.mc3.cen .c2{display:none}
+ .mc3.chc .plate{width:40%}.mc3.chc .no{display:none}.mc3.chc .sc{font-size:10px}.mc3.chc .cnt{font-size:10px}
+ .mbar .ttl{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mc3 .face,.mc3 .gs,#ov,.mc3.chap .g1,.mc3.chc .plate .g1,.mc3.cen .pb i{transition:none!important}
+ .mc3.chap.next .face,.mc3.chap.next .gs,.mc3.next .glow,.mc3.next .shine,.mc3.sk.pop .ic svg,.mc3.sk.pop .face{animation:none!important}
+ .mc3.chap.next .face{transform:translateY(-12px) scale(1.06)}
+ .mc3.next .shine{display:none}
+}
+/* ===== T0238e クイズ・経験値・称号 ===== */
+.xpb{max-width:640px;margin:0 auto 12px;background:linear-gradient(180deg,#1f4e79,#163a5c);color:#fff;border-radius:18px;padding:10px 14px 10px;box-shadow:0 4px 0 #0f2a44,0 8px 16px #0003;cursor:pointer}
+.xpb .xr1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.xpb .xtt{font-weight:bold;font-size:15px;background:#ffffff22;border-radius:999px;padding:3px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.xpb .xtot{font-weight:bold;font-size:16px;color:#ffd34d;white-space:nowrap}
+.xpb .xtot b{font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.xpb .xbar{height:16px;border-radius:99px;background:#0b2238;margin:8px 0 6px;overflow:hidden;box-shadow:inset 0 2px 4px #0008}
+.xpb .xbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffb800,#ffd34d 60%,#fff2a8);box-shadow:inset 0 -3px 0 #0002;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.xpb .xr2{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.xpb .xr2 b{color:#ffd34d;font-size:15px;white-space:nowrap}
+.mc3.cen.tap{cursor:pointer}
+.mc3.cen .ttlchip{position:relative;font-size:11px;font-weight:bold;color:#1f4e79;background:#fffbe6;border:1.5px solid #e0a800;border-radius:999px;padding:2px 8px;max-width:94%;line-height:1.3;box-shadow:0 2px 0 #c99400}
+.mc3.cen.tap:active .face{transform:translateY(3px)}
+.mc3 .star{position:absolute;right:6px;bottom:4px;font-size:20px;line-height:1;color:#ffb800;text-shadow:0 1px 0 #a86d00,0 0 6px #fff;z-index:1}
+.mc3 .star.spop{animation:pc64star .9s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pc64star{0%{transform:scale(0) rotate(-90deg)}60%{transform:scale(1.8) rotate(15deg)}100%{transform:scale(1) rotate(0)}}
+.mc3.chap .cst{position:absolute;right:7px;bottom:6px;font-size:11px;font-weight:bold;color:#b07800;z-index:1}
+#dlg .qrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+#dlg .qzb{padding:10px 18px;background:#ffc531;color:#1f2a3a;border:0;border-radius:999px;font:inherit;font-size:15px;font-weight:bold;cursor:pointer;box-shadow:0 3px 0 #b8860b}
+#dlg .qzb:active{transform:translateY(2px);box-shadow:0 1px 0 #b8860b}
+#dlg .qst{color:#b07800;font-weight:bold;font-size:13px}#dlg .qst0{color:#777;font-size:12px}
+/* 飛び出す +XP */
+.xpburst{position:fixed;left:50%;top:22%;z-index:9999;pointer-events:none;text-align:center;transform:translateX(-50%);animation:pc64burst 1.7s cubic-bezier(.2,.9,.3,1.2) forwards}
+.xpburst .xbn{font-size:64px;font-weight:900;line-height:1;color:#ffd34d;-webkit-text-stroke:3px #7a4b00;text-shadow:0 5px 0 #7a4b00,0 10px 24px #0007;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.xpburst .xbl{display:inline-block;margin-top:8px;font-size:16px;font-weight:bold;color:#fff;background:#1f4e79;border-radius:999px;padding:4px 14px;box-shadow:0 3px 8px #0005}
+.xpburst.rm{animation:pc64fade 1.4s ease forwards}
+@keyframes pc64burst{0%{transform:translate(-50%,40px) scale(.2);opacity:0}18%{transform:translate(-50%,-10px) scale(1.25);opacity:1}30%{transform:translate(-50%,0) scale(.95)}40%{transform:translate(-50%,0) scale(1.05)}75%{transform:translate(-50%,-10px) scale(1);opacity:1}100%{transform:translate(-50%,-70px) scale(.9);opacity:0}}
+@keyframes pc64fade{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0}}
+/* クイズ */
+#qz{position:fixed;inset:0;z-index:9000;background:#0008;display:flex;align-items:center;justify-content:center;padding:12px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+#qz.on{opacity:1;visibility:visible}
+#qz .qsheet{background:#fff;border-radius:20px;width:100%;max-width:520px;padding:16px 18px 18px;box-shadow:0 20px 50px #0006;transform:translateY(30px);transition:transform .25s cubic-bezier(.2,.8,.2,1);max-height:92vh;overflow:auto}
+#qz.on .qsheet{transform:none}
+.qhd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.qhd .qid{font-weight:bold;color:#1f4e79;font-size:14px}
+.qhd .qdots{flex:1;display:flex;align-items:center;gap:6px}
+.qhd .qdots i{width:12px;height:12px;border-radius:50%;background:#dfe5ec}
+.qhd .qdots i.now{background:#ffc531;box-shadow:0 0 0 3px #ffc53155}.qhd .qdots i.o{background:#2fa56a}.qhd .qdots i.x{background:#ea5455}
+.qhd .qdots span{font-size:12px;color:#666;margin-left:4px}
+.qhd .qx{border:0;background:#eef2f6;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer;color:#445}
+.qq{font-size:18px;font-weight:bold;line-height:1.5;margin:8px 0 12px;color:#1f2a3a}
+.qch{display:flex;flex-direction:column;gap:10px}
+.qc{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:54px;padding:10px 14px;border:2px solid #cfd8e3;border-radius:14px;background:#fff;font:inherit;font-size:16px;color:#1f2a3a;cursor:pointer;box-shadow:0 3px 0 #cfd8e3;transition:transform .08s}
+.qc:active{transform:translateY(2px);box-shadow:0 1px 0 #cfd8e3}
+.qc b{flex:none;width:30px;height:30px;border-radius:50%;background:#1f4e79;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.qc.right{border-color:#2fa56a;background:#eafaf1;box-shadow:0 3px 0 #2fa56a}.qc.right b{background:#2fa56a}
+.qc.wrong{border-color:#ea5455;background:#fdeeee;box-shadow:0 3px 0 #ea5455}.qc.wrong b{background:#ea5455}
+.qc.dim{opacity:.5}.qc:disabled{cursor:default}
+.qfb{margin-top:12px}
+.qmark{font-size:26px;font-weight:900;animation:pc64pop2 .45s cubic-bezier(.2,.9,.3,1.4)}
+.qmark.ok{color:#2fa56a}.qmark.ng{color:#ea5455}
+@keyframes pc64pop2{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.qans{font-size:15px;margin-top:4px}.qexp{font-size:15px;color:#333;margin-top:6px;line-height:1.6;background:#f4f7fb;border-radius:10px;padding:8px 10px}
+.qnext{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:14px;background:#1f4e79;color:#fff;font:inherit;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 4px 0 #0f2a44}
+.qnext.sub{background:#eef2f6;color:#1f4e79;box-shadow:0 4px 0 #cfd8e3}
+.qbtns{display:flex;gap:10px}.qbtns .qnext{flex:1}
+.qres{text-align:center;padding:6px 0}
+.qbig{font-size:84px;line-height:1;color:#ffb800;text-shadow:0 4px 0 #a86d00;animation:pc64star 1s cubic-bezier(.2,.9,.3,1.4)}
+.qbig.sm{font-size:56px;color:#1f4e79;text-shadow:none;animation:none}.qbig small{font-size:24px}
+.qrt{font-size:22px;font-weight:bold;margin:8px 0 2px}.qrs{color:#555;margin:0}
+/* 称号カード */
+#tc{position:fixed;inset:0;z-index:9500;background:#0b1f35cc;display:flex;align-items:center;justify-content:center;padding:10px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#tc.on{opacity:1;visibility:visible}
+.tcard{position:relative;width:100%;max-width:360px;max-height:96vh;overflow:auto;border-radius:24px;padding:16px 18px 14px;text-align:center;color:#1f2a3a;
+ background:radial-gradient(120% 70% at 50% 0%,#fffdf2 0%,#fff6d6 45%,#ffe9a8 100%);border:4px solid #e0a800;box-shadow:0 0 0 4px #fff inset,0 20px 50px #0008}
+#tc.on .tcard.up{animation:pc64card .7s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pc64card{0%{transform:scale(.6) rotate(-4deg);opacity:0}100%{transform:none;opacity:1}}
+.tcx{position:absolute;right:10px;top:10px;border:0;background:#0000000f;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
+.tlogo{display:inline-flex;align-items:baseline;gap:4px;background:#1f4e79;color:#fff;border-radius:10px;padding:4px 12px;font-weight:bold}
+.tlogo .tl1{font-size:13px}.tlogo .tl2{font-size:22px;color:#ffd34d}
+.tup{margin-top:8px;font-size:18px;font-weight:900;color:#d9480f;letter-spacing:2px}.tup.sub{font-size:13px;color:#8a6d00;letter-spacing:0}
+.tnm{font-size:16px;font-weight:bold;margin-top:4px}
+.tmedal{font-size:46px;line-height:1.1;margin-top:2px}
+.ttl2{font-size:24px;font-weight:900;color:#7a4b00;line-height:1.3;margin:2px 0 6px}
+.tstat{display:flex;justify-content:center;gap:12px;font-size:13px}.tstat b{font-size:18px;color:#1f4e79}
+.tdots{display:flex;justify-content:center;gap:5px;margin:8px 0}
+.tdots i{width:26px;height:26px;border-radius:50%;font-style:normal;font-size:12px;font-weight:bold;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--c);border:2px solid var(--c)}
+.tdots i.cl{background:var(--c);color:#fff}.tdots i.pp{border-style:dashed;border-color:#aab;color:#aab}
+.trk{display:flex;align-items:center;gap:8px;text-align:left;margin:6px 0}
+.trk img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #ffc531;flex:none;background:#fff}
+.tbub{background:#fff;border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.5;box-shadow:0 2px 6px #0001}
+.tdate{font-size:12px;color:#6b5a2a}
+.tfoot{margin-top:4px;font-size:13px;font-weight:bold;color:#1f4e79}
+.tin{display:block;margin-top:10px;font-size:11px;color:#6b5a2a;text-align:left}
+.tin input{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:8px 10px;font:inherit;font-size:16px;border:1.5px solid #e0c060;border-radius:10px;background:#fff}
+.tnote{font-size:11px;color:#6b5a2a;margin:6px 0 0}
+.tok{margin-top:8px;padding:10px 30px;border:0;border-radius:999px;background:#1f4e79;color:#fff;font:inherit;font-weight:bold;cursor:pointer}
+@media(max-width:640px){
+ #qz{align-items:flex-end;padding:0}
+ #qz .qsheet{border-radius:22px 22px 0 0;max-width:none;padding:14px 14px calc(16px + env(safe-area-inset-bottom));transform:translateY(100%)}
+ .qq{font-size:16px;margin:4px 0 10px}
+ .qch{gap:8px}
+ .qc{min-height:48px;padding:8px 12px;font-size:15px}
+ .qc b{width:26px;height:26px;font-size:13px}
+ .qfb{margin-top:8px}.qmark{font-size:22px}.qexp{font-size:14px;padding:6px 9px}
+ .qfb .qnext,.qbtns{position:sticky;bottom:0}
+ .qnext{margin-top:10px;padding:12px}
+ .xpb{margin:0 0 10px;padding:9px 12px}
+ .xpb .xtt{font-size:13px}.xpb .xtot b{font-size:26px}
+ .xpb .xr2{font-size:12px}.xpb .xr2 b{font-size:14px}
+ .xpburst .xbn{font-size:54px}
+ .mc3.cen .ttlchip{font-size:9px;padding:1px 5px}
+ .mc3 .star{font-size:16px;right:4px;bottom:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mc3 .star.spop,.qbig,.qmark,#tc.on .tcard.up{animation:none!important}
+ .xpb .xbar i,#qz,#qz .qsheet,#tc{transition:none!important}
+}
+#dlg .shr{display:inline-block;margin:6px 8px 0 0;padding:9px 20px;background:#fff;color:#1f4e79;border:2px solid #1f4e79;border-radius:999px;font:inherit;font-size:15px;font-weight:bold;cursor:pointer;box-shadow:0 3px 0 #cfd8e3}
+#dlg .shr:active{transform:translateY(2px);box-shadow:0 1px 0 #cfd8e3}
+#dlg .row{margin-top:6px}
+#dlg .sl{display:block;margin:4px 0;padding:6px 8px;border:1px solid #cfd8e3;border-radius:8px;cursor:pointer;font-size:13px}
+#dlg .sl.on{border-color:#2e8b57;background:#eefaf2}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f4e79;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:99;max-width:92vw;text-align:center}
+#toast.on{opacity:1}
 </style></head><body>
 <header><h1>PCスキル64 ― AIを使う前の土台64スキル</h1>
 <div class="badge">試作版（ご意見募集）</div>
 <div class="note">マスを押すと中身が見られます。緑のマスは動画・スライドあり。「準備中」のマスはこれから作ります。気づいたことをぜひ教えてください。</div>
-<div class="testnote">テスト運用中：動画とスライドは第1〜6章まで。第7章以降は順次追加します。</div></header>
-<div class="grid" id="g"></div>
-<div id="dlg" onclick="if(event.target.id=='dlg')this.style.display='none'"><div class="box"><span class="close" onclick="dlg.style.display='none'">×</span><div id="dc"></div></div></div>
-<footer>教材制作：村本好美（第1〜6章）／ 章立て：2026-11-06 たたき台（未確定）／ 試作公開：2026-12-06 ／ クローバ経営研究所 実践塾</footer>
+<div class="testnote">テスト運用中：動画とスライドは第1〜7章まで。第8章は順次追加します。</div></header>
+<div id="vsw"></div>
+<div class="mwrap" id="mwrap"><div class="mbar"><button type="button" class="back" id="backBtn">← 全体にもどる</button><div class="ttl" id="mttl"></div></div><p class="mhint" id="mhint"></p><div class="stage"><div class="tilt"><div class="bd" id="ov"></div><div class="bd chv-hide" id="chv"></div></div></div><div id="rkChap"></div></div>
+<div class="pv" id="g"></div>
+<div class="vlink" id="vlink"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="dlg" onclick="if(event.target.id=='dlg')closeDlg()"><div class="box"><span class="close" onclick="closeDlg()">×</span><div id="dc"></div></div></div>
+<footer>教材制作：村本好美（第1〜7章）／ 章立て：2026-11-06 たたき台（未確定）／ 試作公開：2026-12-06 ／ クローバ経営研究所 実践塾</footer>
+<script src="data/quiz.js?v=2"></script>
+<script src="data/titles.js?v=2"></script>
 <script>
-const D={"chapters": [{"id": "A", "no": 1, "title": "パソコンの基本を固める", "group": "使える（操作の土台）"}, {"id": "B", "no": 2, "title": "文字入力とショートカット", "group": "使える（操作の土台）"}, {"id": "C", "no": 3, "title": "ファイルとフォルダを整理する", "group": "使える（操作の土台）"}, {"id": "D", "no": 4, "title": "インターネットとスマホ連携", "group": "使える（操作の土台）"}, {"id": "E", "no": 5, "title": "パスワードとアカウントを守る", "group": "守れる（安全の土台）"}, {"id": "F", "no": 6, "title": "詐欺とにせ情報を見抜く", "group": "守れる（安全の土台）"}, {"id": "G", "no": 7, "title": "個人情報と大切なデータを守る", "group": "守れる（安全の土台）"}, {"id": "H", "no": 8, "title": "AIを安全に使い始める準備", "group": "守れる（安全の土台）"}], "skills": [{"id": "A1", "chapter_id": "A", "chapter_no": 1, "chapter_title": "パソコンの基本を固める", "chapter_group": "使える（操作の土台）", "title": "電源の入れ方・切り方、再起動、スリープ", "summary": "パソコンを安全に入れて、切って、必要なときに再起動し、使わない間はスリープにできる。", "slide": "https://drive.google.com/file/d/1zzeCOeoyXR3qvIGm0c6XmDXLHy6LMoA-/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1wPMjKUJOm_q6uCk3IEPAXpQrDUIazNXe/view?usp=drivesdk"}, {"id": "A2", "chapter_id": "A", "chapter_no": 1, "chapter_title": "パソコンの基本を固める", "chapter_group": "使える（操作の土台）", "title": "マウス・タッチパッド（クリック、右クリック、ドラッグ、スクロール）", "summary": "マウスやタッチパッドで、クリック・右クリック・ドラッグ・スクロールができる。", "slide": "https://drive.google.com/file/d/1AxR6pTs_0CjbsaF6Lz_5PfLNJbye6htR/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1hbA5UFpgsUawuf2inOp2DN_AMq0r9db3/view?usp=drivesdk"}, {"id": "A3", "chapter_id": "A", "chapter_no": 1, "chapter_title": "パソコンの基本を固める", "chapter_group": "使える（操作の土台）", "title": "ウィンドウを開く・閉じる・大きさを変える・並べる", "summary": "ウィンドウの開閉、サイズ変更、並べ方を自分で操作できる。", "slide": "https://drive.google.com/file/d/1g0pJeTtZAtsnny9BN7nhXq_nB9nhLGGM/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1ucaR78xB9WGmSV3-9F65ckZGDvX91vOq/view?usp=drivesdk"}, {"id": "A4", "chapter_id": "A", "chapter_no": 1, "chapter_title": "パソコンの基本を固める", "chapter_group": "使える（操作の土台）", "title": "スタートメニューとタスクバーを使いこなす", "summary": "スタートメニューとタスクバーから、アプリの起動・切り替え・固定ができる。", "slide": "https://drive.google.com/file/d/16gpWbWNZ-RyVWQshSUJthjixmrOtzb2w/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1_6LbJgne3x960uZnlAU1-Gqsr4tsHuRs/view?usp=drivesdk"}, {"id": "A5", "chapter_id": "A", "chapter_no": 1, "chapter_title": "パソコンの基本を固める", "chapter_group": "使える（操作の土台）", "title": "設定画面の開き方（文字の大きさ・明るさ・音量）", "summary": "設定画面を開き、文字の大きさ・明るさ・音量を自分で変えられる。", "slide": "https://drive.google.com/file/d/19yKMo1tX3xiqwVKwRhZlSXkjJNBvoz3A/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1SRlnq60b8fExyQ_9KkHBZr0im3B6NyrS/view?usp=drivesdk"}, {"id": "A6", "chapter_id": "A", "chapter_no": 1, "chapter_title": "パソコンの基本を固める", "chapter_group": "使える（操作の土台）", "title": "Windows Update の確認と、再起動のタイミング", "summary": "更新の有無を確かめ、指示されたときに再起動できる。", "slide": "https://drive.google.com/file/d/1grHIRA4Opqb6wyOxyVqH_LSFvhCNkjAH/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1o34Cje3ZZ74p1ob1bk1o7b8nG1b1RrLe/view?usp=drivesdk"}, {"id": "A7", "chapter_id": "A", "chapter_no": 1, "chapter_title": "パソコンの基本を固める", "chapter_group": "使える（操作の土台）", "title": "困ったときの調べ方（ヘルプ、エラー画面を写真に撮る）", "summary": "ヘルプを使う、エラー画面を写真に残して調べる、ができる。", "slide": "https://drive.google.com/file/d/1U1ipfiLhyyk18qNL86bbJIwmhXcLpf_g/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1j1o20U_0afRLmeH3FQwQoPnXXRMinOTN/view?usp=drivesdk"}, {"id": "A8", "chapter_id": "A", "chapter_no": 1, "chapter_title": "パソコンの基本を固める", "chapter_group": "使える（操作の土台）", "title": "まとめ課題：自分のパソコンの「健康チェック表」を作る", "summary": "電源・更新・表示などの基本を点検し、自分用の健康チェック表を作る。", "slide": "https://drive.google.com/file/d/1ZQi-r8qrDTYLziFfw8icgBoZ49pwH3ux/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1WgglucgFk7Dn4iWquo4syQtX0hMO8eSE/view?usp=drivesdk"}, {"id": "B1", "chapter_id": "B", "chapter_no": 2, "chapter_title": "文字入力とショートカット", "chapter_group": "使える（操作の土台）", "title": "キーボードの配置と、ローマ字入力のこつ", "summary": "日本語と英数字の入力を切り替えて、ローマ字でひらがなを正しく打てる。", "slide": "https://drive.google.com/file/d/1JRPz_9HkATKG4cTJo9Ow-Vah6jhcSeij/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1CzQ2kZwmhRzo-BJGSHloHpRS3TtpeQ2r/view?usp=drivesdk"}, {"id": "B2", "chapter_id": "B", "chapter_no": 2, "chapter_title": "文字入力とショートカット", "chapter_group": "使える（操作の土台）", "title": "変換・再変換・確定、記号の入れ方", "summary": "変換・再変換・確定の操作と、よく使う記号の入れ方ができる。", "slide": "https://drive.google.com/file/d/10c0YmB7Q2nkPcyuUWdEYboytnq57QJ0_/view?usp=drivesdk", "video": "https://drive.google.com/file/d/14XAXc-LSyP_sQ98-v6nTvUdDX1T123EK/view?usp=drivesdk"}, {"id": "B3", "chapter_id": "B", "chapter_no": 2, "chapter_title": "文字入力とショートカット", "chapter_group": "使える（操作の土台）", "title": "辞書登録（よく使う住所・メールアドレス）", "summary": "よく使う住所やメールアドレスを辞書登録し、短い読みで出せる。", "slide": "https://drive.google.com/file/d/1RMkKMJBLbaT5-f4EUJqJLtlh-obgEBgx/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1WvGWbrOrIQ5RxKFNpAvkG2ZEskiEbrXX/view?usp=drivesdk"}, {"id": "B4", "chapter_id": "B", "chapter_no": 2, "chapter_title": "文字入力とショートカット", "chapter_group": "使える（操作の土台）", "title": "コピー・貼り付け・切り取り（Ctrl+C／V／X）", "summary": "Ctrl+C／V／X で文字やファイルをコピー・貼り付け・切り取りできる。", "slide": "https://drive.google.com/file/d/1Bo8Hs0b9SKZnxDvSuPmX6FvaGmVdJZ6q/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1qIpHRU3tDLivhiJQTk3HhwjK6YyBGzsU/view?usp=drivesdk"}, {"id": "B5", "chapter_id": "B", "chapter_no": 2, "chapter_title": "文字入力とショートカット", "chapter_group": "使える（操作の土台）", "title": "元に戻す・やり直し・全部選ぶ（Ctrl+Z／Y／A）", "summary": "Ctrl+Z／Y／A で、操作の取り消し・やり直し・全選択ができる。", "slide": "https://drive.google.com/file/d/1OCtwyNaSxWDrd-JtigdJ_iuQ8fwCmFrG/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1up7UnacaHLERnDwtVnlW6ia3tx0sXzdR/view?usp=drivesdk"}, {"id": "B6", "chapter_id": "B", "chapter_no": 2, "chapter_title": "文字入力とショートカット", "chapter_group": "使える（操作の土台）", "title": "音声入力で文章を書く（Win+H）", "summary": "Win+H の音声入力で、文章を書いて確定できる。", "slide": "https://drive.google.com/file/d/1TVm4vS-2RK4WQ9StyMZZWA_iEqIjhhxq/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1NteXMB0vlgJcu6q4D9bFwUa1JCjUEa82/view?usp=drivesdk"}, {"id": "B7", "chapter_id": "B", "chapter_no": 2, "chapter_title": "文字入力とショートカット", "chapter_group": "使える（操作の土台）", "title": "クリップボードの履歴（Win+V）とスクリーンショット（Win+Shift+S）", "summary": "Win+V で以前コピーしたものを貼り、Win+Shift+S で画面の一部を撮れる。", "slide": "https://drive.google.com/file/d/1-58BZbSLo_hNciXzxRfqib519BIkHe2B/view?usp=drivesdk", "video": "https://drive.google.com/file/d/11p-WD4spmuS49wl01lm1llDTJKOQ6fpn/view?usp=drivesdk"}, {"id": "B8", "chapter_id": "B", "chapter_no": 2, "chapter_title": "文字入力とショートカット", "chapter_group": "使える（操作の土台）", "title": "まとめ課題：ショートカット10個で1枚の文書を仕上げる", "summary": "覚えたショートカット10個を使い、1枚の文書を仕上げる。", "slide": "https://drive.google.com/file/d/1tYQFeO2bW2GsaFRifECnDLp8qcW_pVPV/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1GpKxK4kFvIaKoJEaJ9hFRvWEeCTsPnQ2/view?usp=drivesdk"}, {"id": "C1", "chapter_id": "C", "chapter_no": 3, "chapter_title": "ファイルとフォルダを整理する", "chapter_group": "使える（操作の土台）", "title": "ファイル・フォルダ・拡張子とは何か", "summary": "ファイル・フォルダ・拡張子の意味を説明し、種類を見分けられる。", "slide": "https://drive.google.com/file/d/1tIIWYtN8idNh9ZoUdZcOzf6Q3U29rrQ3/view?usp=drivesdk", "video": "https://drive.google.com/file/d/18xI6EYZd8dvvvRfNcIdfV3JMIzzaNE0H/view?usp=drivesdk"}, {"id": "C2", "chapter_id": "C", "chapter_no": 3, "chapter_title": "ファイルとフォルダを整理する", "chapter_group": "使える（操作の土台）", "title": "エクスプローラーの見方と、保存場所（デスクトップ・ドキュメント・ダウンロード）", "summary": "エクスプローラーを開き、よく使う保存場所のちがいが分かる。", "slide": "https://drive.google.com/file/d/1O84UV8qSGiIb9CI-3Pb4GWUqPrEg_cIB/view?usp=drivesdk", "video": "https://drive.google.com/file/d/13Z6n0GzLVHZv8ba2CRbk0BlDMi3P-TVm/view?usp=drivesdk"}, {"id": "C3", "chapter_id": "C", "chapter_no": 3, "chapter_title": "ファイルとフォルダを整理する", "chapter_group": "使える（操作の土台）", "title": "フォルダを作る・名前を変える・移動する", "summary": "フォルダを作り、名前を変え、別の場所へ移せる。", "slide": "https://drive.google.com/file/d/1LfuaaJECM2hyiO_GJLxbakCi_PCCSCHG/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1vcIaXpoX6z5jeF4_yNRTFnGD7uIK9NIr/view?usp=drivesdk"}, {"id": "C4", "chapter_id": "C", "chapter_no": 3, "chapter_title": "ファイルとフォルダを整理する", "chapter_group": "使える（操作の土台）", "title": "わかりやすい名前の付け方（日付_内容）", "summary": "日付と内容が分かる名前を付けられる。", "slide": "https://drive.google.com/file/d/1vnjCOTkpeLg5imjHdfBtMMtwULTaQXof/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1BUsbnheSkbT7b-uuaYlksbPTG3lauHeE/view?usp=drivesdk"}, {"id": "C5", "chapter_id": "C", "chapter_no": 3, "chapter_title": "ファイルとフォルダを整理する", "chapter_group": "使える（操作の土台）", "title": "検索で見つける、「最近使ったもの」から探す", "summary": "検索や「最近使ったもの」から、目的のファイルを見つけられる。", "slide": "https://drive.google.com/file/d/1os2zvOSnpUM42i33P5iOHaf0ypyz4ykq/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1WXnTOFvfFLXEAP-YhyAOYtyDIzyXlqyz/view?usp=drivesdk"}, {"id": "C6", "chapter_id": "C", "chapter_no": 3, "chapter_title": "ファイルとフォルダを整理する", "chapter_group": "使える（操作の土台）", "title": "圧縮（ZIP）と展開", "summary": "フォルダをZIPにまとめ、届いたZIPを展開できる。", "slide": "https://drive.google.com/file/d/14Q8_HMnG4sVjuqEKT5Pzwm439sMAPtqc/view?usp=drivesdk", "video": "https://drive.google.com/file/d/19EZnAcHO7rgHm6pZXERbVe5gVaJF3-fc/view?usp=drivesdk"}, {"id": "C7", "chapter_id": "C", "chapter_no": 3, "chapter_title": "ファイルとフォルダを整理する", "chapter_group": "使える（操作の土台）", "title": "ごみ箱と元に戻し方", "summary": "消したファイルをごみ箱から元の場所に戻せる。", "slide": "https://drive.google.com/file/d/1iZHwyEqxqJ_Ll7Pntknlw1XH7r_4Fw6k/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1X-uqDEd42WmkXV4DxhJJ0NytEKLEmj03/view?usp=drivesdk"}, {"id": "C8", "chapter_id": "C", "chapter_no": 3, "chapter_title": "ファイルとフォルダを整理する", "chapter_group": "使える（操作の土台）", "title": "まとめ課題：ダウンロードフォルダを片付けて、自分の整理ルールを作る", "summary": "ダウンロードフォルダを整理し、自分の保存ルールを1つ決める。", "slide": "https://drive.google.com/file/d/1ay0lgHLjUIyYYrk9WenZVLg3dhDtDRx1/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1SlIdEcaTXcW2UCeKW9byRF49cx8WhXh9/view?usp=drivesdk"}, {"id": "D1", "chapter_id": "D", "chapter_no": 4, "chapter_title": "インターネットとスマホ連携", "chapter_group": "使える（操作の土台）", "title": "ブラウザの基本（タブ、戻る、更新、ブックマーク）", "summary": "タブ・戻る・更新・ブックマークの基本操作ができる。", "slide": "https://drive.google.com/file/d/1_TFZIl0kRHFpscbDj1Gl1JMBdU3-WmYj/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1Tj5l-NHnAxxfDuxZieWeB5M3eREnwWmi/view?usp=drivesdk"}, {"id": "D2", "chapter_id": "D", "chapter_no": 4, "chapter_title": "インターネットとスマホ連携", "chapter_group": "使える（操作の土台）", "title": "上手な検索のしかた（言葉の選び方、公式サイトの見分け方）", "summary": "検索語を工夫し、公式サイトかどうかを見分けられる。", "slide": "https://drive.google.com/file/d/1yDCQpwYcE-l4ldoGinko6DiAnReOlaIx/view?usp=drivesdk", "video": "https://drive.google.com/file/d/18hVu1FkWAt9xMeY4sLgjwV3FXJQfNdjP/view?usp=drivesdk"}, {"id": "D3", "chapter_id": "D", "chapter_no": 4, "chapter_title": "インターネットとスマホ連携", "chapter_group": "使える（操作の土台）", "title": "PDFを開く・印刷する・PDFで保存する", "summary": "PDFを開き、印刷し、文書をPDFとして保存できる。", "slide": "https://drive.google.com/file/d/1MiEmTpE38eceeeCWWX5rK-qicBtMi_UI/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1a3C65RuxIFAgejFhiiqyiOydhMJgZz-a/view?usp=drivesdk"}, {"id": "D4", "chapter_id": "D", "chapter_no": 4, "chapter_title": "インターネットとスマホ連携", "chapter_group": "使える（操作の土台）", "title": "画像の保存・切り抜き・縮小", "summary": "画像を保存し、切り抜きや縮小ができる。", "slide": "https://drive.google.com/file/d/1S47GrdwwZaNYuKvSSbdXQ0h6p1vNGrOQ/view?usp=drivesdk", "video": "https://drive.google.com/file/d/196glXQ5hseDrgxuOuuMTmfg1PaAGfb_P/view?usp=drivesdk"}, {"id": "D5", "chapter_id": "D", "chapter_no": 4, "chapter_title": "インターネットとスマホ連携", "chapter_group": "使える（操作の土台）", "title": "スマホの写真をパソコンに送る", "summary": "スマホの写真をパソコンへ送って保存できる。", "slide": "https://drive.google.com/file/d/1XiBMu0C8cDcDYygY4GyYzn2XiBRiGP6V/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1LkBPAfDrvXNQytASUQHDIxZRDMblxQ-U/view?usp=drivesdk"}, {"id": "D6", "chapter_id": "D", "chapter_no": 4, "chapter_title": "インターネットとスマホ連携", "chapter_group": "使える（操作の土台）", "title": "QRコードの読み取りと作り方", "summary": "QRコードを読み取り、簡単なQRを作れる。", "slide": "https://drive.google.com/file/d/1MLmJQo1jrto84HG2kvtq-xFWyBizNQip/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1-w_YGVi0AX_tEwRq0ffgtHdnTKHSQCpq/view?usp=drivesdk"}, {"id": "D7", "chapter_id": "D", "chapter_no": 4, "chapter_title": "インターネットとスマホ連携", "chapter_group": "使える（操作の土台）", "title": "クラウドにバックアップする（写真・連絡先）", "summary": "写真や連絡先をクラウドにバックアップできる。", "slide": "https://drive.google.com/file/d/156cR6YicHG92U3wmvxXmjc9KpZrtSuLb/view?usp=drivesdk", "video": "https://drive.google.com/file/d/10mb97MwzRF3o8-gEX0ipc64bqdsitd8S/view?usp=drivesdk"}, {"id": "D8", "chapter_id": "D", "chapter_no": 4, "chapter_title": "インターネットとスマホ連携", "chapter_group": "使える（操作の土台）", "title": "まとめ課題：スマホの写真を整理してパソコンで1枚の案内にまとめる", "summary": "スマホの写真を整理し、パソコンで1枚の案内にまとめる。", "slide": "https://drive.google.com/file/d/1i-Qo0EaFHf7QZVy-z25JHzIIvUJLqqFH/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1eZRoK4hCtzKzP919phSVz8WuVd2aJeWy/view?usp=drivesdk"}, {"id": "E1", "chapter_id": "E", "chapter_no": 5, "chapter_title": "パスワードとアカウントを守る", "chapter_group": "守れる（安全の土台）", "title": "よくある被害を知る（乗っ取り、なりすまし）", "summary": "アカウント乗っ取りやなりすましなど、よくある被害の仕組みが分かる。", "slide": "https://drive.google.com/file/d/1iWn2RLsRN4PRgh8M6VZt3TwsiaSrwNL0/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1lfvqqjpgxd2bh4A5KwOT4fzvcGBFz1xZ/view?usp=drivesdk"}, {"id": "E2", "chapter_id": "E", "chapter_no": 5, "chapter_title": "パスワードとアカウントを守る", "chapter_group": "守れる（安全の土台）", "title": "強いパスワードの作り方と、使い回しをやめる", "summary": "長くてサービスごとに違うパスワードを作れる。", "slide": "https://drive.google.com/file/d/12Vcc0X_eJduQnd0rmZbUa33iatwEkF2K/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1isHG7-RK6ILPVqizp2wTuWL-Zy4hymyg/view?usp=drivesdk"}, {"id": "E3", "chapter_id": "E", "chapter_no": 5, "chapter_title": "パスワードとアカウントを守る", "chapter_group": "守れる（安全の土台）", "title": "パスワード管理（ブラウザ・管理アプリ）", "summary": "ブラウザや管理アプリにパスワードを覚えさせ、安全に使える。", "slide": "https://drive.google.com/file/d/1HA1Ig_wAYJ2Nf6d4bGPBczzuZq99mK9v/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1smFILvrw7ydUEEPdpjj53HnOJ0FKR8IQ/view?usp=drivesdk"}, {"id": "E4", "chapter_id": "E", "chapter_no": 5, "chapter_title": "パスワードとアカウントを守る", "chapter_group": "守れる（安全の土台）", "title": "二段階認証（SMS・認証アプリ）", "summary": "大事なアカウントに二段階認証を設定できる。", "slide": "https://drive.google.com/file/d/1uB9MNpwvZf66fg2DoPJOQT28H33pwYmA/view?usp=drivesdk", "video": "https://drive.google.com/file/d/13rbbr9TxK-ts93FdZRtQCdr6sYgNOrum/view?usp=drivesdk"}, {"id": "E5", "chapter_id": "E", "chapter_no": 5, "chapter_title": "パスワードとアカウントを守る", "chapter_group": "守れる（安全の土台）", "title": "パスキーとは何か、どう設定するか", "summary": "パスキーの意味を知り、対応サービスで設定できる。", "slide": "https://drive.google.com/file/d/1c9lUpo0trYIATVFADS-rfmkJ_wfhp2K3/view?usp=drivesdk", "video": "https://drive.google.com/file/d/13WIE859ksQlwTN1uJpXobRPSWYGka8XC/view?usp=drivesdk"}, {"id": "E6", "chapter_id": "E", "chapter_no": 5, "chapter_title": "パスワードとアカウントを守る", "chapter_group": "守れる（安全の土台）", "title": "ログイン履歴の確認と、ほかの端末からのログアウト", "summary": "ログイン履歴を確かめ、使っていない端末からログアウトできる。", "slide": "https://drive.google.com/file/d/193Nmp_AHYBos-96nyBFdKCHULYe1t132/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1hn0efh6AuyfTsAfawkCdT3rg730zNLBW/view?usp=drivesdk"}, {"id": "E7", "chapter_id": "E", "chapter_no": 5, "chapter_title": "パスワードとアカウントを守る", "chapter_group": "守れる（安全の土台）", "title": "画面ロック・端末をなくしたときの探し方", "summary": "画面ロックをかけ、なくしたときの探し方が分かる。", "slide": "https://drive.google.com/file/d/10XMy4C7GqnernqHxvAXmPpfPiTX9Ujb2/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1mcc7RYB_a_7CPcOAJQ8lIvmi6P9qlQgt/view?usp=drivesdk"}, {"id": "E8", "chapter_id": "E", "chapter_no": 5, "chapter_title": "パスワードとアカウントを守る", "chapter_group": "守れる（安全の土台）", "title": "まとめ課題：大事なアカウント5つの守りを点検する", "summary": "大事なアカウント5つのパスワードと二段階認証を点検する。", "slide": "https://drive.google.com/file/d/1M3Bbs5qOlhZIW23t0towoOjZIPl3f20b/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1qE7cqeoP7B8u2xNVuz0pq353OixoR3KJ/view?usp=drivesdk"}, {"id": "F1", "chapter_id": "F", "chapter_no": 6, "chapter_title": "詐欺とにせ情報を見抜く", "chapter_group": "守れる（安全の土台）", "title": "にせメール・にせSMS（フィッシング）の見分け方", "summary": "差出人やリンクを確かめ、にせメール・SMSを開かずに対処できる。", "slide": "https://drive.google.com/file/d/17UNobwST1RqOYoCN_0Qo05-REBux88yK/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1qoOPdK8uO-gv40LuibfBSZ__Ash4R-cF/view?usp=drivesdk"}, {"id": "F2", "chapter_id": "F", "chapter_no": 6, "chapter_title": "詐欺とにせ情報を見抜く", "chapter_group": "守れる（安全の土台）", "title": "にせサイト・にせの警告画面（サポート詐欺）への対応", "summary": "にせサイトやにせの警告に乗らず、公式の窓口で確かめられる。", "slide": "https://drive.google.com/file/d/1GOCb5DgJ6nQeiJSitrIeOhAwDSIYnA3a/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1XqXvNiGwDyE1s2hfLcB1eRxo8HgX1KFd/view?usp=drivesdk"}, {"id": "F3", "chapter_id": "F", "chapter_no": 6, "chapter_title": "詐欺とにせ情報を見抜く", "chapter_group": "守れる（安全の土台）", "title": "SNSの投資詐欺・なりすまし広告", "summary": "SNS上の投資話やなりすまし広告の特徴を見分けられる。", "slide": "https://drive.google.com/file/d/16uPGkKdPfDi3XwNXg8va5KjfHkSCqp8f/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1KcPv_YNLYBl04aeH-_w8WDm7a_JbdzN9/view?usp=drivesdk"}, {"id": "F4", "chapter_id": "F", "chapter_no": 6, "chapter_title": "詐欺とにせ情報を見抜く", "chapter_group": "守れる（安全の土台）", "title": "電話・ネット決済の詐欺", "summary": "電話やネット決済の詐欺の典型的な手口に気づける。", "slide": "https://drive.google.com/file/d/1D0pg_dBjnyIZLJdK5qyigtPOQ7iFoCjZ/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1jjpvCwHwMWhZt2RZiOE_ngS_lgmUauPD/view?usp=drivesdk"}, {"id": "F5", "chapter_id": "F", "chapter_no": 6, "chapter_title": "詐欺とにせ情報を見抜く", "chapter_group": "守れる（安全の土台）", "title": "にせ情報・デマの見分け方（出典・日付・発信者）", "summary": "出典・日付・発信者を見て、情報の信頼性を確かめられる。", "slide": "https://drive.google.com/file/d/1CN90odrZYeMmkOOXXXOTYgPeoZSO5Vlt/view?usp=drivesdk", "video": "https://drive.google.com/file/d/12RO_EpK7x9FEClAkBHW2c6H_4ClXE8NX/view?usp=drivesdk"}, {"id": "F6", "chapter_id": "F", "chapter_no": 6, "chapter_title": "詐欺とにせ情報を見抜く", "chapter_group": "守れる（安全の土台）", "title": "ディープフェイク（にせ画像・にせ音声）を疑う目", "summary": "にせ画像・にせ音声があり得ることを知り、うのみにしない。", "slide": "https://drive.google.com/file/d/1py4u0_He6lEekAyIDe07Z5HyUXA9T_fs/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1Mw67uQav1KzlPTg8J_q5yWOUeEgtVWtG/view?usp=drivesdk"}, {"id": "F7", "chapter_id": "F", "chapter_no": 6, "chapter_title": "詐欺とにせ情報を見抜く", "chapter_group": "守れる（安全の土台）", "title": "子ども・親を守る家族の約束", "summary": "家族で決めておきたい、ネットの安全ルールが分かる。", "slide": "https://drive.google.com/file/d/19zRxFv6m3aKiM4giET7ZPY0zbopIcOy7/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1BCQoLQcT2Z_pocPYKQ7iCYEpCGXrGZsj/view?usp=drivesdk"}, {"id": "F8", "chapter_id": "F", "chapter_no": 6, "chapter_title": "詐欺とにせ情報を見抜く", "chapter_group": "守れる（安全の土台）", "title": "まとめ課題：本物とにせものの見分けクイズを解く", "summary": "本物とにせものを見分ける課題を通して、確認の習慣を付ける。", "slide": "https://drive.google.com/file/d/15wFmZkrj-TNcZU4WJc0A5jop2nk-Ys1g/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1c-ZWr0QPtuCzKfIhZeUajlotvmQJVqSv/view?usp=drivesdk"}, {"id": "G1", "chapter_id": "G", "chapter_no": 7, "chapter_title": "個人情報と大切なデータを守る", "chapter_group": "守れる（安全の土台）", "title": "個人情報とは何か、出してはいけない情報", "summary": "個人情報の範囲と、出してはいけない情報の例が分かる。", "slide": null, "video": null}, {"id": "G2", "chapter_id": "G", "chapter_no": 7, "chapter_title": "個人情報と大切なデータを守る", "chapter_group": "守れる（安全の土台）", "title": "SNSに載せる前のチェック（位置情報・写り込み）", "summary": "位置情報や写り込みを確認してから投稿できる。", "slide": null, "video": null}, {"id": "G3", "chapter_id": "G", "chapter_no": 7, "chapter_title": "個人情報と大切なデータを守る", "chapter_group": "守れる（安全の土台）", "title": "ウイルス対策ソフトとWindowsセキュリティ", "summary": "Windowsセキュリティなど、対策ソフトの状態を確かめられる。", "slide": null, "video": null}, {"id": "G4", "chapter_id": "G", "chapter_no": 7, "chapter_title": "個人情報と大切なデータを守る", "chapter_group": "守れる（安全の土台）", "title": "ランサムウェアに備える", "summary": "ランサムウェアの危険を知り、バックアップなどの備えができる。", "slide": null, "video": null}, {"id": "G5", "chapter_id": "G", "chapter_no": 7, "chapter_title": "個人情報と大切なデータを守る", "chapter_group": "守れる（安全の土台）", "title": "アプリの権限と通知を見直す", "summary": "アプリの権限と通知を見直し、不要なものはオフにできる。", "slide": null, "video": null}, {"id": "G6", "chapter_id": "G", "chapter_no": 7, "chapter_title": "個人情報と大切なデータを守る", "chapter_group": "守れる（安全の土台）", "title": "共有リンクの範囲（誰に見えるか）を確かめる", "summary": "共有リンクが誰に見えるかを確かめ、範囲を適切にできる。", "slide": null, "video": null}, {"id": "G7", "chapter_id": "G", "chapter_no": 7, "chapter_title": "個人情報と大切なデータを守る", "chapter_group": "守れる（安全の土台）", "title": "バックアップと、元に戻す練習", "summary": "大事なデータを別の場所にコピーし、戻す手順を一度ためせる。", "slide": null, "video": null}, {"id": "G8", "chapter_id": "G", "chapter_no": 7, "chapter_title": "個人情報と大切なデータを守る", "chapter_group": "守れる（安全の土台）", "title": "まとめ課題：自分の「データの守り方」1枚を作る", "summary": "自分のデータの守り方を1枚にまとめる。", "slide": null, "video": null}, {"id": "H1", "chapter_id": "H", "chapter_no": 8, "chapter_title": "AIを安全に使い始める準備", "chapter_group": "守れる（安全の土台）", "title": "生成AIとは何か、できること・できないこと", "summary": "生成AIの得意・不得意を説明できる。", "slide": null, "video": null}, {"id": "H2", "chapter_id": "H", "chapter_no": 8, "chapter_title": "AIを安全に使い始める準備", "chapter_group": "守れる（安全の土台）", "title": "AIに入れてはいけない情報（個人情報・会社の秘密）", "summary": "個人情報や会社の秘密をAIに入れない、と自分で判断できる。", "slide": null, "video": null}, {"id": "H3", "chapter_id": "H", "chapter_no": 8, "chapter_title": "AIを安全に使い始める準備", "chapter_group": "守れる（安全の土台）", "title": "AIはまちがえることがある：答えの確かめ方", "summary": "AIの答えをうのみにせず、出典や自分の画面で確かめられる。", "slide": null, "video": null}, {"id": "H4", "chapter_id": "H", "chapter_no": 8, "chapter_title": "AIを安全に使い始める準備", "chapter_group": "守れる（安全の土台）", "title": "著作権と、他人の画像・文章の扱い", "summary": "他人の画像や文章の扱いと、著作権の基本が分かる。", "slide": null, "video": null}, {"id": "H5", "chapter_id": "H", "chapter_no": 8, "chapter_title": "AIを安全に使い始める準備", "chapter_group": "守れる（安全の土台）", "title": "AIが作ったにせ画像・にせ音声に気づく", "summary": "AIが作ったにせ画像・にせ音声があり得ることを知り、疑って確かめられる。", "slide": null, "video": null}, {"id": "H6", "chapter_id": "H", "chapter_no": 8, "chapter_title": "AIを安全に使い始める準備", "chapter_group": "守れる（安全の土台）", "title": "はじめての質問を安全に試す", "summary": "個人情報を入れずに、安全な質問を1つためせる。", "slide": null, "video": null}, {"id": "H7", "chapter_id": "H", "chapter_no": 8, "chapter_title": "AIを安全に使い始める準備", "chapter_group": "守れる（安全の土台）", "title": "困ったときの初動（だまされた・流出した・乗っ取られた）", "summary": "だまされた・流出した・乗っ取られたときの、最初の行動が分かる。", "slide": null, "video": null}, {"id": "H8", "chapter_id": "H", "chapter_no": 8, "chapter_title": "AIを安全に使い始める準備", "chapter_group": "守れる（安全の土台）", "title": "まとめ課題：自分の「安全チェックリスト」を完成させ、次のコースへ進む", "summary": "安全チェックリストを完成させ、既存のAIコースへ進む準備ができる。", "slide": null, "video": null}]};
+const D={"chapters": [{"id": "A", "no": 1, "title": "パソコンの基本を固める", "group": "使える（操作の土台）"}, {"id": "B", "no": 2, "title": "文字入力とショートカット", "group": "使える（操作の土台）"}, {"id": "C", "no": 3, "title": "ファイルとフォルダを整理する", "group": "使える（操作の土台）"}, {"id": "D", "no": 4, "title": "インターネットとスマホ連携", "group": "使える（操作の土台）"}, {"id": "E", "no": 5, "title": "パスワードとアカウントを守る", "group": "守れる（安全の土台）"}, {"id": "F", "no": 6, "title": "詐欺とにせ情報を見抜く", "group": "守れる（安全の土台）"}, {"id": "G", "no": 7, "title": "個人情報と大切なデータを守る", "group": "守れる（安全の土台）"}, {"id": "H", "no": 8, "title": "AIを安全に使い始める準備", "group": "守れる（安全の土台）"}], "skills": [{"id": "A1", "chapter_id": "A", "chapter_no": 1, "chapter_title": "パソコンの基本を固める", "chapter_group": "使える（操作の土台）", "title": "電源の入れ方・切り方、再起動、スリープ", "summary": "パソコンを安全に入れて、切って、必要なときに再起動し、使わない間はスリープにできる。", "slide": "https://drive.google.com/file/d/1zzeCOeoyXR3qvIGm0c6XmDXLHy6LMoA-/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1wPMjKUJOm_q6uCk3IEPAXpQrDUIazNXe/view?usp=drivesdk"}, {"id": "A2", "chapter_id": "A", "chapter_no": 1, "chapter_title": "パソコンの基本を固める", "chapter_group": "使える（操作の土台）", "title": "マウス・タッチパッド（クリック、右クリック、ドラッグ、スクロール）", "summary": "マウスやタッチパッドで、クリック・右クリック・ドラッグ・スクロールができる。", "slide": "https://drive.google.com/file/d/1AxR6pTs_0CjbsaF6Lz_5PfLNJbye6htR/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1hbA5UFpgsUawuf2inOp2DN_AMq0r9db3/view?usp=drivesdk"}, {"id": "A3", "chapter_id": "A", "chapter_no": 1, "chapter_title": "パソコンの基本を固める", "chapter_group": "使える（操作の土台）", "title": "ウィンドウを開く・閉じる・大きさを変える・並べる", "summary": "ウィンドウの開閉、サイズ変更、並べ方を自分で操作できる。", "slide": "https://drive.google.com/file/d/1g0pJeTtZAtsnny9BN7nhXq_nB9nhLGGM/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1ucaR78xB9WGmSV3-9F65ckZGDvX91vOq/view?usp=drivesdk"}, {"id": "A4", "chapter_id": "A", "chapter_no": 1, "chapter_title": "パソコンの基本を固める", "chapter_group": "使える（操作の土台）", "title": "スタートメニューとタスクバーを使いこなす", "summary": "スタートメニューとタスクバーから、アプリの起動・切り替え・固定ができる。", "slide": "https://drive.google.com/file/d/16gpWbWNZ-RyVWQshSUJthjixmrOtzb2w/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1_6LbJgne3x960uZnlAU1-Gqsr4tsHuRs/view?usp=drivesdk"}, {"id": "A5", "chapter_id": "A", "chapter_no": 1, "chapter_title": "パソコンの基本を固める", "chapter_group": "使える（操作の土台）", "title": "設定画面の開き方（文字の大きさ・明るさ・音量）", "summary": "設定画面を開き、文字の大きさ・明るさ・音量を自分で変えられる。", "slide": "https://drive.google.com/file/d/19yKMo1tX3xiqwVKwRhZlSXkjJNBvoz3A/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1SRlnq60b8fExyQ_9KkHBZr0im3B6NyrS/view?usp=drivesdk"}, {"id": "A6", "chapter_id": "A", "chapter_no": 1, "chapter_title": "パソコンの基本を固める", "chapter_group": "使える（操作の土台）", "title": "Windows Update の確認と、再起動のタイミング", "summary": "更新の有無を確かめ、指示されたときに再起動できる。", "slide": "https://drive.google.com/file/d/1grHIRA4Opqb6wyOxyVqH_LSFvhCNkjAH/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1o34Cje3ZZ74p1ob1bk1o7b8nG1b1RrLe/view?usp=drivesdk"}, {"id": "A7", "chapter_id": "A", "chapter_no": 1, "chapter_title": "パソコンの基本を固める", "chapter_group": "使える（操作の土台）", "title": "困ったときの調べ方（ヘルプ、エラー画面を写真に撮る）", "summary": "ヘルプを使う、エラー画面を写真に残して調べる、ができる。", "slide": "https://drive.google.com/file/d/1U1ipfiLhyyk18qNL86bbJIwmhXcLpf_g/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1j1o20U_0afRLmeH3FQwQoPnXXRMinOTN/view?usp=drivesdk"}, {"id": "A8", "chapter_id": "A", "chapter_no": 1, "chapter_title": "パソコンの基本を固める", "chapter_group": "使える（操作の土台）", "title": "まとめ課題：自分のパソコンの「健康チェック表」を作る", "summary": "電源・更新・表示などの基本を点検し、自分用の健康チェック表を作る。", "slide": "https://drive.google.com/file/d/1ZQi-r8qrDTYLziFfw8icgBoZ49pwH3ux/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1WgglucgFk7Dn4iWquo4syQtX0hMO8eSE/view?usp=drivesdk"}, {"id": "B1", "chapter_id": "B", "chapter_no": 2, "chapter_title": "文字入力とショートカット", "chapter_group": "使える（操作の土台）", "title": "キーボードの配置と、ローマ字入力のこつ", "summary": "日本語と英数字の入力を切り替えて、ローマ字でひらがなを正しく打てる。", "slide": "https://drive.google.com/file/d/1JRPz_9HkATKG4cTJo9Ow-Vah6jhcSeij/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1CzQ2kZwmhRzo-BJGSHloHpRS3TtpeQ2r/view?usp=drivesdk"}, {"id": "B2", "chapter_id": "B", "chapter_no": 2, "chapter_title": "文字入力とショートカット", "chapter_group": "使える（操作の土台）", "title": "変換・再変換・確定、記号の入れ方", "summary": "変換・再変換・確定の操作と、よく使う記号の入れ方ができる。", "slide": "https://drive.google.com/file/d/10c0YmB7Q2nkPcyuUWdEYboytnq57QJ0_/view?usp=drivesdk", "video": "https://drive.google.com/file/d/14XAXc-LSyP_sQ98-v6nTvUdDX1T123EK/view?usp=drivesdk"}, {"id": "B3", "chapter_id": "B", "chapter_no": 2, "chapter_title": "文字入力とショートカット", "chapter_group": "使える（操作の土台）", "title": "辞書登録（よく使う住所・メールアドレス）", "summary": "よく使う住所やメールアドレスを辞書登録し、短い読みで出せる。", "slide": "https://drive.google.com/file/d/1RMkKMJBLbaT5-f4EUJqJLtlh-obgEBgx/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1WvGWbrOrIQ5RxKFNpAvkG2ZEskiEbrXX/view?usp=drivesdk"}, {"id": "B4", "chapter_id": "B", "chapter_no": 2, "chapter_title": "文字入力とショートカット", "chapter_group": "使える（操作の土台）", "title": "コピー・貼り付け・切り取り（Ctrl+C／V／X）", "summary": "Ctrl+C／V／X で文字やファイルをコピー・貼り付け・切り取りできる。", "slide": "https://drive.google.com/file/d/1Bo8Hs0b9SKZnxDvSuPmX6FvaGmVdJZ6q/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1qIpHRU3tDLivhiJQTk3HhwjK6YyBGzsU/view?usp=drivesdk"}, {"id": "B5", "chapter_id": "B", "chapter_no": 2, "chapter_title": "文字入力とショートカット", "chapter_group": "使える（操作の土台）", "title": "元に戻す・やり直し・全部選ぶ（Ctrl+Z／Y／A）", "summary": "Ctrl+Z／Y／A で、操作の取り消し・やり直し・全選択ができる。", "slide": "https://drive.google.com/file/d/1OCtwyNaSxWDrd-JtigdJ_iuQ8fwCmFrG/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1up7UnacaHLERnDwtVnlW6ia3tx0sXzdR/view?usp=drivesdk"}, {"id": "B6", "chapter_id": "B", "chapter_no": 2, "chapter_title": "文字入力とショートカット", "chapter_group": "使える（操作の土台）", "title": "音声入力で文章を書く（Win+H）", "summary": "Win+H の音声入力で、文章を書いて確定できる。", "slide": "https://drive.google.com/file/d/1TVm4vS-2RK4WQ9StyMZZWA_iEqIjhhxq/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1NteXMB0vlgJcu6q4D9bFwUa1JCjUEa82/view?usp=drivesdk"}, {"id": "B7", "chapter_id": "B", "chapter_no": 2, "chapter_title": "文字入力とショートカット", "chapter_group": "使える（操作の土台）", "title": "クリップボードの履歴（Win+V）とスクリーンショット（Win+Shift+S）", "summary": "Win+V で以前コピーしたものを貼り、Win+Shift+S で画面の一部を撮れる。", "slide": "https://drive.google.com/file/d/1-58BZbSLo_hNciXzxRfqib519BIkHe2B/view?usp=drivesdk", "video": "https://drive.google.com/file/d/11p-WD4spmuS49wl01lm1llDTJKOQ6fpn/view?usp=drivesdk"}, {"id": "B8", "chapter_id": "B", "chapter_no": 2, "chapter_title": "文字入力とショートカット", "chapter_group": "使える（操作の土台）", "title": "まとめ課題：ショートカット10個で1枚の文書を仕上げる", "summary": "覚えたショートカット10個を使い、1枚の文書を仕上げる。", "slide": "https://drive.google.com/file/d/1tYQFeO2bW2GsaFRifECnDLp8qcW_pVPV/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1GpKxK4kFvIaKoJEaJ9hFRvWEeCTsPnQ2/view?usp=drivesdk"}, {"id": "C1", "chapter_id": "C", "chapter_no": 3, "chapter_title": "ファイルとフォルダを整理する", "chapter_group": "使える（操作の土台）", "title": "ファイル・フォルダ・拡張子とは何か", "summary": "ファイル・フォルダ・拡張子の意味を説明し、種類を見分けられる。", "slide": "https://drive.google.com/file/d/1tIIWYtN8idNh9ZoUdZcOzf6Q3U29rrQ3/view?usp=drivesdk", "video": "https://drive.google.com/file/d/18xI6EYZd8dvvvRfNcIdfV3JMIzzaNE0H/view?usp=drivesdk"}, {"id": "C2", "chapter_id": "C", "chapter_no": 3, "chapter_title": "ファイルとフォルダを整理する", "chapter_group": "使える（操作の土台）", "title": "エクスプローラーの見方と、保存場所（デスクトップ・ドキュメント・ダウンロード）", "summary": "エクスプローラーを開き、よく使う保存場所のちがいが分かる。", "slide": "https://drive.google.com/file/d/1O84UV8qSGiIb9CI-3Pb4GWUqPrEg_cIB/view?usp=drivesdk", "video": "https://drive.google.com/file/d/13Z6n0GzLVHZv8ba2CRbk0BlDMi3P-TVm/view?usp=drivesdk"}, {"id": "C3", "chapter_id": "C", "chapter_no": 3, "chapter_title": "ファイルとフォルダを整理する", "chapter_group": "使える（操作の土台）", "title": "フォルダを作る・名前を変える・移動する", "summary": "フォルダを作り、名前を変え、別の場所へ移せる。", "slide": "https://drive.google.com/file/d/1LfuaaJECM2hyiO_GJLxbakCi_PCCSCHG/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1vcIaXpoX6z5jeF4_yNRTFnGD7uIK9NIr/view?usp=drivesdk"}, {"id": "C4", "chapter_id": "C", "chapter_no": 3, "chapter_title": "ファイルとフォルダを整理する", "chapter_group": "使える（操作の土台）", "title": "わかりやすい名前の付け方（日付_内容）", "summary": "日付と内容が分かる名前を付けられる。", "slide": "https://drive.google.com/file/d/1vnjCOTkpeLg5imjHdfBtMMtwULTaQXof/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1BUsbnheSkbT7b-uuaYlksbPTG3lauHeE/view?usp=drivesdk"}, {"id": "C5", "chapter_id": "C", "chapter_no": 3, "chapter_title": "ファイルとフォルダを整理する", "chapter_group": "使える（操作の土台）", "title": "検索で見つける、「最近使ったもの」から探す", "summary": "検索や「最近使ったもの」から、目的のファイルを見つけられる。", "slide": "https://drive.google.com/file/d/1os2zvOSnpUM42i33P5iOHaf0ypyz4ykq/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1WXnTOFvfFLXEAP-YhyAOYtyDIzyXlqyz/view?usp=drivesdk"}, {"id": "C6", "chapter_id": "C", "chapter_no": 3, "chapter_title": "ファイルとフォルダを整理する", "chapter_group": "使える（操作の土台）", "title": "圧縮（ZIP）と展開", "summary": "フォルダをZIPにまとめ、届いたZIPを展開できる。", "slide": "https://drive.google.com/file/d/14Q8_HMnG4sVjuqEKT5Pzwm439sMAPtqc/view?usp=drivesdk", "video": "https://drive.google.com/file/d/19EZnAcHO7rgHm6pZXERbVe5gVaJF3-fc/view?usp=drivesdk"}, {"id": "C7", "chapter_id": "C", "chapter_no": 3, "chapter_title": "ファイルとフォルダを整理する", "chapter_group": "使える（操作の土台）", "title": "ごみ箱と元に戻し方", "summary": "消したファイルをごみ箱から元の場所に戻せる。", "slide": "https://drive.google.com/file/d/1iZHwyEqxqJ_Ll7Pntknlw1XH7r_4Fw6k/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1X-uqDEd42WmkXV4DxhJJ0NytEKLEmj03/view?usp=drivesdk"}, {"id": "C8", "chapter_id": "C", "chapter_no": 3, "chapter_title": "ファイルとフォルダを整理する", "chapter_group": "使える（操作の土台）", "title": "まとめ課題：ダウンロードフォルダを片付けて、自分の整理ルールを作る", "summary": "ダウンロードフォルダを整理し、自分の保存ルールを1つ決める。", "slide": "https://drive.google.com/file/d/1ay0lgHLjUIyYYrk9WenZVLg3dhDtDRx1/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1SlIdEcaTXcW2UCeKW9byRF49cx8WhXh9/view?usp=drivesdk"}, {"id": "D1", "chapter_id": "D", "chapter_no": 4, "chapter_title": "インターネットとスマホ連携", "chapter_group": "使える（操作の土台）", "title": "ブラウザの基本（タブ、戻る、更新、ブックマーク）", "summary": "タブ・戻る・更新・ブックマークの基本操作ができる。", "slide": "https://drive.google.com/file/d/1_TFZIl0kRHFpscbDj1Gl1JMBdU3-WmYj/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1Tj5l-NHnAxxfDuxZieWeB5M3eREnwWmi/view?usp=drivesdk"}, {"id": "D2", "chapter_id": "D", "chapter_no": 4, "chapter_title": "インターネットとスマホ連携", "chapter_group": "使える（操作の土台）", "title": "上手な検索のしかた（言葉の選び方、公式サイトの見分け方）", "summary": "検索語を工夫し、公式サイトかどうかを見分けられる。", "slide": "https://drive.google.com/file/d/1yDCQpwYcE-l4ldoGinko6DiAnReOlaIx/view?usp=drivesdk", "video": "https://drive.google.com/file/d/18hVu1FkWAt9xMeY4sLgjwV3FXJQfNdjP/view?usp=drivesdk"}, {"id": "D3", "chapter_id": "D", "chapter_no": 4, "chapter_title": "インターネットとスマホ連携", "chapter_group": "使える（操作の土台）", "title": "PDFを開く・印刷する・PDFで保存する", "summary": "PDFを開き、印刷し、文書をPDFとして保存できる。", "slide": "https://drive.google.com/file/d/1MiEmTpE38eceeeCWWX5rK-qicBtMi_UI/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1a3C65RuxIFAgejFhiiqyiOydhMJgZz-a/view?usp=drivesdk"}, {"id": "D4", "chapter_id": "D", "chapter_no": 4, "chapter_title": "インターネットとスマホ連携", "chapter_group": "使える（操作の土台）", "title": "画像の保存・切り抜き・縮小", "summary": "画像を保存し、切り抜きや縮小ができる。", "slide": "https://drive.google.com/file/d/1S47GrdwwZaNYuKvSSbdXQ0h6p1vNGrOQ/view?usp=drivesdk", "video": "https://drive.google.com/file/d/196glXQ5hseDrgxuOuuMTmfg1PaAGfb_P/view?usp=drivesdk"}, {"id": "D5", "chapter_id": "D", "chapter_no": 4, "chapter_title": "インターネットとスマホ連携", "chapter_group": "使える（操作の土台）", "title": "スマホの写真をパソコンに送る", "summary": "スマホの写真をパソコンへ送って保存できる。", "slide": "https://drive.google.com/file/d/1XiBMu0C8cDcDYygY4GyYzn2XiBRiGP6V/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1LkBPAfDrvXNQytASUQHDIxZRDMblxQ-U/view?usp=drivesdk"}, {"id": "D6", "chapter_id": "D", "chapter_no": 4, "chapter_title": "インターネットとスマホ連携", "chapter_group": "使える（操作の土台）", "title": "QRコードの読み取りと作り方", "summary": "QRコードを読み取り、簡単なQRを作れる。", "slide": "https://drive.google.com/file/d/1MLmJQo1jrto84HG2kvtq-xFWyBizNQip/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1-w_YGVi0AX_tEwRq0ffgtHdnTKHSQCpq/view?usp=drivesdk"}, {"id": "D7", "chapter_id": "D", "chapter_no": 4, "chapter_title": "インターネットとスマホ連携", "chapter_group": "使える（操作の土台）", "title": "クラウドにバックアップする（写真・連絡先）", "summary": "写真や連絡先をクラウドにバックアップできる。", "slide": "https://drive.google.com/file/d/156cR6YicHG92U3wmvxXmjc9KpZrtSuLb/view?usp=drivesdk", "video": "https://drive.google.com/file/d/10mb97MwzRF3o8-gEX0ipc64bqdsitd8S/view?usp=drivesdk"}, {"id": "D8", "chapter_id": "D", "chapter_no": 4, "chapter_title": "インターネットとスマホ連携", "chapter_group": "使える（操作の土台）", "title": "まとめ課題：スマホの写真を整理してパソコンで1枚の案内にまとめる", "summary": "スマホの写真を整理し、パソコンで1枚の案内にまとめる。", "slide": "https://drive.google.com/file/d/1i-Qo0EaFHf7QZVy-z25JHzIIvUJLqqFH/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1eZRoK4hCtzKzP919phSVz8WuVd2aJeWy/view?usp=drivesdk"}, {"id": "E1", "chapter_id": "E", "chapter_no": 5, "chapter_title": "パスワードとアカウントを守る", "chapter_group": "守れる（安全の土台）", "title": "よくある被害を知る（乗っ取り、なりすまし）", "summary": "アカウント乗っ取りやなりすましなど、よくある被害の仕組みが分かる。", "slide": "https://drive.google.com/file/d/1iWn2RLsRN4PRgh8M6VZt3TwsiaSrwNL0/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1lfvqqjpgxd2bh4A5KwOT4fzvcGBFz1xZ/view?usp=drivesdk"}, {"id": "E2", "chapter_id": "E", "chapter_no": 5, "chapter_title": "パスワードとアカウントを守る", "chapter_group": "守れる（安全の土台）", "title": "強いパスワードの作り方と、使い回しをやめる", "summary": "長くてサービスごとに違うパスワードを作れる。", "slide": "https://drive.google.com/file/d/12Vcc0X_eJduQnd0rmZbUa33iatwEkF2K/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1isHG7-RK6ILPVqizp2wTuWL-Zy4hymyg/view?usp=drivesdk"}, {"id": "E3", "chapter_id": "E", "chapter_no": 5, "chapter_title": "パスワードとアカウントを守る", "chapter_group": "守れる（安全の土台）", "title": "パスワード管理（ブラウザ・管理アプリ）", "summary": "ブラウザや管理アプリにパスワードを覚えさせ、安全に使える。", "slide": "https://drive.google.com/file/d/1HA1Ig_wAYJ2Nf6d4bGPBczzuZq99mK9v/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1smFILvrw7ydUEEPdpjj53HnOJ0FKR8IQ/view?usp=drivesdk"}, {"id": "E4", "chapter_id": "E", "chapter_no": 5, "chapter_title": "パスワードとアカウントを守る", "chapter_group": "守れる（安全の土台）", "title": "二段階認証（SMS・認証アプリ）", "summary": "大事なアカウントに二段階認証を設定できる。", "slide": "https://drive.google.com/file/d/1uB9MNpwvZf66fg2DoPJOQT28H33pwYmA/view?usp=drivesdk", "video": "https://drive.google.com/file/d/13rbbr9TxK-ts93FdZRtQCdr6sYgNOrum/view?usp=drivesdk"}, {"id": "E5", "chapter_id": "E", "chapter_no": 5, "chapter_title": "パスワードとアカウントを守る", "chapter_group": "守れる（安全の土台）", "title": "パスキーとは何か、どう設定するか", "summary": "パスキーの意味を知り、対応サービスで設定できる。", "slide": "https://drive.google.com/file/d/1c9lUpo0trYIATVFADS-rfmkJ_wfhp2K3/view?usp=drivesdk", "video": "https://drive.google.com/file/d/13WIE859ksQlwTN1uJpXobRPSWYGka8XC/view?usp=drivesdk"}, {"id": "E6", "chapter_id": "E", "chapter_no": 5, "chapter_title": "パスワードとアカウントを守る", "chapter_group": "守れる（安全の土台）", "title": "ログイン履歴の確認と、ほかの端末からのログアウト", "summary": "ログイン履歴を確かめ、使っていない端末からログアウトできる。", "slide": "https://drive.google.com/file/d/193Nmp_AHYBos-96nyBFdKCHULYe1t132/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1hn0efh6AuyfTsAfawkCdT3rg730zNLBW/view?usp=drivesdk"}, {"id": "E7", "chapter_id": "E", "chapter_no": 5, "chapter_title": "パスワードとアカウントを守る", "chapter_group": "守れる（安全の土台）", "title": "画面ロック・端末をなくしたときの探し方", "summary": "画面ロックをかけ、なくしたときの探し方が分かる。", "slide": "https://drive.google.com/file/d/10XMy4C7GqnernqHxvAXmPpfPiTX9Ujb2/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1mcc7RYB_a_7CPcOAJQ8lIvmi6P9qlQgt/view?usp=drivesdk"}, {"id": "E8", "chapter_id": "E", "chapter_no": 5, "chapter_title": "パスワードとアカウントを守る", "chapter_group": "守れる（安全の土台）", "title": "まとめ課題：大事なアカウント5つの守りを点検する", "summary": "大事なアカウント5つのパスワードと二段階認証を点検する。", "slide": "https://drive.google.com/file/d/1M3Bbs5qOlhZIW23t0towoOjZIPl3f20b/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1qE7cqeoP7B8u2xNVuz0pq353OixoR3KJ/view?usp=drivesdk"}, {"id": "F1", "chapter_id": "F", "chapter_no": 6, "chapter_title": "詐欺とにせ情報を見抜く", "chapter_group": "守れる（安全の土台）", "title": "にせメール・にせSMS（フィッシング）の見分け方", "summary": "差出人やリンクを確かめ、にせメール・SMSを開かずに対処できる。", "slide": "https://drive.google.com/file/d/17UNobwST1RqOYoCN_0Qo05-REBux88yK/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1qoOPdK8uO-gv40LuibfBSZ__Ash4R-cF/view?usp=drivesdk"}, {"id": "F2", "chapter_id": "F", "chapter_no": 6, "chapter_title": "詐欺とにせ情報を見抜く", "chapter_group": "守れる（安全の土台）", "title": "にせサイト・にせの警告画面（サポート詐欺）への対応", "summary": "にせサイトやにせの警告に乗らず、公式の窓口で確かめられる。", "slide": "https://drive.google.com/file/d/1GOCb5DgJ6nQeiJSitrIeOhAwDSIYnA3a/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1XqXvNiGwDyE1s2hfLcB1eRxo8HgX1KFd/view?usp=drivesdk"}, {"id": "F3", "chapter_id": "F", "chapter_no": 6, "chapter_title": "詐欺とにせ情報を見抜く", "chapter_group": "守れる（安全の土台）", "title": "SNSの投資詐欺・なりすまし広告", "summary": "SNS上の投資話やなりすまし広告の特徴を見分けられる。", "slide": "https://drive.google.com/file/d/16uPGkKdPfDi3XwNXg8va5KjfHkSCqp8f/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1KcPv_YNLYBl04aeH-_w8WDm7a_JbdzN9/view?usp=drivesdk"}, {"id": "F4", "chapter_id": "F", "chapter_no": 6, "chapter_title": "詐欺とにせ情報を見抜く", "chapter_group": "守れる（安全の土台）", "title": "電話・ネット決済の詐欺", "summary": "電話やネット決済の詐欺の典型的な手口に気づける。", "slide": "https://drive.google.com/file/d/1D0pg_dBjnyIZLJdK5qyigtPOQ7iFoCjZ/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1jjpvCwHwMWhZt2RZiOE_ngS_lgmUauPD/view?usp=drivesdk"}, {"id": "F5", "chapter_id": "F", "chapter_no": 6, "chapter_title": "詐欺とにせ情報を見抜く", "chapter_group": "守れる（安全の土台）", "title": "にせ情報・デマの見分け方（出典・日付・発信者）", "summary": "出典・日付・発信者を見て、情報の信頼性を確かめられる。", "slide": "https://drive.google.com/file/d/1CN90odrZYeMmkOOXXXOTYgPeoZSO5Vlt/view?usp=drivesdk", "video": "https://drive.google.com/file/d/12RO_EpK7x9FEClAkBHW2c6H_4ClXE8NX/view?usp=drivesdk"}, {"id": "F6", "chapter_id": "F", "chapter_no": 6, "chapter_title": "詐欺とにせ情報を見抜く", "chapter_group": "守れる（安全の土台）", "title": "ディープフェイク（にせ画像・にせ音声）を疑う目", "summary": "にせ画像・にせ音声があり得ることを知り、うのみにしない。", "slide": "https://drive.google.com/file/d/1py4u0_He6lEekAyIDe07Z5HyUXA9T_fs/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1Mw67uQav1KzlPTg8J_q5yWOUeEgtVWtG/view?usp=drivesdk"}, {"id": "F7", "chapter_id": "F", "chapter_no": 6, "chapter_title": "詐欺とにせ情報を見抜く", "chapter_group": "守れる（安全の土台）", "title": "子ども・親を守る家族の約束", "summary": "家族で決めておきたい、ネットの安全ルールが分かる。", "slide": "https://drive.google.com/file/d/19zRxFv6m3aKiM4giET7ZPY0zbopIcOy7/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1BCQoLQcT2Z_pocPYKQ7iCYEpCGXrGZsj/view?usp=drivesdk"}, {"id": "F8", "chapter_id": "F", "chapter_no": 6, "chapter_title": "詐欺とにせ情報を見抜く", "chapter_group": "守れる（安全の土台）", "title": "まとめ課題：本物とにせものの見分けクイズを解く", "summary": "本物とにせものを見分ける課題を通して、確認の習慣を付ける。", "slide": "https://drive.google.com/file/d/15wFmZkrj-TNcZU4WJc0A5jop2nk-Ys1g/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1c-ZWr0QPtuCzKfIhZeUajlotvmQJVqSv/view?usp=drivesdk"}, {"id": "G1", "chapter_id": "G", "chapter_no": 7, "chapter_title": "個人情報と大切なデータを守る", "chapter_group": "守れる（安全の土台）", "title": "個人情報とは何か、出してはいけない情報", "summary": "個人情報の範囲と、出してはいけない情報の例が分かる。", "slide": "https://drive.google.com/file/d/1_EWZ5kWyoDAOLezCk2TxeykcSd0zXFno/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1yHTVH4q9wglzVLbMmDERJxfmwrBcnt9W/view?usp=drivesdk"}, {"id": "G2", "chapter_id": "G", "chapter_no": 7, "chapter_title": "個人情報と大切なデータを守る", "chapter_group": "守れる（安全の土台）", "title": "SNSに載せる前のチェック（位置情報・写り込み）", "summary": "位置情報や写り込みを確認してから投稿できる。", "slide": "https://drive.google.com/file/d/1ADEa-XFhSzChD9U3OI5IwwOA4onZfsup/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1o-0TcZNassbS_ZL38v81BYWBvpoLqSCH/view?usp=drivesdk"}, {"id": "G3", "chapter_id": "G", "chapter_no": 7, "chapter_title": "個人情報と大切なデータを守る", "chapter_group": "守れる（安全の土台）", "title": "ウイルス対策ソフトとWindowsセキュリティ", "summary": "Windowsセキュリティなど、対策ソフトの状態を確かめられる。", "slide": "https://drive.google.com/file/d/1QyDZ6V2RvYjb9F7ITLeTWVT6tYDWO5zL/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1PQ-g9vmReJRQCoSy2RQgG4qSYJP5hsKH/view?usp=drivesdk"}, {"id": "G4", "chapter_id": "G", "chapter_no": 7, "chapter_title": "個人情報と大切なデータを守る", "chapter_group": "守れる（安全の土台）", "title": "ランサムウェアに備える", "summary": "ランサムウェアの危険を知り、バックアップなどの備えができる。", "slide": "https://drive.google.com/file/d/1Wj-fZZgu3zWfAKbTygcBD3N0cKzqEVDf/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1DuFx0AAlL3fP2U8mHJvFMCbKwruLUMLd/view?usp=drivesdk"}, {"id": "G5", "chapter_id": "G", "chapter_no": 7, "chapter_title": "個人情報と大切なデータを守る", "chapter_group": "守れる（安全の土台）", "title": "アプリの権限と通知を見直す", "summary": "アプリの権限と通知を見直し、不要なものはオフにできる。", "slide": "https://drive.google.com/file/d/1LBNAsnb_6-j7e_HTp88_-HmEofz4eF3s/view?usp=drivesdk", "video": "https://drive.google.com/file/d/13pFj1P8FGCz6NfcCSQ6h69_TjQCgOO0f/view?usp=drivesdk"}, {"id": "G6", "chapter_id": "G", "chapter_no": 7, "chapter_title": "個人情報と大切なデータを守る", "chapter_group": "守れる（安全の土台）", "title": "共有リンクの範囲（誰に見えるか）を確かめる", "summary": "共有リンクが誰に見えるかを確かめ、範囲を適切にできる。", "slide": "https://drive.google.com/file/d/1lt7EPsI7vWEZQ_0B18PncWK4XM9WpVkv/view?usp=drivesdk", "video": "https://drive.google.com/file/d/10euAC5jlhKO6HGlzkqGnqp7D_7t4sXIg/view?usp=drivesdk"}, {"id": "G7", "chapter_id": "G", "chapter_no": 7, "chapter_title": "個人情報と大切なデータを守る", "chapter_group": "守れる（安全の土台）", "title": "バックアップと、元に戻す練習", "summary": "大事なデータを別の場所にコピーし、戻す手順を一度ためせる。", "slide": "https://drive.google.com/file/d/1YgXQgSaoPfq69-x3RcAYvx50vRXb-zRP/view?usp=drivesdk", "video": "https://drive.google.com/file/d/1RXSxPdnC2z7mxjrPEwfpY8EQnd79SrwG/view?usp=drivesdk"}, {"id": "G8", "chapter_id": "G", "chapter_no": 7, "chapter_title": "個人情報と大切なデータを守る", "chapter_group": "守れる（安全の土台）", "title": "まとめ課題：自分の「データの守り方」1枚を作る", "summary": "自分のデータの守り方を1枚にまとめる。", "slide": "https://drive.google.com/file/d/1aADKU_ooRKbeu2KIBqJn-eFzMTkDNtzL/view?usp=drivesdk", "video": "https://drive.google.com/file/d/10Ye-rAGykXBxTlsXq0_oW6tHJAe7NX-H/view?usp=drivesdk"}, {"id": "H1", "chapter_id": "H", "chapter_no": 8, "chapter_title": "AIを安全に使い始める準備", "chapter_group": "守れる（安全の土台）", "title": "生成AIとは何か、できること・できないこと", "summary": "生成AIの得意・不得意を説明できる。", "slide": null, "video": null}, {"id": "H2", "chapter_id": "H", "chapter_no": 8, "chapter_title": "AIを安全に使い始める準備", "chapter_group": "守れる（安全の土台）", "title": "AIに入れてはいけない情報（個人情報・会社の秘密）", "summary": "個人情報や会社の秘密をAIに入れない、と自分で判断できる。", "slide": null, "video": null}, {"id": "H3", "chapter_id": "H", "chapter_no": 8, "chapter_title": "AIを安全に使い始める準備", "chapter_group": "守れる（安全の土台）", "title": "AIはまちがえることがある：答えの確かめ方", "summary": "AIの答えをうのみにせず、出典や自分の画面で確かめられる。", "slide": null, "video": null}, {"id": "H4", "chapter_id": "H", "chapter_no": 8, "chapter_title": "AIを安全に使い始める準備", "chapter_group": "守れる（安全の土台）", "title": "著作権と、他人の画像・文章の扱い", "summary": "他人の画像や文章の扱いと、著作権の基本が分かる。", "slide": null, "video": null}, {"id": "H5", "chapter_id": "H", "chapter_no": 8, "chapter_title": "AIを安全に使い始める準備", "chapter_group": "守れる（安全の土台）", "title": "AIが作ったにせ画像・にせ音声に気づく", "summary": "AIが作ったにせ画像・にせ音声があり得ることを知り、疑って確かめられる。", "slide": null, "video": null}, {"id": "H6", "chapter_id": "H", "chapter_no": 8, "chapter_title": "AIを安全に使い始める準備", "chapter_group": "守れる（安全の土台）", "title": "はじめての質問を安全に試す", "summary": "個人情報を入れずに、安全な質問を1つためせる。", "slide": null, "video": null}, {"id": "H7", "chapter_id": "H", "chapter_no": 8, "chapter_title": "AIを安全に使い始める準備", "chapter_group": "守れる（安全の土台）", "title": "困ったときの初動（だまされた・流出した・乗っ取られた）", "summary": "だまされた・流出した・乗っ取られたときの、最初の行動が分かる。", "slide": null, "video": null}, {"id": "H8", "chapter_id": "H", "chapter_no": 8, "chapter_title": "AIを安全に使い始める準備", "chapter_group": "守れる（安全の土台）", "title": "まとめ課題：自分の「安全チェックリスト」を完成させ、次のコースへ進む", "summary": "安全チェックリストを完成させ、既存のAIコースへ進む準備ができる。", "slide": null, "video": null}]};
+/* ===== T0234 設定（ここだけ差し替えればよい） ===== */
+var SITE_TOP_NAME='みんなのAI実践塾';
+var SITE_TOP_URL='https://re-gi.jp/';   /* 共有文の最後に付ける公式トップ（塾長決定 2026-12-11 09:03） */
+var SHARE_ENABLED=true;                           /* true で共有ボタンを表示（塾長決定 2026-12-11 09:03） */
+/* ===== マンダラチャート®の並び（中央から 下→左→上→右→左下→左上→右上→右下） ===== */
+var AREA_POS={A:[2,1],B:[1,0],C:[0,1],D:[1,2],E:[2,0],F:[0,0],G:[0,2],H:[2,2]};
+var SKILL_POS={1:[2,1],2:[1,0],3:[0,1],4:[1,2],5:[2,0],6:[0,0],7:[0,2],8:[2,2]};
+var CH_COLOR={A:'#1f5fa8',B:'#0f7f8c',C:'#2e7d4f',D:'#c26a12',E:'#6a3fa0',F:'#b3324a',G:'#4b5d73',H:'#5b4b8a'};
+var ANIM_MS=360;
+var SITE_CARD_LINE='みんなのAI実践塾 https://re-gi.jp/';   /* 称号カードの末尾（塾長 2026-12-11 16:39） */
+/* ===== アイコンと結論一言（インラインSVG・自作。教材本文なので独自の呼び名は入れない） ===== */
+var ICON={"A1":"<circle class=\"a\" cx=\"24\" cy=\"25\" r=\"18\"/><path class=\"sw\" style=\"stroke-width:3.6\" d=\"M24 12v13M16.5 18.5a11.5 11.5 0 1 0 15 0\"/>","A2":"<rect class=\"a\" x=\"13\" y=\"5\" width=\"22\" height=\"38\" rx=\"11\"/><path class=\"sw\" style=\"stroke-width:2\" d=\"M24 5v17M13 22h22\"/><rect class=\"y\" x=\"21\" y=\"9\" width=\"6\" height=\"9\" rx=\"3\"/>","A3":"<rect class=\"b\" x=\"3\" y=\"9\" width=\"28\" height=\"22\" rx=\"3\"/><rect class=\"a\" x=\"3\" y=\"9\" width=\"28\" height=\"6\" rx=\"3\"/><rect class=\"a\" x=\"16\" y=\"19\" width=\"29\" height=\"22\" rx=\"3\"/><rect class=\"k\" x=\"16\" y=\"19\" width=\"29\" height=\"6\" rx=\"3\"/><rect class=\"w\" x=\"20\" y=\"29\" width=\"21\" height=\"8\" rx=\"1.5\"/>","A4":"<rect class=\"b\" x=\"7\" y=\"5\" width=\"20\" height=\"23\" rx=\"3\"/><rect class=\"a\" x=\"11\" y=\"10\" width=\"12\" height=\"3\" rx=\"1.5\"/><rect class=\"a\" x=\"11\" y=\"16\" width=\"12\" height=\"3\" rx=\"1.5\"/><rect class=\"a\" x=\"11\" y=\"22\" width=\"8\" height=\"3\" rx=\"1.5\"/><rect class=\"k\" x=\"3\" y=\"31\" width=\"42\" height=\"12\" rx=\"3\"/><rect class=\"y\" x=\"8\" y=\"34\" width=\"3.5\" height=\"3.5\"/><rect class=\"y\" x=\"12.5\" y=\"34\" width=\"3.5\" height=\"3.5\"/><rect class=\"y\" x=\"8\" y=\"38.5\" width=\"3.5\" height=\"3.5\"/><rect class=\"y\" x=\"12.5\" y=\"38.5\" width=\"3.5\" height=\"3.5\"/><rect class=\"w\" x=\"22\" y=\"35\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"30\" y=\"35\" width=\"5\" height=\"5\" rx=\"1\"/>","A5":"<g class=\"a\"><rect x=\"21\" y=\"3\" width=\"6\" height=\"42\" rx=\"2\"/><rect x=\"21\" y=\"3\" width=\"6\" height=\"42\" rx=\"2\" transform=\"rotate(45 24 24)\"/><rect x=\"21\" y=\"3\" width=\"6\" height=\"42\" rx=\"2\" transform=\"rotate(90 24 24)\"/><rect x=\"21\" y=\"3\" width=\"6\" height=\"42\" rx=\"2\" transform=\"rotate(135 24 24)\"/><circle cx=\"24\" cy=\"24\" r=\"14.5\"/></g><circle class=\"w\" cx=\"24\" cy=\"24\" r=\"6.5\"/>","A6":"<circle class=\"b\" cx=\"24\" cy=\"24\" r=\"20\"/><path class=\"sa\" d=\"M13 22a11.5 11.5 0 0 1 19.5-6\"/><path class=\"a\" d=\"M36 8v11H25z\"/><path class=\"sa\" d=\"M35 26a11.5 11.5 0 0 1-19.5 6\"/><path class=\"a\" d=\"M12 40V29h11z\"/>","A7":"<rect class=\"k\" x=\"4\" y=\"14\" width=\"40\" height=\"27\" rx=\"5\"/><path class=\"k\" d=\"M16 14l3-6h10l3 6z\"/><circle class=\"b\" cx=\"24\" cy=\"28\" r=\"10\"/><circle class=\"a\" cx=\"24\" cy=\"28\" r=\"6\"/><circle class=\"y\" cx=\"38\" cy=\"20\" r=\"2.2\"/>","A8":"<rect class=\"a\" x=\"8\" y=\"6\" width=\"32\" height=\"38\" rx=\"4\"/><rect class=\"w\" x=\"12\" y=\"13\" width=\"24\" height=\"27\" rx=\"2\"/><rect class=\"k\" x=\"17\" y=\"3\" width=\"14\" height=\"7\" rx=\"3\"/><path class=\"sg\" style=\"stroke-width:2.6\" d=\"M15.5 20 l2.6 2.6 4.4-5.2\"/><rect class=\"b\" x=\"26\" y=\"18\" width=\"7\" height=\"3\" rx=\"1.5\"/><path class=\"sg\" style=\"stroke-width:2.6\" d=\"M15.5 28 l2.6 2.6 4.4-5.2\"/><rect class=\"b\" x=\"26\" y=\"26\" width=\"7\" height=\"3\" rx=\"1.5\"/><path class=\"sg\" style=\"stroke-width:2.6\" d=\"M15.5 36 l2.6 2.6 4.4-5.2\"/><rect class=\"b\" x=\"26\" y=\"34\" width=\"7\" height=\"3\" rx=\"1.5\"/>","B1":"<rect class=\"k\" x=\"3\" y=\"12\" width=\"42\" height=\"26\" rx=\"4\"/><rect class=\"w\" x=\"7\" y=\"16\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"13\" y=\"16\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"19\" y=\"16\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"25\" y=\"16\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"31\" y=\"16\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"37\" y=\"16\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"y\" x=\"10\" y=\"23\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"16\" y=\"23\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"22\" y=\"23\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"28\" y=\"23\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"34\" y=\"23\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"14\" y=\"30\" width=\"20\" height=\"5\" rx=\"1\"/>","B2":"<rect class=\"b\" x=\"3\" y=\"11\" width=\"17\" height=\"26\" rx=\"3\"/><circle class=\"k\" cx=\"11.5\" cy=\"20\" r=\"2\"/><circle class=\"k\" cx=\"11.5\" cy=\"28\" r=\"2\"/><rect class=\"a\" x=\"28\" y=\"11\" width=\"17\" height=\"26\" rx=\"3\"/><path class=\"sw\" d=\"M32 24l4 4 7-9\"/><path class=\"sk\" d=\"M21 24h4\"/><path class=\"k\" d=\"M24.5 19l5 5-5 5z\"/>","B3":"<rect class=\"a\" x=\"8\" y=\"5\" width=\"32\" height=\"39\" rx=\"3\"/><rect class=\"b\" x=\"12\" y=\"5\" width=\"26\" height=\"39\" rx=\"2\"/><rect class=\"a\" x=\"16\" y=\"16\" width=\"18\" height=\"3\" rx=\"1.5\"/><rect class=\"a\" x=\"16\" y=\"23\" width=\"18\" height=\"3\" rx=\"1.5\"/><rect class=\"a\" x=\"16\" y=\"30\" width=\"11\" height=\"3\" rx=\"1.5\"/><path class=\"y\" d=\"M28 5v15l4-3.5 4 3.5V5z\"/>","B4":"<rect class=\"b\" x=\"5\" y=\"5\" width=\"23\" height=\"29\" rx=\"3\"/><rect class=\"a\" x=\"17\" y=\"14\" width=\"26\" height=\"31\" rx=\"3\"/><rect class=\"w\" x=\"22\" y=\"22\" width=\"16\" height=\"3\" rx=\"1.5\"/><rect class=\"w\" x=\"22\" y=\"29\" width=\"16\" height=\"3\" rx=\"1.5\"/><rect class=\"w\" x=\"22\" y=\"36\" width=\"9\" height=\"3\" rx=\"1.5\"/>","B5":"<circle class=\"b\" cx=\"24\" cy=\"24\" r=\"20\"/><path class=\"sa\" style=\"stroke-width:4\" d=\"M17 19h12a8.5 8.5 0 0 1 0 17H18\"/><path class=\"a\" d=\"M18 9l-10 10 10 10z\"/>","B6":"<rect class=\"a\" x=\"17\" y=\"4\" width=\"14\" height=\"25\" rx=\"7\"/><path class=\"sk\" d=\"M11 23a13 13 0 0 0 26 0M24 36v7M17 43h14\"/><path class=\"sy\" d=\"M5 18v6M43 18v6\"/>","B7":"<path class=\"sa\" style=\"stroke-width:3.6\" d=\"M5 15V6h9M34 6h9v9M43 33v9h-9M14 42H5v-9\"/><rect class=\"b\" x=\"13\" y=\"14\" width=\"22\" height=\"20\" rx=\"2\"/><circle class=\"y\" cx=\"29\" cy=\"20\" r=\"3\"/><path class=\"g\" d=\"M13 32l8-8 6 6 3-3 5 5v2H15a2 2 0 0 1-2-2z\"/>","B8":"<rect class=\"b\" x=\"9\" y=\"4\" width=\"30\" height=\"40\" rx=\"3\"/><rect class=\"a\" x=\"14\" y=\"11\" width=\"20\" height=\"3\" rx=\"1.5\"/><rect class=\"a\" x=\"14\" y=\"18\" width=\"20\" height=\"3\" rx=\"1.5\"/><rect class=\"a\" x=\"14\" y=\"25\" width=\"12\" height=\"3\" rx=\"1.5\"/><path class=\"y\" d=\"M30 18L18 33h8l-3 11 14-18h-9z\"/>","C1":"<path class=\"a\" d=\"M4 11a3 3 0 0 1 3-3h11l4 5h19a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z\"/><rect class=\"w\" x=\"10\" y=\"16\" width=\"28\" height=\"14\" rx=\"1.5\"/><path class=\"b\" d=\"M4 22a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z\"/>","C2":"<rect class=\"a\" x=\"5\" y=\"36\" width=\"38\" height=\"8\" rx=\"4\"/><g transform=\"translate(12 3) scale(1.35)\"><path class=\"r\" d=\"M12 0a10 10 0 0 0-10 10c0 8 10 20 10 20S22 18 22 10A10 10 0 0 0 12 0z\"/><circle class=\"w\" cx=\"12\" cy=\"10\" r=\"4\"/></g>","C3":"<path class=\"a\" d=\"M4 11a3 3 0 0 1 3-3h11l4 5h19a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z\"/><rect class=\"w\" x=\"10\" y=\"16\" width=\"28\" height=\"14\" rx=\"1.5\"/><path class=\"b\" d=\"M4 22a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z\"/><circle class=\"g\" cx=\"37\" cy=\"37\" r=\"10\"/><path class=\"sw\" d=\"M37 31v12M31 37h12\"/>","C4":"<path class=\"a\" d=\"M5 26L26 5h14a3 3 0 0 1 3 3v14L22 43a3 3 0 0 1-4 0L5 30a3 3 0 0 1 0-4z\"/><circle class=\"w\" cx=\"35\" cy=\"13\" r=\"3.5\"/><rect class=\"w\" x=\"16\" y=\"27\" width=\"14\" height=\"3\" rx=\"1.5\" transform=\"rotate(-45 23 28.5)\"/>","C5":"<path class=\"a\" d=\"M4 11a3 3 0 0 1 3-3h11l4 5h19a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z\"/><rect class=\"w\" x=\"10\" y=\"16\" width=\"28\" height=\"14\" rx=\"1.5\"/><path class=\"b\" d=\"M4 22a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z\"/><circle class=\"w\" cx=\"30\" cy=\"30\" r=\"9\"/><circle class=\"sa\" style=\"stroke-width:4\" cx=\"30\" cy=\"30\" r=\"9\"/><path class=\"sk\" style=\"stroke-width:5\" d=\"M36.48 36.48L45.48 45.48\"/>","C6":"<rect class=\"a\" x=\"8\" y=\"4\" width=\"32\" height=\"40\" rx=\"4\"/><rect class=\"w\" x=\"20\" y=\"7\" width=\"4\" height=\"4\"/><rect class=\"w\" x=\"24\" y=\"11\" width=\"4\" height=\"4\"/><rect class=\"w\" x=\"20\" y=\"15\" width=\"4\" height=\"4\"/><rect class=\"w\" x=\"24\" y=\"19\" width=\"4\" height=\"4\"/><rect class=\"w\" x=\"20\" y=\"23\" width=\"4\" height=\"4\"/><rect class=\"y\" x=\"19\" y=\"27\" width=\"10\" height=\"11\" rx=\"2.5\"/><rect class=\"k\" x=\"22.5\" y=\"31\" width=\"3\" height=\"4\" rx=\"1\"/>","C7":"<rect class=\"k\" x=\"7\" y=\"10\" width=\"34\" height=\"5\" rx=\"2\"/><rect class=\"k\" x=\"18\" y=\"5\" width=\"12\" height=\"6\" rx=\"2\"/><path class=\"a\" d=\"M10 17h28l-2 26H12z\"/><path class=\"sw\" d=\"M18 23v14M24 23v14M30 23v14\"/>","C8":"<path class=\"a\" d=\"M17 4h14v14h8L24 33 9 18h8z\"/><path class=\"k\" d=\"M5 31v9a4 4 0 0 0 4 4h30a4 4 0 0 0 4-4v-9h-6v7H11v-7z\"/>","D1":"<rect class=\"a\" x=\"3\" y=\"7\" width=\"42\" height=\"34\" rx=\"5\"/><rect class=\"b\" x=\"7\" y=\"10\" width=\"14\" height=\"6\" rx=\"2\"/><rect class=\"w\" x=\"7\" y=\"19\" width=\"34\" height=\"7\" rx=\"3.5\"/><circle class=\"y\" cx=\"36\" cy=\"22.5\" r=\"2.3\"/><rect class=\"b\" x=\"7\" y=\"29\" width=\"34\" height=\"8\" rx=\"2\"/>","D2":"<circle class=\"b\" cx=\"20\" cy=\"20\" r=\"13\"/><circle class=\"sa\" style=\"stroke-width:4\" cx=\"20\" cy=\"20\" r=\"13\"/><path class=\"sk\" style=\"stroke-width:5\" d=\"M29.36 29.36L38.36 38.36\"/><circle class=\"g\" cx=\"36\" cy=\"35\" r=\"9\"/><path class=\"sw\" d=\"M31.2 35.2l3.6 3.6 6-7.4\"/>","D3":"<path class=\"b\" d=\"M10 4h20l10 10v28a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z\"/><path class=\"a\" d=\"M30 4v10h10z\"/><rect class=\"r\" x=\"8\" y=\"26\" width=\"32\" height=\"11\" rx=\"2\"/><rect class=\"w\" x=\"12\" y=\"30\" width=\"24\" height=\"3\" rx=\"1.5\"/>","D4":"<rect class=\"b\" x=\"4\" y=\"8\" width=\"40\" height=\"32\" rx=\"4\"/><circle class=\"y\" cx=\"15\" cy=\"19\" r=\"4\"/><path class=\"g\" d=\"M4 36l13-12 9 8 6-5 12 11v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/><path class=\"sk\" style=\"stroke-width:3\" d=\"M2 14h6V8M46 14h-6V8\"/>","D5":"<rect class=\"k\" x=\"3\" y=\"11\" width=\"14\" height=\"26\" rx=\"3\"/><rect class=\"b\" x=\"5\" y=\"15\" width=\"10\" height=\"17\" rx=\"1\"/><path class=\"a\" d=\"M19 20h5v-4l7 8-7 8v-4h-5z\"/><rect class=\"a\" x=\"31\" y=\"13\" width=\"15\" height=\"13\" rx=\"2\"/><rect class=\"a\" x=\"36\" y=\"26\" width=\"5\" height=\"4\"/><rect class=\"a\" x=\"33\" y=\"30\" width=\"11\" height=\"3\" rx=\"1.5\"/>","D6":"<rect class=\"k\" x=\"5\" y=\"5\" width=\"14\" height=\"14\" rx=\"2\"/><rect class=\"w\" x=\"8\" y=\"8\" width=\"8\" height=\"8\"/><rect class=\"a\" x=\"10\" y=\"10\" width=\"4\" height=\"4\"/><rect class=\"k\" x=\"29\" y=\"5\" width=\"14\" height=\"14\" rx=\"2\"/><rect class=\"w\" x=\"32\" y=\"8\" width=\"8\" height=\"8\"/><rect class=\"a\" x=\"34\" y=\"10\" width=\"4\" height=\"4\"/><rect class=\"k\" x=\"5\" y=\"29\" width=\"14\" height=\"14\" rx=\"2\"/><rect class=\"w\" x=\"8\" y=\"32\" width=\"8\" height=\"8\"/><rect class=\"a\" x=\"10\" y=\"34\" width=\"4\" height=\"4\"/><rect class=\"k\" x=\"29\" y=\"29\" width=\"5\" height=\"5\"/><rect class=\"a\" x=\"37\" y=\"29\" width=\"5\" height=\"5\"/><rect class=\"a\" x=\"29\" y=\"37\" width=\"5\" height=\"5\"/><rect class=\"k\" x=\"37\" y=\"37\" width=\"5\" height=\"5\"/>","D7":"<path class=\"a\" d=\"M14 38a9 9 0 0 1-1-18 12 12 0 0 1 23-2 9 9 0 0 1 0 20z\"/><path class=\"w\" d=\"M24 16l-9 10h6v9h6v-9h6z\"/>","D8":"<rect class=\"a\" x=\"8\" y=\"4\" width=\"32\" height=\"40\" rx=\"3\"/><rect class=\"b\" x=\"12\" y=\"8\" width=\"24\" height=\"16\" rx=\"1.5\"/><circle class=\"y\" cx=\"18\" cy=\"13\" r=\"2.5\"/><path class=\"g\" d=\"M12 24l8-8 5 5 4-4 7 7z\"/><rect class=\"w\" x=\"12\" y=\"28\" width=\"24\" height=\"3\" rx=\"1.5\"/><rect class=\"w\" x=\"12\" y=\"35\" width=\"15\" height=\"3\" rx=\"1.5\"/>","E1":"<circle class=\"k\" cx=\"19\" cy=\"15\" r=\"8\"/><path class=\"k\" d=\"M5 43c0-10 6-16 14-16s14 6 14 16z\"/><path class=\"y\" d=\"M36 19l10 18H26z\"/><rect class=\"k\" x=\"34.8\" y=\"26\" width=\"2.4\" height=\"6\" rx=\"1.2\"/><circle class=\"k\" cx=\"36\" cy=\"34.5\" r=\"1.4\"/>","E2":"<circle class=\"a\" cx=\"14\" cy=\"24\" r=\"10\"/><circle class=\"w\" cx=\"14\" cy=\"24\" r=\"4\"/><rect class=\"a\" x=\"22\" y=\"21\" width=\"23\" height=\"6\" rx=\"2\"/><rect class=\"a\" x=\"34\" y=\"27\" width=\"4\" height=\"8\" rx=\"1\"/><rect class=\"a\" x=\"40\" y=\"27\" width=\"4\" height=\"6\" rx=\"1\"/>","E3":"<rect class=\"a\" x=\"4\" y=\"6\" width=\"40\" height=\"34\" rx=\"4\"/><rect class=\"b\" x=\"9\" y=\"11\" width=\"30\" height=\"24\" rx=\"2\"/><circle class=\"k\" cx=\"24\" cy=\"23\" r=\"8\"/><circle class=\"y\" cx=\"24\" cy=\"23\" r=\"3\"/><rect class=\"k\" x=\"9\" y=\"40\" width=\"6\" height=\"4\" rx=\"1\"/><rect class=\"k\" x=\"33\" y=\"40\" width=\"6\" height=\"4\" rx=\"1\"/>","E4":"<rect class=\"k\" x=\"24\" y=\"5\" width=\"19\" height=\"35\" rx=\"4\"/><rect class=\"b\" x=\"27\" y=\"10\" width=\"13\" height=\"23\" rx=\"1\"/><path class=\"sg\" d=\"M30 22l3 3 5-6\"/><g transform=\"translate(2 22) scale(0.75)\"><rect class=\"a\" x=\"4\" y=\"14\" width=\"24\" height=\"18\" rx=\"4\"/><path class=\"sa\" style=\"stroke-width:4\" d=\"M9 14V9a7 7 0 0 1 14 0v5\"/><circle class=\"y\" cx=\"16\" cy=\"23\" r=\"2.6\"/></g>","E5":"<circle class=\"a\" cx=\"18\" cy=\"15\" r=\"8\"/><path class=\"a\" d=\"M3 42c0-10 6-16 15-16 3 0 5 .6 7 1.8V42z\"/><circle class=\"y\" cx=\"35\" cy=\"24\" r=\"5.5\"/><rect class=\"y\" x=\"33\" y=\"28\" width=\"4\" height=\"15\" rx=\"1.5\"/><rect class=\"y\" x=\"37\" y=\"35\" width=\"6\" height=\"3.2\"/>","E6":"<rect class=\"b\" x=\"4\" y=\"5\" width=\"27\" height=\"38\" rx=\"3\"/><rect class=\"a\" x=\"9\" y=\"11\" width=\"17\" height=\"3\" rx=\"1.5\"/><rect class=\"a\" x=\"9\" y=\"18\" width=\"17\" height=\"3\" rx=\"1.5\"/><rect class=\"a\" x=\"9\" y=\"25\" width=\"10\" height=\"3\" rx=\"1.5\"/><path class=\"r\" d=\"M27 29h9v-5l10 9-10 9v-5h-9z\"/>","E7":"<rect class=\"k\" x=\"11\" y=\"3\" width=\"26\" height=\"42\" rx=\"5\"/><rect class=\"b\" x=\"14\" y=\"8\" width=\"20\" height=\"32\" rx=\"1\"/><g transform=\"translate(14.5 16) scale(0.62)\"><rect class=\"a\" x=\"4\" y=\"14\" width=\"24\" height=\"18\" rx=\"4\"/><path class=\"sa\" style=\"stroke-width:4\" d=\"M9 14V9a7 7 0 0 1 14 0v5\"/><circle class=\"y\" cx=\"16\" cy=\"23\" r=\"2.6\"/></g>","E8":"<rect class=\"a\" x=\"6\" y=\"4\" width=\"36\" height=\"40\" rx=\"4\"/><circle class=\"g\" cx=\"14\" cy=\"10\" r=\"2.8\"/><rect class=\"w\" x=\"21\" y=\"8.4\" width=\"16\" height=\"3.2\" rx=\"1.6\"/><circle class=\"g\" cx=\"14\" cy=\"17.5\" r=\"2.8\"/><rect class=\"w\" x=\"21\" y=\"15.9\" width=\"16\" height=\"3.2\" rx=\"1.6\"/><circle class=\"g\" cx=\"14\" cy=\"25\" r=\"2.8\"/><rect class=\"w\" x=\"21\" y=\"23.4\" width=\"16\" height=\"3.2\" rx=\"1.6\"/><circle class=\"g\" cx=\"14\" cy=\"32.5\" r=\"2.8\"/><rect class=\"w\" x=\"21\" y=\"30.9\" width=\"16\" height=\"3.2\" rx=\"1.6\"/><circle class=\"g\" cx=\"14\" cy=\"40\" r=\"2.8\"/><rect class=\"w\" x=\"21\" y=\"38.4\" width=\"16\" height=\"3.2\" rx=\"1.6\"/>","F1":"<rect class=\"b\" x=\"3\" y=\"9\" width=\"38\" height=\"28\" rx=\"3\"/><path class=\"sa\" d=\"M4 12l18 14 18-14\"/><circle class=\"r\" cx=\"37\" cy=\"34\" r=\"10\"/><rect class=\"w\" x=\"35.7\" y=\"28.5\" width=\"2.6\" height=\"7\" rx=\"1.3\"/><circle class=\"w\" cx=\"37\" cy=\"38.6\" r=\"1.5\"/>","F2":"<rect class=\"a\" x=\"3\" y=\"6\" width=\"42\" height=\"34\" rx=\"5\"/><rect class=\"w\" x=\"7\" y=\"14\" width=\"34\" height=\"22\" rx=\"2\"/><path class=\"y\" d=\"M24 15l11 19H13z\"/><rect class=\"k\" x=\"22.8\" y=\"21\" width=\"2.4\" height=\"7\" rx=\"1.2\"/><circle class=\"k\" cx=\"24\" cy=\"31\" r=\"1.5\"/>","F3":"<circle class=\"y\" cx=\"20\" cy=\"24\" r=\"17\"/><circle class=\"sk\" style=\"stroke-width:2.4\" cx=\"20\" cy=\"24\" r=\"11\"/><path class=\"sk\" style=\"stroke-width:3\" d=\"M20 17v14M15 22h10\"/><circle class=\"r\" cx=\"37\" cy=\"35\" r=\"10\"/><rect class=\"w\" x=\"35.7\" y=\"29.5\" width=\"2.6\" height=\"7\" rx=\"1.3\"/><circle class=\"w\" cx=\"37\" cy=\"39.6\" r=\"1.5\"/>","F4":"<rect class=\"a\" x=\"3\" y=\"10\" width=\"33\" height=\"23\" rx=\"3\"/><rect class=\"k\" x=\"3\" y=\"16\" width=\"33\" height=\"6\"/><rect class=\"y\" x=\"7\" y=\"26\" width=\"9\" height=\"3.5\" rx=\"1.2\"/><circle class=\"r\" cx=\"37\" cy=\"34\" r=\"10\"/><rect class=\"w\" x=\"35.7\" y=\"28.5\" width=\"2.6\" height=\"7\" rx=\"1.3\"/><circle class=\"w\" cx=\"37\" cy=\"38.6\" r=\"1.5\"/>","F5":"<rect class=\"b\" x=\"9\" y=\"4\" width=\"30\" height=\"40\" rx=\"3\"/><rect class=\"a\" x=\"14\" y=\"11\" width=\"20\" height=\"3\" rx=\"1.5\"/><rect class=\"a\" x=\"14\" y=\"18\" width=\"20\" height=\"3\" rx=\"1.5\"/><rect class=\"a\" x=\"14\" y=\"25\" width=\"12\" height=\"3\" rx=\"1.5\"/><circle class=\"w\" cx=\"31\" cy=\"32\" r=\"9\"/><circle class=\"sa\" style=\"stroke-width:4\" cx=\"31\" cy=\"32\" r=\"9\"/><path class=\"sk\" style=\"stroke-width:5\" d=\"M37.48 38.48L46.48 47.48\"/>","F6":"<path class=\"b\" d=\"M2 24C8 14 16 9 24 9s16 5 22 15c-6 10-14 15-22 15S8 34 2 24z\"/><circle class=\"a\" cx=\"24\" cy=\"24\" r=\"10\"/><circle class=\"k\" cx=\"24\" cy=\"24\" r=\"4.5\"/><circle class=\"w\" cx=\"27\" cy=\"21\" r=\"1.8\"/>","F7":"<circle class=\"a\" cx=\"13\" cy=\"13\" r=\"6\"/><path class=\"a\" d=\"M2 35a11 11 0 0 1 22 0z\"/><circle class=\"k\" cx=\"35\" cy=\"13\" r=\"6\"/><path class=\"k\" d=\"M24 35a11 11 0 0 1 22 0z\"/><circle class=\"y\" cx=\"24\" cy=\"26\" r=\"5\"/><path class=\"y\" d=\"M15 44a9 9 0 0 1 18 0z\"/>","F8":"<rect class=\"b\" x=\"3\" y=\"9\" width=\"20\" height=\"30\" rx=\"3\"/><circle class=\"g\" cx=\"13\" cy=\"24\" r=\"7\"/><path class=\"sw\" d=\"M8.2 24.2l3.6 3.6 6-7.4\"/><rect class=\"b\" x=\"26\" y=\"9\" width=\"20\" height=\"30\" rx=\"3\"/><circle class=\"r\" cx=\"36\" cy=\"24\" r=\"7\"/><path class=\"sw\" style=\"stroke-width:2.6\" d=\"M32.5 20.5l7 7M39.5 20.5l-7 7\"/>","G1":"<rect class=\"a\" x=\"3\" y=\"9\" width=\"42\" height=\"29\" rx=\"4\"/><circle class=\"w\" cx=\"15\" cy=\"21\" r=\"5\"/><path class=\"w\" d=\"M6 33a9 9 0 0 1 18 0z\"/><rect class=\"w\" x=\"28\" y=\"16\" width=\"12\" height=\"3\" rx=\"1.5\"/><rect class=\"w\" x=\"28\" y=\"22\" width=\"12\" height=\"3\" rx=\"1.5\"/><circle class=\"r\" cx=\"37\" cy=\"36\" r=\"9\"/><path class=\"sw\" d=\"M31 42l12-12\"/>","G2":"<rect class=\"b\" x=\"4\" y=\"8\" width=\"40\" height=\"32\" rx=\"4\"/><circle class=\"y\" cx=\"15\" cy=\"19\" r=\"4\"/><path class=\"g\" d=\"M4 36l13-12 9 8 6-5 12 11v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/><g transform=\"translate(30 16) scale(1.1)\"><path class=\"r\" d=\"M12 0a10 10 0 0 0-10 10c0 8 10 20 10 20S22 18 22 10A10 10 0 0 0 12 0z\"/><circle class=\"w\" cx=\"12\" cy=\"10\" r=\"4\"/></g>","G3":"<g transform=\"translate(0 1) scale(1)\"><path class=\"a\" d=\"M24 4l16 6v12c0 10-7 17-16 20C15 39 8 32 8 22V10z\"/></g><path class=\"sw\" style=\"stroke-width:4\" d=\"M15 23l7 7 12-14\"/>","G4":"<rect class=\"k\" x=\"3\" y=\"16\" width=\"36\" height=\"20\" rx=\"4\"/><circle class=\"g\" cx=\"10\" cy=\"26\" r=\"2.4\"/><rect class=\"w\" x=\"17\" y=\"24\" width=\"16\" height=\"4\" rx=\"2\"/><g transform=\"translate(23 4) scale(0.95)\"><rect class=\"r\" x=\"4\" y=\"14\" width=\"24\" height=\"18\" rx=\"4\"/><path class=\"sr\" style=\"stroke-width:4\" d=\"M9 14V9a7 7 0 0 1 14 0v5\"/><circle class=\"y\" cx=\"16\" cy=\"23\" r=\"2.6\"/></g>","G5":"<path class=\"a\" d=\"M24 4c-8 0-12 6-12 13v8l-4 6h32l-4-6v-8c0-7-4-13-12-13z\"/><circle class=\"y\" cx=\"24\" cy=\"39\" r=\"4.5\"/><path class=\"sr\" style=\"stroke-width:5\" d=\"M7 6l34 34\"/>","G6":"<rect class=\"sa\" style=\"stroke-width:4\" x=\"4\" y=\"12\" width=\"23\" height=\"14\" rx=\"7\"/><rect class=\"sa\" style=\"stroke-width:4\" x=\"21\" y=\"12\" width=\"23\" height=\"14\" rx=\"7\"/><circle class=\"k\" cx=\"24\" cy=\"36\" r=\"4\"/><path class=\"k\" d=\"M16 47a8 8 0 0 1 16 0z\"/>","G7":"<path class=\"a\" d=\"M6 11c0-4 8-6 18-6s18 2 18 6v24c0 4-8 6-18 6S6 39 6 35z\"/><ellipse class=\"b\" cx=\"24\" cy=\"11\" rx=\"18\" ry=\"6\"/><path class=\"sw\" style=\"stroke-width:2\" d=\"M6 22c0 4 8 6 18 6s18-2 18-6\"/><circle class=\"g\" cx=\"37\" cy=\"37\" r=\"9\"/><path class=\"sw\" style=\"stroke-width:2.6\" d=\"M32 36a5 5 0 1 1 2 4\"/><path class=\"w\" d=\"M29.5 33l1.5 7 5-3.5z\"/>","G8":"<rect class=\"b\" x=\"9\" y=\"4\" width=\"30\" height=\"40\" rx=\"3\"/><rect class=\"a\" x=\"14\" y=\"11\" width=\"20\" height=\"3\" rx=\"1.5\"/><rect class=\"a\" x=\"14\" y=\"18\" width=\"20\" height=\"3\" rx=\"1.5\"/><rect class=\"a\" x=\"14\" y=\"25\" width=\"12\" height=\"3\" rx=\"1.5\"/><g transform=\"translate(22 22) scale(0.6)\"><path class=\"g\" d=\"M24 4l16 6v12c0 10-7 17-16 20C15 39 8 32 8 22V10z\"/></g>","H1":"<rect class=\"k\" x=\"22.8\" y=\"6\" width=\"2.4\" height=\"8\"/><circle class=\"y\" cx=\"24\" cy=\"6\" r=\"3.2\"/><rect class=\"a\" x=\"8\" y=\"14\" width=\"32\" height=\"26\" rx=\"7\"/><rect class=\"a\" x=\"3\" y=\"23\" width=\"5\" height=\"9\" rx=\"2\"/><rect class=\"a\" x=\"40\" y=\"23\" width=\"5\" height=\"9\" rx=\"2\"/><circle class=\"w\" cx=\"17.5\" cy=\"25\" r=\"4.6\"/><circle class=\"w\" cx=\"30.5\" cy=\"25\" r=\"4.6\"/><circle class=\"k\" cx=\"17.5\" cy=\"25\" r=\"2\"/><circle class=\"k\" cx=\"30.5\" cy=\"25\" r=\"2\"/><rect class=\"w\" x=\"17\" y=\"33\" width=\"14\" height=\"3\" rx=\"1.5\"/>","H2":"<path class=\"a\" d=\"M6 6h36a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H22l-9 9v-9H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\"/><rect class=\"w\" x=\"18\" y=\"16\" width=\"12\" height=\"9\" rx=\"2\"/><path class=\"sw\" style=\"stroke-width:2.6\" d=\"M20.5 16v-3a3.5 3.5 0 0 1 7 0v3\"/><circle class=\"r\" cx=\"38\" cy=\"36\" r=\"8\"/><path class=\"sw\" d=\"M33 41l10-10\"/>","H3":"<path class=\"a\" d=\"M6 6h30a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H22l-9 9v-9H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\"/><circle class=\"g\" cx=\"36\" cy=\"32\" r=\"10\"/><path class=\"sw\" d=\"M31.2 32.2l3.6 3.6 6-7.4\"/>","H4":"<circle class=\"a\" cx=\"24\" cy=\"24\" r=\"20\"/><circle class=\"w\" cx=\"24\" cy=\"24\" r=\"15\"/><path class=\"sa\" style=\"stroke-width:4\" d=\"M30 18.5a8 8 0 1 0 0 11\"/>","H5":"<rect class=\"b\" x=\"4\" y=\"8\" width=\"40\" height=\"32\" rx=\"4\"/><circle class=\"y\" cx=\"15\" cy=\"19\" r=\"4\"/><path class=\"g\" d=\"M4 36l13-12 9 8 6-5 12 11v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/><path class=\"y\" d=\"M38 2l2.4 6.4 6.4 2.4-6.4 2.4-2.4 6.4-2.4-6.4-6.4-2.4 6.4-2.4z\"/><circle class=\"r\" cx=\"12\" cy=\"36\" r=\"8\"/><rect class=\"w\" x=\"10.7\" y=\"30.5\" width=\"2.6\" height=\"7\" rx=\"1.3\"/><circle class=\"w\" cx=\"12\" cy=\"40.6\" r=\"1.5\"/>","H6":"<path class=\"a\" d=\"M6 6h36a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H22l-9 9v-9H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\"/><path class=\"sw\" d=\"M19 16a5 5 0 1 1 7 4.6c-1.6 1-2 2-2 3.4\"/><circle class=\"w\" cx=\"24\" cy=\"27\" r=\"1.9\"/>","H7":"<path class=\"r\" d=\"M11 35V24a13 13 0 0 1 26 0v11z\"/><rect class=\"w\" x=\"16\" y=\"19\" width=\"4\" height=\"12\" rx=\"2\"/><rect class=\"k\" x=\"7\" y=\"35\" width=\"34\" height=\"8\" rx=\"2\"/><path class=\"sy\" style=\"stroke-width:3.2\" d=\"M24 3v5M8 10l3.5 3.5M40 10l-3.5 3.5\"/>","H8":"<rect class=\"k\" x=\"9\" y=\"4\" width=\"4\" height=\"40\" rx=\"1.5\"/><path class=\"a\" d=\"M13 7h27l-7 10 7 10H13z\"/><path class=\"y\" d=\"M24 12l1.6 3.4 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z\"/>"};
+var CHICON={"A":"<rect class=\"k\" x=\"5\" y=\"7\" width=\"38\" height=\"27\" rx=\"3.5\"/><rect class=\"b\" x=\"9\" y=\"11\" width=\"30\" height=\"19\" rx=\"1.5\"/><circle class=\"a\" cx=\"24\" cy=\"20.5\" r=\"6.5\"/><path class=\"sw\" style=\"stroke-width:2.2\" d=\"M24 16v5.5M20.8 18.2a4.8 4.8 0 1 0 6.4 0\"/><rect class=\"k\" x=\"20\" y=\"34\" width=\"8\" height=\"5\"/><rect class=\"k\" x=\"13\" y=\"39\" width=\"22\" height=\"4\" rx=\"2\"/>","B":"<rect class=\"k\" x=\"3\" y=\"12\" width=\"42\" height=\"26\" rx=\"4\"/><rect class=\"w\" x=\"7\" y=\"16\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"13\" y=\"16\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"19\" y=\"16\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"25\" y=\"16\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"31\" y=\"16\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"37\" y=\"16\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"10\" y=\"23\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"16\" y=\"23\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"y\" x=\"22\" y=\"23\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"28\" y=\"23\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"34\" y=\"23\" width=\"5\" height=\"5\" rx=\"1\"/><rect class=\"w\" x=\"14\" y=\"30\" width=\"20\" height=\"5\" rx=\"1\"/>","C":"<path class=\"a\" d=\"M4 11a3 3 0 0 1 3-3h11l4 5h19a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z\"/><rect class=\"w\" x=\"10\" y=\"16\" width=\"28\" height=\"14\" rx=\"1.5\"/><path class=\"b\" d=\"M4 22a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z\"/>","D":"<circle class=\"a\" cx=\"24\" cy=\"24\" r=\"19\"/><ellipse class=\"sw\" style=\"stroke-width:2.4\" cx=\"24\" cy=\"24\" rx=\"8\" ry=\"19\"/><path class=\"sw\" style=\"stroke-width:2.4\" d=\"M5 24h38M8 14h32M8 34h32\"/>","E":"<g transform=\"translate(8 6) scale(1.2)\"><rect class=\"a\" x=\"4\" y=\"14\" width=\"24\" height=\"18\" rx=\"4\"/><path class=\"sa\" style=\"stroke-width:4\" d=\"M9 14V9a7 7 0 0 1 14 0v5\"/><circle class=\"y\" cx=\"16\" cy=\"23\" r=\"2.6\"/></g>","F":"<g transform=\"translate(0 1) scale(1)\"><path class=\"a\" d=\"M24 4l16 6v12c0 10-7 17-16 20C15 39 8 32 8 22V10z\"/></g><rect class=\"w\" x=\"22.5\" y=\"14\" width=\"3.2\" height=\"12\" rx=\"1.6\"/><circle class=\"w\" cx=\"24.1\" cy=\"31\" r=\"2.2\"/>","G":"<path class=\"a\" d=\"M6 10c0-4 8-6 18-6s18 2 18 6v22c0 4-8 6-18 6S6 36 6 32z\"/><ellipse class=\"b\" cx=\"24\" cy=\"10\" rx=\"18\" ry=\"6\"/><path class=\"sw\" style=\"stroke-width:2\" d=\"M6 21c0 4 8 6 18 6s18-2 18-6\"/><g transform=\"translate(24 22) scale(0.62)\"><path class=\"y\" d=\"M24 4l16 6v12c0 10-7 17-16 20C15 39 8 32 8 22V10z\"/></g><path class=\"sk\" style=\"stroke-width:3\" d=\"M33 32l3.5 3.5 6-7\"/>","H":"<rect class=\"k\" x=\"22.8\" y=\"6\" width=\"2.4\" height=\"8\"/><circle class=\"y\" cx=\"24\" cy=\"6\" r=\"3.2\"/><rect class=\"a\" x=\"8\" y=\"14\" width=\"32\" height=\"26\" rx=\"7\"/><rect class=\"a\" x=\"3\" y=\"23\" width=\"5\" height=\"9\" rx=\"2\"/><rect class=\"a\" x=\"40\" y=\"23\" width=\"5\" height=\"9\" rx=\"2\"/><circle class=\"w\" cx=\"17.5\" cy=\"25\" r=\"4.6\"/><circle class=\"w\" cx=\"30.5\" cy=\"25\" r=\"4.6\"/><circle class=\"k\" cx=\"17.5\" cy=\"25\" r=\"2\"/><circle class=\"k\" cx=\"30.5\" cy=\"25\" r=\"2\"/><rect class=\"w\" x=\"17\" y=\"33\" width=\"14\" height=\"3\" rx=\"1.5\"/>"};
+var CONC={"A1":"電源の入切と再起動","A2":"クリックで動かす","A3":"窓を開いて並べる","A4":"スタートから起動","A5":"見やすく設定","A6":"更新は再起動で完了","A7":"困ったら画面を撮る","A8":"健康チェック表","B1":"ローマ字で打つ","B2":"変換して確定","B3":"辞書で一発入力","B4":"コピーして貼る","B5":"まちがえても戻せる","B6":"話して文字にする","B7":"履歴貼りと画面撮り","B8":"ショートカットで仕上げ","C1":"書類を箱で整理","C2":"保存場所を知る","C3":"フォルダを作る","C4":"日付_内容で命名","C5":"探せば見つかる","C6":"ZIPでまとめる","C7":"消してもごみ箱に","C8":"ダウンロードを整理","D1":"タブで見て戻る","D2":"公式サイトを選ぶ","D3":"PDFで開く・保存","D4":"画像を切り抜く","D5":"写真をパソコンへ","D6":"QRで読み取る","D7":"クラウドに保険","D8":"写真を1枚に","E1":"被害の手口を知る","E2":"長く、使い回さない","E3":"管理は道具に任せる","E4":"二段階で守る","E5":"パスキーで安全に","E6":"ログイン履歴を点検","E7":"画面ロックで守る","E8":"5つの守りを点検","F1":"リンクを開かない","F2":"警告にだまされない","F3":"うまい話は疑う","F4":"電話・決済詐欺に注意","F5":"出典を確かめる","F6":"にせ画像を疑う","F7":"家族で約束を作る","F8":"本物を見分ける","G1":"出さない個人情報","G2":"投稿前に確認","G3":"対策ソフトを確認","G4":"バックアップで備える","G5":"権限を見直す","G6":"共有範囲を確認","G7":"戻す練習をする","G8":"守り方を1枚に","H1":"AIの得意と不得意","H2":"秘密は入れない","H3":"答えは確かめる","H4":"著作権に気をつける","H5":"AIのにせを見抜く","H6":"安全に1問試す","H7":"困ったら最初の行動","H8":"安全チェック完成"};
+var CHCONC={"A":"操作の土台","B":"速く打てる","C":"迷わず整理","D":"ネットとスマホ","E":"アカウントを守る","F":"だまされない","G":"データを守る","H":"AIを安全に"};
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function mixHex(h,t,to){var n=parseInt(h.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255,tr=to>>16,tg=(to>>8)&255,tb=to&255;
+ function m(a,z){return Math.round(a+(z-a)*t);}return '#'+((1<<24)|(m(r,tr)<<16)|(m(g,tg)<<8)|m(b,tb)).toString(16).slice(1);}
+function colVars(a){var c=CH_COLOR[a]||'#1f4e79';return '--c:'+c+';--d:'+mixHex(c,.45,0)+';--l:'+mixHex(c,.84,0xffffff)+';';}
+var SK={};D.skills.forEach(function(s){SK[s.id]=s;});
+var CH={};D.chapters.forEach(function(c){CH[c.id]=c;});
+function stTxt(s){return s.video&&s.slide?'動画・スライドあり':(s.video?'動画あり':(s.slide?'スライドあり':'準備中'));}
+function chSkills(a){return D.skills.filter(function(s){return s.chapter_id===a;});}
+function isOn(s){return !!(s&&(s.video||s.slide));}
+function chReady(a){return chSkills(a).some(isOn);}
+function reduceMotion(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
+/* --- 進み具合（この端末のブラウザに保存） --- */
+var PKEY='pc64_seen_v1';
+function seenMap(){try{return JSON.parse(localStorage.getItem(PKEY)||'{}')||{};}catch(e){return {};}}
+function markSeen(id){try{var m=seenMap();m[id]=1;localStorage.setItem(PKEY,JSON.stringify(m));}catch(e){}}
+/* T0238f（2026-12-11 塾長 17:05）：「見た」＝動画かスライドを開いた（pc64_media_v1）。以前の pc64_seen_v1 の記録はそのまま「見た」として残す（消さない） */
+var MKEY='pc64_media_v1';
+function mediaMap(){try{return JSON.parse(localStorage.getItem(MKEY)||'{}')||{};}catch(e){return {};}}
+function mediaOpened(id){var r=mediaMap()[id];return !!(r&&(r.v||r.s));}
+function isSeenId(id){return !!seenMap()[id]||mediaOpened(id);}
+function chSeenCount(a){return chSkills(a).filter(function(s){return isOn(s)&&isSeenId(s.id);}).length;}
+function totalSeen(){return D.skills.filter(function(s){return isOn(s)&&isSeenId(s.id);}).length;}
+function totalReady(){return D.skills.filter(isOn).length;}
+function anySeen(){return totalSeen()>0;}
+function nextChapter(){var ids=D.chapters.map(function(c){return c.id;});
+ for(var i=0;i<ids.length;i++){var a=ids[i];if(!chReady(a))continue;if(chSeenCount(a)<chSkills(a).length)return a;}
+ return null;}
+/* --- 章ごとの一本道（T0238g。他の64のエリアマップと同じ見た目。初期表示はマンダラチャート） --- */
 const g=document.getElementById('g');
-D.chapters.forEach(c=>{const el=document.createElement('div');el.className='ch';
-el.innerHTML='<h2>第'+c.no+'章 '+c.title+'</h2><div class="g">'+c.group+'</div><div class="sq"></div>';
-const sq=el.querySelector('.sq');
-D.skills.filter(s=>s.chapter_id==c.id).forEach(s=>{const on=s.video||s.slide;const b=document.createElement('div');b.className='s'+(on?' on':'');
-b.innerHTML='<b>'+s.id+'</b>'+s.title+'<div class="st">'+(s.video?'動画・スライドあり':(s.slide?'スライドあり':'準備中'))+'</div>';
-b.onclick=()=>{let h='<h3>'+s.id+' '+s.title+'</h3><p>'+(s.summary||'')+'</p>';
-if(s.video)h+='<a class="btn" target="_blank" rel="noopener" href="'+s.video+'">▶ 動画を見る</a>';
-if(s.slide)h+='<a class="btn" target="_blank" rel="noopener" href="'+s.slide+'">📄 スライドを見る</a>';
-if(!on)h+='<p style="color:#888">準備中です。できあがりをお待ちください。</p>';
-document.getElementById('dc').innerHTML=h;dlg.style.display='flex';};sq.appendChild(b);});g.appendChild(el);});
-</script></body></html>
+var VKEY='pc64_view_v1',viewMode='m';
+function buildPath(){
+ var h='<div class="pvin"><div class="pvhead"><span class="pvgoal">PATH</span><h2>🗾 8つの章をめぐる一本道</h2>'
+  +'<p>第1章から順に進むのがおすすめですが、<b>どの章からでも入れます</b>。<br>もう知っているところは飛ばしてOK。</p>'
+  +'<div class="pvall"><span>全体の進み</span><div class="bar"><i id="pvBar"></i></div><b id="pvVal"></b></div>'
+  +'<button type="button" class="pvback" data-vw="m">🧩 マンダラチャートにもどる</button></div><div class="towns" id="towns">';
+ D.chapters.forEach(function(c){var a=c.id;
+  h+='<div class="ch" id="ch-'+esc(a)+'" style="'+colVars(a)+'--lt:'+mixHex(CH_COLOR[a]||'#1f4e79',.5,0xffffff)+';">'
+   +'<div class="ctop"><span class="stepno">'+c.no+'</span><div class="cin"><div class="lv">第'+c.no+'章</div><h2>'+esc(c.title)+'</h2></div><span class="cdone"></span></div>'
+   +'<div class="g">'+esc(c.group)+'</div>'
+   +'<div class="cpb"><div class="bar"><i></i></div><div class="cpbt"></div></div><div class="sq">';
+  chSkills(a).forEach(function(s){
+   h+='<div class="s" role="button" tabindex="0" data-s="'+esc(s.id)+'"><span class="sid">'+esc(s.id)+'</span><span class="stt">'+esc(s.title)+'</span><span class="sst"></span></div>';});
+  h+='</div></div>';});
+ g.innerHTML=h+'</div></div>';
+ g.addEventListener('click',function(e){var b=e.target.closest('[data-vw]');if(b){setView(b.dataset.vw==='l',true);return;}
+  var r=e.target.closest('.s[data-s]');if(r)openSkill(r.dataset.s);});
+ g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var r=e.target.closest('.s[data-s]');if(r){e.preventDefault();openSkill(r.dataset.s);}}});}
+function updatePath(){var tw=document.getElementById('towns');if(!tw)return;
+ D.chapters.forEach(function(c){var a=c.id,el=document.getElementById('ch-'+a);if(!el)return;
+  var ready=chReady(a),n=chSeenCount(a),t=chSkills(a).length,full=ready&&n>=t,st=(ready&&GAME_ON)?chStars(a):0;
+  el.classList.toggle('prep',!ready);el.classList.toggle('full',full);
+  el.querySelector('.cdone').textContent=full?'✅':'';
+  el.querySelector('.cpbt').textContent=ready?(n+'/'+t+' マス'+(st?' ・ ★'+st:'')+(full?' ・ クリア！':'')):'準備中（もうすぐ公開）';
+  el.querySelector('.cpb .bar i').style.width=(ready&&t?Math.round(n/t*100):0)+'%';
+  [].forEach.call(el.querySelectorAll('.s'),function(r){var id=r.dataset.s,s=SK[id]||{},on=isOn(s),seen=on&&isSeenId(id),star=on&&GAME_ON&&hasStar(id);
+   r.className='s'+(on?'':' prep')+(seen?' seen':'');
+   r.querySelector('.sst').innerHTML=on?((star?'<span class="st2" title="全問正解">★</span>':'')+(seen?'<span class="ck" title="見た">✓</span>':'')):'<em class="pp">準備中</em>';
+   r.setAttribute('aria-label',id+' '+(s.title||'')+(on?(seen?'（見た）':''):'（準備中）'));});});
+ var tot=totalReady(),ts=totalSeen(),bar=document.getElementById('pvBar'),val=document.getElementById('pvVal');
+ if(bar)bar.style.width=(tot?Math.round(ts/tot*100):0)+'%';if(val)val.textContent=ts+' / '+tot+' マス';}
+function setView(path,save){viewMode=path?'l':'m';
+ mwrap.style.display=path?'none':'';g.style.display=path?'block':'none';
+ var vl=document.getElementById('vlink');vl.innerHTML=path?'<button type="button" data-vw="m">表示切替：マンダラチャートで見る</button>':'<button type="button" data-vw="l">表示切替：章ごとの一本道で見る</button>';
+ if(path){updatePath();}else{if(cur)renderChapter(cur);else renderOverview();}
+ if(save){try{localStorage.setItem(VKEY,path?'l':'m');}catch(e){}window.scrollTo(0,0);if(window.gtag)try{gtag('event','pc64_view',{mode:path?'path':'mandala'});}catch(e){}}}
+buildPath();
+/* --- 部品 --- */
+var ov=document.getElementById('ov'),chv=document.getElementById('chv'),mwrap=document.getElementById('mwrap');
+function svg(inner,cls){return '<svg class="'+(cls||'')+'" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'+inner+'</svg>';}
+function icOne(id){return '<span class="ic">'+svg(ICON[id]||'')+'</span>';}
+function icChap(a,p){return '<span class="ic" style="--p:'+p+'">'+svg(CHICON[a]||'','g0')+svg(CHICON[a]||'','g1')+'</span>';}
+function gridOrder(posMap){var arr=new Array(9);Object.keys(posMap).forEach(function(k){var p=posMap[k];arr[p[0]*3+p[1]]=k;});arr[4]='*';return arr;}
+var lastP={};  /* 章マスの「色の満ち具合」の前回値（満ちるアニメ用） */
+function setP(root,sel,val){var els=root.querySelectorAll(sel);[].forEach.call(els,function(el){el.style.setProperty('--p',val);});}
+function renderOverview(){
+ var nx=nextChapter(),started=anySeen(),h='',tot=totalReady(),ts=totalSeen(),later=[];
+ gridOrder(AREA_POS).forEach(function(a){
+  if(a==='*'){h+='<div class="mc3 cen'+(GAME_ON?' tap':'')+'"'+(GAME_ON?' data-cen="1" role="button" tabindex="0" aria-label="称号カードを見る"':'')+'><div class="face"><span class="c1">PC基礎スキル64</span><span class="c3">'+ts+'<small>/'+tot+'</small></span><span class="pb"><i style="width:'+(tot?Math.round(ts/tot*100):0)+'%"></i></span>'+(GAME_ON?'<span class="ttlchip">🏅 '+esc(curTitle().name)+'</span>':'<span class="c2">超かんたん♪<br>基本のキを学ぼう</span>')+'</div></div>';return;}
+  var c=CH[a]||{},ready=chReady(a),isNext=a===nx,n=chSeenCount(a),t=chSkills(a).length,p=ready?n/t:0,full=ready&&n>=t;
+  var prev=lastP[a]==null?0:lastP[a];later.push([a,p]);
+  h+='<div class="mc3 chap'+(ready?'':' prep')+(isNext?' next':'')+(full?' full':'')+'" style="'+colVars(a)+'" data-c="'+esc(a)+'" role="button" tabindex="0" aria-label="第'+c.no+'章 '+esc(c.title)+(ready?'（'+n+'／'+t+'）':'（準備中）')+'">'
+   +'<i class="gs"></i>'+(isNext?'<i class="glow"></i>':'')
+   +'<div class="face"><span class="band"></span><span class="no">第'+c.no+'章</span>'
+   +icChap(a,ready?prev:0)
+   +'<span class="sc">'+esc(CHCONC[a]||'')+'</span>'
+   +'<span class="cnt">'+(ready?(full?'✓ '+t+'/'+t:n+'/'+t):'準備中')+'</span>'+(ready&&GAME_ON&&chStars(a)?'<span class="cst">★'+chStars(a)+'</span>':'')
+   +(isNext?'<span class="go">'+(started?'▶ つぎはここ':'▶ ここから始めよう')+'</span><span class="shine"></span>':'')
+   +'</div></div>';});
+ ov.innerHTML=h;
+ if(reduceMotion()){later.forEach(function(x){lastP[x[0]]=x[1];setP(ov,'[data-c="'+x[0]+'"] .ic',x[1]);});}
+ else requestAnimationFrame(function(){requestAnimationFrame(function(){later.forEach(function(x){lastP[x[0]]=x[1];setP(ov,'[data-c="'+x[0]+'"] .ic',x[1]);});});});}
+var chvP={};
+function renderChapter(a,popIds){
+ var c=CH[a]||{},h='',n=chSeenCount(a),t=chSkills(a).length,full=n>=t&&chReady(a);popIds=popIds||[];
+ gridOrder(SKILL_POS).forEach(function(k){
+  if(k==='*'){var pv=chvP[a]==null?0:chvP[a];
+   h+='<div class="mc3 chc" style="'+colVars(a)+'"><div class="face"><span class="no">第'+c.no+'章</span><span class="plate">'+icChap(a,pv)+'</span><span class="sc" style="color:#fff">'+esc(CHCONC[a]||'')+'</span><span class="cnt">'+(full?'✓ ':'')+n+'/'+t+(GAME_ON&&chStars(a)?' ・ ★'+chStars(a):'')+'</span></div></div>';return;}
+  var id=a+k,s=SK[id]||{id:id,title:'準備中'},on=isOn(s),seen=on&&isSeenId(id),pop=popIds.indexOf(id)>=0;
+  h+='<div class="mc3 sk '+(on?((seen||(GAME_ON&&hasStar(id)))?'seen':'unseen'):'prep')+(pop?' pop':'')+'" style="'+colVars(a)+'" data-s="'+esc(id)+'" role="button" tabindex="0" title="'+esc(id+' '+s.title+'（'+stTxt(s)+'）')+'">'
+   +'<i class="gs"></i><div class="face"><span class="band"></span><span class="sid">'+esc(id)+'</span>'
+   +(seen?'<span class="tick">✓</span>':'')+(on?'':'<span class="pp">準備中</span>')+(on&&GAME_ON&&hasStar(id)?'<span class="star'+(starPop.indexOf(id)>=0?' spop':'')+'">★</span>':'')
+   +icOne(id)+'<span class="sc">'+esc(CONC[id]||s.title)+'</span></div></div>';});
+ chv.innerHTML=h;
+ var pn=chReady(a)?n/t:0;
+ requestAnimationFrame(function(){requestAnimationFrame(function(){chvP[a]=pn;setP(chv,'.chc .ic',pn);});});}
+/* --- アニメーション --- */
+var cur=null,busy=false,popPending=[];
+function originFor(a){var el=ov.querySelector('[data-c="'+a+'"]');if(!el)return '50% 50%';
+ return (el.offsetLeft+el.offsetWidth/2)+'px '+(el.offsetTop+el.offsetHeight/2)+'px';}
+function animate(el,from,to,done){if(reduceMotion()||!el.animate){done&&done();return;}
+ var an=el.animate([from,to],{duration:ANIM_MS,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'});
+ an.onfinish=function(){an.cancel();done&&done();};an.oncancel=function(){done&&done();};}
+function setBar(a){var t=document.getElementById('mttl');
+ if(a){var c=CH[a];mwrap.classList.add('inch');t.textContent='第'+c.no+'章 '+c.title;}
+ else{mwrap.classList.remove('inch');t.textContent='';}
+ document.getElementById('mhint').textContent=a?'マスを押すと、そのスキルの動画とスライドが見られます。動画かスライドを開いたマスはカラーになります。':'章を押すと、その章の8つのスキルが広がります。動画かスライドを開くほど色がついていきます。';}
+function showReikaChapter(a){var box=document.getElementById('rkChap');if(!box)return;var G=window.PC64_GUIDE,t=G&&G.chapters&&G.chapters[a];
+ if(!t){box.style.display='none';box.innerHTML='';return;}
+ var nm=G.name||'大塚麗夏';box.innerHTML='<div class="rk"><img alt="'+esc(nm)+'" src="'+(G.imgBase||'../../assets/chara/')+t.img+'" loading="lazy"><div class="bub"><div class="nm">'+esc(nm)+'</div>'+t.text+'</div></div>';box.style.display='block';}
+function hideReikaChapter(){var box=document.getElementById('rkChap');if(box){box.style.display='none';box.innerHTML='';}}
+function enterChapter(a,anim){if(!CH[a])return;renderChapter(a);
+ var o=originFor(a);chv.style.transformOrigin=o;chv.classList.remove('chv-hide');cur=a;setBar(a);showReikaChapter(a);
+ if(!anim||reduceMotion()){ov.classList.add('hideov');return;}
+ busy=true;ov.classList.add('hideov');
+ animate(chv,{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1},function(){busy=false;});
+ setTimeout(function(){chv.scrollIntoView({behavior:'smooth',block:'nearest'});},50);}
+function leaveChapter(anim){if(!cur)return;var a=cur;cur=null;setBar(null);hideReikaChapter();
+ var o=originFor(a);chv.style.transformOrigin=o;renderOverview();
+ function fin(){chv.classList.add('chv-hide');busy=false;}
+ ov.classList.remove('hideov');
+ if(!anim||reduceMotion()){fin();return;}
+ busy=true;animate(chv,{transform:'scale(1)',opacity:1},{transform:'scale(.3)',opacity:0},fin);}
+function openChapterView(a){if(busy)return;
+ if(!chReady(a)){var c=CH[a]||{};showDlg('<h3>第'+c.no+'章 '+esc(c.title)+'</h3><p style="color:#888">準備中です。できあがりをお待ちください。</p>');if(window.PC64_onChapter)window.PC64_onChapter(a);return;}
+ if(location.hash!=='#'+a){history.pushState({pc64:a},'','#'+a);}
+ enterChapter(a,true);}
+function backToOverview(){if(busy)return;if(history.state&&history.state.pc64){history.back();}else{history.replaceState(null,'',location.pathname+location.search);leaveChapter(true);}}
+function syncFromHash(anim){var a=(location.hash||'').replace('#','').toUpperCase();
+ if(a&&CH[a]&&chReady(a)){if(cur!==a){if(cur){cur=null;}enterChapter(a,anim);}}
+ else if(cur){leaveChapter(anim);}}
+window.addEventListener('popstate',function(){syncFromHash(true);});
+window.addEventListener('hashchange',function(){syncFromHash(true);});
+document.getElementById('backBtn').addEventListener('click',backToOverview);
+ov.addEventListener('click',function(e){if(e.target.closest('[data-cen]')){openCard(false);return;}var el=e.target.closest('.mc3.chap');if(el)openChapterView(el.dataset.c);});
+chv.addEventListener('click',function(e){var el=e.target.closest('.mc3.sk');if(el)openSkill(el.dataset.s);});
+[ov,chv].forEach(function(b){b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var el=e.target.closest('[role=button]');if(el){e.preventDefault();el.click();}}});});
+gameInit();renderOverview();chv.classList.add('chv-hide');setBar(null);
+setTimeout(function(){syncFromHash(false);if(!cur)hideReikaChapter();},0);
+/* --- 切り替え（T0238g：ページ下の小さなリンク。初期はマンダラチャート。?view=path か、前に選んだ表示を覚えていればそちら） --- */
+document.getElementById('vlink').addEventListener('click',function(e){var b=e.target.closest('[data-vw]');if(b)setView(b.dataset.vw==='l',true);});
+(function(){var q=(location.search.match(/[?&]view=(path|mandala)/)||[])[1],sv='';try{sv=localStorage.getItem(VKEY)||'';}catch(e){}
+ setView(q?q==='path':sv==='l',false);})();
+/* --- ダイアログ --- */
+function showDlg(h){document.getElementById('dc').innerHTML=h;dlg.style.display='flex';}
+function closeDlg(){dlg.style.display='none';
+ if(popPending.length||starPop.length){var p=popPending;popPending=[];if(cur&&mwrap.style.display!=='none')renderChapter(cur,p);else if(!cur)renderOverview();starPop=[];}}
+function driveOk(u){return u&&/^https:\/\/drive\.google\.com\//.test(u);}
+function canShare(s){return SHARE_ENABLED&&(driveOk(s.video)||driveOk(s.slide));}
+function openSkill(id){var s=SK[id];if(!s)return;var on=isOn(s);
+ var h='<h3>'+esc(s.id)+' '+esc(s.title)+'</h3><p>'+esc(s.summary||'')+'</p>';
+ if(s.video)h+='<div class="row"><a class="btn" target="_blank" rel="noopener" href="'+esc(s.video)+'" data-media="v" data-ms="'+esc(s.id)+'">▶ 動画を見る</a></div>';
+ if(s.slide)h+='<div class="row"><a class="btn" target="_blank" rel="noopener" href="'+esc(s.slide)+'" data-media="s" data-ms="'+esc(s.id)+'">📄 スライドを見る</a></div>';
+ if(canShare(s))h+='<div class="row"><button type="button" class="shr" data-share="'+esc(s.id)+'">🔗 共有</button></div>';
+ if(on&&GAME_ON&&quizFor(s.id))h+='<div class="row qrow"><button type="button" class="qzb" data-quiz="'+esc(s.id)+'">✏️ クイズに挑戦（3問・30秒）</button>'+(hasStar(s.id)?'<span class="qst">★ 全問正解ずみ</span>':'<span class="qst0">3問全部正解で ★</span>')+'</div>';
+ if(!on)h+='<p style="color:#888">準備中です。できあがりをお待ちください。</p>';
+ showDlg(h); /* T0238f：マスを開いただけでは「見た」にせず、経験値もなし */
+ if(window.PC64_onSkill)window.PC64_onSkill(s.id,!!on);}
+function openChapter(a){var c=CH[a];if(!c)return;
+ var h='<h3>第'+c.no+'章 '+esc(c.title)+'</h3><div class="g" style="font-size:12px;color:#666">'+esc(c.group)+'</div>';
+ D.skills.filter(function(s){return s.chapter_id===a;}).forEach(function(s){var on=s.video||s.slide;
+  h+='<div class="sl'+(on?' on':'')+'" data-open="'+esc(s.id)+'"><b>'+esc(s.id)+'</b> '+esc(s.title)+' <span style="font-size:11px;color:#888">（'+stTxt(s)+'）</span></div>';});
+ showDlg(h);if(window.PC64_onChapter)window.PC64_onChapter(a);}
+document.getElementById('dc').addEventListener('click',function(e){
+ var o=e.target.closest('[data-open]');if(o){openSkill(o.dataset.open);return;}
+ var b=e.target.closest('[data-share]');if(b){doShare(b.dataset.share);return;}
+ var q=e.target.closest('[data-quiz]');if(q){startQuiz(q.dataset.quiz);return;}
+ var md=e.target.closest('a[data-media]');if(md)openMedia(md.dataset.ms,md.dataset.media);});
+document.getElementById('dc').addEventListener('auxclick',function(e){if(e.button!==1)return;var md=e.target.closest('a[data-media]');if(md)openMedia(md.dataset.ms,md.dataset.media);});
+/* T0238f：動画を開いたら+3、スライドを開いたら+3（1マスにつきそれぞれ1回だけ）。動画かスライドを開いたら「見た」 */
+function openMedia(id,kind){var s=SK[id];if(!s||!isOn(s)||(kind!=='v'&&kind!=='s'))return;
+ var was=isSeenId(id),m=mediaMap(),r=m[id]||{};if(r[kind])return;
+ r[kind]=1;m[id]=r;try{localStorage.setItem(MKEY,JSON.stringify(m));}catch(e){}
+ if(!was)popPending.push(id);
+ gain(kind==='v'?'動画を開いた':'スライドを開いた');
+ if(window.gtag)try{gtag('event','pc64_media',{skill:id,kind:kind==='v'?'video':'slide'});}catch(e){}}
+/* --- 共有：動画とスライドを1つの文にしてコピー（塾長 2026-12-11 15:32） --- */
+function shareText(s){var t='PC基礎スキル64「'+s.id+' '+s.title+'」\n';
+ if(driveOk(s.video))t+='動画：'+s.video+'\n';
+ if(driveOk(s.slide))t+='スライド：'+s.slide+'\n';
+ return t+'\n'+SITE_TOP_NAME+' → '+SITE_TOP_URL;}
+function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on');},2600);}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
+ return new Promise(function(ok,ng){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy')?ok():ng();}catch(e){ng(e);}document.body.removeChild(ta);});}
+function doShare(id){var s=SK[id];if(!s||!canShare(s))return;var t=shareText(s);
+ if(window.gtag)try{gtag('event','pc64_share',{skill:id,kind:'both'});}catch(e){}
+ copyText(t).then(function(){toast('コピーしました。LINEやMessengerに貼り付けて送れます');},function(){prompt('この文をコピーして送ってください',t);});}
+
+/* ===== T0238e クイズ・経験値・称号（2026-12-11 塾長OK 16:38〜16:40）
+   問題・解説＝教材データ（data/quiz.js の window.PC64_QUIZ）
+   称号・経験値・麗夏のほめ言葉＝ゲーム側データ（data/titles.js の window.PC64_GAME）
+   記録はこの端末のブラウザだけ：pc64_seen_v1（以前の「見た」記録・残す）／pc64_media_v1（動画・スライドを開いた）／pc64_quiz_v1（クイズ）／pc64_xp_v1（経験値の控え）／pc64_name_v1（カードの名前）／pc64_view_v1（章ごとの表示：l＝一本道。無ければマンダラチャート） ===== */
+var GAME_ON,GM,QZ,starPop=[],QKEY,XKEY,NKEY,xpShown,xpBusy,qs;
+function lsGet(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function quizMap(){return lsGet(QKEY,{})||{};}
+function quizFor(id){return QZ&&QZ[id]&&QZ[id].length?QZ[id]:null;}
+function hasStar(id){var r=quizMap()[id];return !!(r&&r.s);}
+function chStars(a){var m=quizMap();return chSkills(a).filter(function(s){return isOn(s)&&m[s.id]&&m[s.id].s;}).length;}
+function pubChapters(){return D.chapters.map(function(c){return c.id;}).filter(function(a){return chReady(a)&&chSkills(a).every(isOn);});}
+function chCleared(a){return chSkills(a).length>0&&chSeenCount(a)>=chSkills(a).length;}
+/* T0238f 経験値（塾長 2026-12-11 17:05）：マスを開く+0／動画を開く+3／スライドを開く+3／クイズ正解+5／3問全部正解ボーナス+30／章クリア+50。
+   data/titles.js は変えない決まりなので、titles.js の xp（seen/star の古い値）は使わず、ここで決める */
+function xpCalc(){var X={video:3,slide:3,quiz:5,star:30,chapter:50},md=mediaMap(),q=quizMap(),t=0;
+ D.skills.forEach(function(s){if(!isOn(s))return;var o=md[s.id];if(o){if(o.v)t+=X.video;if(o.s)t+=X.slide;}var r=q[s.id];if(r){t+=Math.min(3,r.b||0)*X.quiz;if(r.s)t+=X.star;}});
+ pubChapters().forEach(function(a){if(chCleared(a))t+=X.chapter;});return t;}
+function allStars(){var q=quizMap(),ok=true;pubChapters().forEach(function(a){chSkills(a).forEach(function(s){if(!(q[s.id]&&q[s.id].s))ok=false;});});return ok;}
+function titleList(){return (GM&&GM.titles)||[];}
+function curTitleIdx(){var T=titleList(),best=0,pub=pubChapters();
+ T.forEach(function(t,i){if(t.chapter&&pub.indexOf(t.chapter)>=0&&chCleared(t.chapter))best=Math.max(best,i);});
+ var fin=T.length-1;if(T[fin]&&T[fin].final&&pub.length&&pub.every(chCleared)&&allStars())best=fin;return best;}
+function curTitle(){var T=titleList();return T[curTitleIdx()]||{name:''};}
+function nextGoal(){var T=titleList(),pub=pubChapters(),ci=curTitleIdx();
+ for(var i=0;i<pub.length;i++){var a=pub[i];if(!chCleared(a)){var ti=-1;T.forEach(function(t,k){if(t.chapter===a)ti=k;});var left=chSkills(a).length-chSeenCount(a),c=CH[a];
+  return {label:(ti>ci?'次の称号「'+T[ti].name+'」まで':'第'+c.no+'章クリアまで'),left:'あと'+left+'マス',p:chSeenCount(a)/chSkills(a).length};}}
+ var fin=T[T.length-1];if(fin&&ci<T.length-1){var tot=0,got=0,q=quizMap();pub.forEach(function(a){chSkills(a).forEach(function(s){tot++;if(q[s.id]&&q[s.id].s)got++;});});
+  return {label:'最後の称号「'+fin.name+'」まで',left:'あと★'+(tot-got)+'個',p:tot?got/tot:0};}
+ return {label:'いちばん上の称号です',left:'おめでとう！',p:1};}
+function rm(){return reduceMotion();}
+/* --- 経験値バー --- */
+function xpBarInit(){var el=document.createElement('div');el.id='xpb';el.className='xpb';
+ el.innerHTML='<div class="xr1"><span class="xtt" id="xpTitle"></span><span class="xtot"><b id="xpNum">0</b> XP</span></div><div class="xbar"><i id="xpFill"></i></div><div class="xr2"><span id="xpLab"></span><b id="xpLeft"></b></div>';
+ el.addEventListener('click',function(){openCard(false);});el.setAttribute('role','button');el.tabIndex=0;el.title='称号カードを見る';
+ var slot=document.createElement('div');slot.className='xpslot';slot.appendChild(el);mwrap.parentNode.insertBefore(slot,mwrap);}
+function xpBarUpdate(){var g=nextGoal();document.getElementById('xpTitle').textContent='🏅 '+curTitle().name;
+ document.getElementById('xpLab').textContent=g.label;document.getElementById('xpLeft').textContent=g.left;
+ document.getElementById('xpFill').style.width=Math.round(g.p*100)+'%';updatePath();}
+function countTo(to){var el=document.getElementById('xpNum');if(!el)return;var from=xpShown;xpShown=to;
+ if(rm()||from===to){el.textContent=to;return;}var t0=performance.now(),dur=900;cancelAnimationFrame(xpBusy);
+ (function step(t){var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)xpBusy=requestAnimationFrame(step);})(t0);}
+function burst(n,label){var b=document.createElement('div');b.className='xpburst'+(rm()?' rm':'');
+ b.innerHTML='<div class="xbn">+<span>'+(rm()?n:0)+'</span> XP</div><div class="xbl">'+esc(label||'')+'</div>';document.body.appendChild(b);
+ if(!rm()){var sp=b.querySelector('span'),t0=performance.now();(function st(t){var k=Math.min(1,(t-t0)/600);sp.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(st);})(t0);}
+ setTimeout(function(){b.remove();},rm()?1400:1700);}
+/* 経験値の増えを見て、飛び出す「+XP」と称号アップを出す */
+function gain(label){if(!GAME_ON)return;var st=lsGet(XKEY,null)||{},nx=xpCalc(),prev=st.total||0,ti=curTitleIdx(),pti=st.title==null?0:st.title;
+ var cc=pubChapters().filter(chCleared).length;if(cc>(st.cc||0))label='章クリア ボーナス！';if(nx>prev){burst(nx-prev,label);}
+ lsSet(XKEY,{total:nx,title:Math.max(ti,pti),cc:cc,at:new Date().toISOString()});countTo(nx);xpBarUpdate();
+ if(ti>pti){setTimeout(function(){openCard(true);},rm()?300:1300);if(window.gtag)try{gtag('event','pc64_title',{title:titleList()[ti].name});}catch(e){}}}
+function gameInit(){QKEY='pc64_quiz_v1';XKEY='pc64_xp_v1';NKEY='pc64_name_v1';xpShown=0;xpBusy=null;qs=null;GM=window.PC64_GAME||null;QZ=window.PC64_QUIZ||null;starPop=[];GAME_ON=!!(GM&&GM.titles&&GM.titles.length);
+ if(!GAME_ON)return;xpBarInit();var st=lsGet(XKEY,null),nx=xpCalc();
+ if(!st){st={total:nx,title:curTitleIdx(),cc:pubChapters().filter(chCleared).length,at:new Date().toISOString(),recalc:1};lsSet(XKEY,st);} /* 初回は今までの記録から計算しなおす（飛び出しなし） */
+ else if(st.total!==nx){st.total=nx;lsSet(XKEY,st);}
+ xpShown=nx;document.getElementById('xpNum').textContent=nx;xpBarUpdate();}
+/* --- クイズ（下から出るカード） --- */
+function qzEl(){var el=document.getElementById('qz');if(el)return el;el=document.createElement('div');el.id='qz';
+ el.innerHTML='<div class="qsheet" role="dialog" aria-modal="true" aria-label="クイズ"><div class="qhd"><span class="qid" id="qzId"></span><span class="qdots" id="qzDots"></span><button type="button" class="qx" id="qzX" aria-label="閉じる">×</button></div><div id="qzBody"></div></div>';
+ document.body.appendChild(el);el.addEventListener('click',function(e){if(e.target===el||e.target.id==='qzX'){closeQuiz();return;}
+  var c=e.target.closest('[data-ch]');if(c&&qs&&!qs.done){answer(+c.dataset.ch);return;}
+  var n=e.target.closest('[data-qn]');if(n){var k=n.dataset.qn;if(k==='next')nextQ();else if(k==='again')startQuiz(qs.id);else if(k==='close')closeQuiz();}});
+ return el;}
+function startQuiz(id){var Q=quizFor(id);if(!Q)return;qs={id:id,i:0,ok:0,Q:Q.slice(0,3),done:false,res:[]};var el=qzEl();el.classList.add('on');
+ document.getElementById('qzId').textContent=id+' クイズ';showQ();if(window.gtag)try{gtag('event','pc64_quiz_start',{skill:id});}catch(e){}}
+function dots(){var h='';for(var k=0;k<qs.Q.length;k++){var c=(k<qs.i||(k===qs.i&&qs.done))?(qs.res[k]?'o':'x'):(k===qs.i?'now':'');h+='<i class="'+c+'"></i>';}document.getElementById('qzDots').innerHTML=h+'<span>'+(Math.min(qs.i+1,qs.Q.length))+'/'+qs.Q.length+'</span>';}
+function showQ(){qs.res=qs.res||[];qs.done=false;var sh0=document.querySelector('#qz .qsheet');if(sh0)sh0.scrollTop=0;var q=qs.Q[qs.i],L='ABC',h='<p class="qq">'+esc(q.q)+'</p><div class="qch">';
+ q.c.forEach(function(t,k){h+='<button type="button" class="qc" data-ch="'+k+'"><b>'+L[k]+'</b><span>'+esc(t)+'</span></button>';});
+ document.getElementById('qzBody').innerHTML=h+'</div><div class="qfb" id="qzFb"></div>';dots();}
+function answer(k){var q=qs.Q[qs.i],ok=k===q.a;qs.done=true;qs.res[qs.i]=ok;if(ok)qs.ok++;
+ [].forEach.call(document.querySelectorAll('#qzBody .qc'),function(b,i){b.disabled=true;if(i===q.a)b.classList.add('right');else if(i===k)b.classList.add('wrong');else b.classList.add('dim');});
+ var last=qs.i>=qs.Q.length-1;
+ document.getElementById('qzFb').innerHTML='<div class="qmark '+(ok?'ok':'ng')+'">'+(ok?'○ 正解！':'× ざんねん')+'</div>'+(ok?'':'<div class="qans">正解は <b>'+'ABC'[q.a]+'</b>「'+esc(q.c[q.a])+'」</div>')+'<div class="qexp">'+esc(q.e)+'</div><button type="button" class="qnext" data-qn="next">'+(last?'結果を見る':'次の問題へ ▶')+'</button>';
+ if(ok){var m=quizMap(),r=m[qs.id]||{b:0,s:0},cnt=qs.ok;if(cnt>(r.b||0)){r.b=cnt;m[qs.id]=r;lsSet(QKEY,m);gain('クイズ正解');}}
+ dots();var sh=document.querySelector('#qz .qsheet');if(sh)sh.scrollTop=sh.scrollHeight;var nb=document.querySelector('#qzFb .qnext');if(nb)try{nb.focus({preventScroll:true});}catch(e){}}
+function nextQ(){if(qs.i<qs.Q.length-1){qs.i++;showQ();return;}finishQuiz();}
+function finishQuiz(){var n=qs.Q.length,ok=qs.ok,all=ok===n,m=quizMap(),r=m[qs.id]||{b:0,s:0},first=all&&!r.s;
+ r.n=(r.n||0)+1;if(all)r.s=1;m[qs.id]=r;lsSet(QKEY,m);qs.i=n;dots();
+ var h='<div class="qres">'+(all?'<div class="qbig">★</div><p class="qrt">3問全部正解！</p><p class="qrs">'+(first?'このマスに ★ がつきました。':'さすがです。★ はもうついています。')+'</p>':'<div class="qbig sm">'+ok+'<small>/'+n+'</small></div><p class="qrt">'+ok+'問正解</p><p class="qrs">何度でも挑戦できます。3問全部正解で ★。</p>')+'</div><div class="qbtns"><button type="button" class="qnext" data-qn="again">もう一度</button><button type="button" class="qnext sub" data-qn="close">閉じる</button></div>';
+ document.getElementById('qzBody').innerHTML=h;if(first){starPop.push(qs.id);gain('★ 全問正解ボーナス');
+  var st=document.querySelector('#dc .qrow');if(st){var sp=st.querySelector('.qst0');if(sp){sp.className='qst';sp.textContent='★ 全問正解ずみ';}}}
+ if(window.gtag)try{gtag('event','pc64_quiz_done',{skill:qs.id,correct:ok});}catch(e){}}
+function closeQuiz(){var el=document.getElementById('qz');if(el)el.classList.remove('on');qs=null;
+ if(dlg.style.display!=='flex'&&starPop.length){if(cur)renderChapter(cur);starPop=[];}}
+/* --- 称号カード --- */
+function fmtDate(d){return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';}
+function cardEl(){var el=document.getElementById('tc');if(el)return el;el=document.createElement('div');el.id='tc';document.body.appendChild(el);
+ el.addEventListener('click',function(e){if(e.target===el||e.target.closest('[data-tcx]'))closeCard();});
+ el.addEventListener('input',function(e){if(e.target.id==='tcName'){var v=e.target.value.slice(0,20);try{localStorage.setItem(NKEY,v);}catch(x){}document.getElementById('tcNm').textContent=(v.trim()||'あなた')+' さん';}});
+ return el;}
+function openCard(up){if(!GAME_ON)return;var T=titleList(),ti=curTitleIdx(),t=T[ti]||{},el=cardEl(),nm='';try{nm=localStorage.getItem(NKEY)||'';}catch(e){}
+ var G=window.PC64_GUIDE||{},img=(G.imgBase||'../../assets/chara/')+(t.img||'sq_reika_cheer.jpg'),pub=pubChapters(),dots='';
+ D.chapters.forEach(function(c){var a=c.id,on=pub.indexOf(a)>=0,cl=on&&chCleared(a);dots+='<i class="'+(cl?'cl':(on?'':'pp'))+'" style="'+colVars(a)+'" title="第'+c.no+'章">'+(cl?'✓':c.no)+'</i>';});
+ var stars=0,q=quizMap();Object.keys(q).forEach(function(k){if(q[k].s)stars++;});
+ el.innerHTML='<div class="tcard'+(up?' up':'')+'" role="dialog" aria-modal="true" aria-label="称号カード">'
+  +'<button type="button" class="tcx" data-tcx="1" aria-label="閉じる">×</button>'
+  +'<div class="tlogo"><span class="tl1">PC基礎スキル</span><span class="tl2">64</span></div>'
+  +(up?'<div class="tup">称号アップ！</div>':'<div class="tup sub">いまの称号</div>')
+  +'<div class="tnm" id="tcNm">'+esc(nm.trim()||'あなた')+' さん</div>'
+  +'<div class="tmedal">🏅</div><div class="ttl2">'+esc(t.name||'')+'</div>'
+  +'<div class="tstat"><span><b>'+xpCalc()+'</b> XP</span><span><b>'+totalSeen()+'</b>/'+totalReady()+' マス</span><span>★ <b>'+stars+'</b></span></div>'
+  +'<div class="tdots">'+dots+'</div>'
+  +'<div class="trk"><img alt="大塚麗夏" src="'+esc(img)+'"><div class="tbub">'+esc(t.praise||'')+'</div></div>'
+  +'<div class="tdate">'+fmtDate(new Date())+'</div>'
+  +'<div class="tfoot">'+esc(SITE_CARD_LINE)+'</div>'
+  +'<label class="tin">カードに出す名前（この端末だけに保存）<input id="tcName" maxlength="20" placeholder="あなた" value="'+esc(nm)+'"></label>'
+  +'<p class="tnote">スクリーンショットを撮って、LINEなどで送れます。</p>'
+  +'<button type="button" class="tok" data-tcx="1">閉じる</button></div>';
+ el.classList.add('on');}
+function closeCard(){var el=document.getElementById('tc');if(el)el.classList.remove('on');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCard();if(qs)closeQuiz();}});
+</script>
+<!-- 2026-12-20: 第7章（G1〜G8）の動画・スライド・クイズを追加し、案内文とフッターを「第1〜7章」に更新、data の ?v= を更新（教材開発担当）。 T0238g 2026-12-11: 「章ごとの一覧で見る」を一本道（他の64のエリアマップと同じ見た目）に差し替え。初期表示はマンダラチャートのまま、切り替えはページ下の小さなリンク（教材開発担当）。 T0238f 2026-12-11: 経験値の配分を変更（マスを開く+0・動画+3・スライド+3・正解+5・全問正解+30・章クリア+50）。「見た」は動画かスライドを開いたとき（pc64_media_v1、以前の記録は残す）（教材開発担当）。 T0238e 2026-12-11: クイズ（data/quiz.js）・経験値と称号（data/titles.js）を追加（教材開発担当）。 T0238d 2026-12-11: インフォグラフィック・アイコンと進捗カラー・立体ブロック（教材開発担当）。 T0238c 2026-12-11: A型3×3と章の3×3・共有ボタン1つ（教材開発担当）。 T0234 2026-12-11: マンダラチャート®形・共有ボタン（教材開発担当）。 T0228 2026-12-11: 大塚麗夏の案内（ゲーム側 data/guide.js）。読めなくてもマップはそのまま動く -->
+<style>
+.rk{display:flex;gap:10px;align-items:flex-start}.rk img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #ffd34d;background:#fff}
+.rk .bub{background:#fff;border:1px solid #cfd8e3;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.6;color:#222}
+.rk .bub p{margin:0 0 4px}.rk .bub p:last-child{margin:0}.rk .nm{font-size:11px;color:#1f4e79;font-weight:bold;margin-bottom:2px}
+#rkIntro{margin:14px 14px 0}.ch .rk{margin:4px 0 8px}.ch .rk img{width:40px;height:40px}.ch .rk .bub{font-size:13px;padding:6px 10px}
+#dc .rk{margin:4px 0 10px}#dc .rk img{width:44px;height:44px}#dc .rk .bub{font-size:13px;background:#fffbea;border-color:#ffe08a}
+</style>
+<script src="data/guide.js?v=3"></script>
+<script>
+(function(){try{
+var G=window.PC64_GUIDE;if(!G)return;var base=G.imgBase||'../../assets/chara/',nm=G.name||'大塚麗夏';
+function rk(img,html){var d=document.createElement('div');d.className='rk';d.innerHTML='<img alt="'+nm+'" src="'+base+img+'" loading="lazy"><div class="bub"><div class="nm">'+nm+'</div>'+html+'</div>';return d;}
+if(G.intro&&G.intro.length){var it=rk(G.intro[0].img,G.intro.map(function(x){return '<p>'+x.text+'</p>';}).join(''));it.id='rkIntro';var grid=document.getElementById('g');var vs=document.getElementById('vsw');vs.parentNode.insertBefore(it,vs);}
+var chs=document.querySelectorAll('#g .ch');
+D.chapters.forEach(function(c,i){var el=chs[i],t=G.chapters&&G.chapters[c.id];if(!el||!t)return;var gg=el.querySelector('.g');if(gg)gg.parentNode.insertBefore(rk(t.img,t.text),gg.nextSibling);});
+function put(r){var dc=document.getElementById('dc'),h3=dc.querySelector('h3');if(h3)h3.parentNode.insertBefore(r,h3.nextSibling);else dc.insertBefore(r,dc.firstChild);}
+window.PC64_onSkill=function(id,on){var line=G.squares&&G.squares[id];
+if(!line){var ch=id&&G.chapters&&G.chapters[id.charAt(0)];if(ch&&!on)line=ch.text;}
+if(line)put(rk('sq_reika_cheer.jpg',line));};
+window.PC64_onChapter=function(a){var t=G.chapters&&G.chapters[a];if(t)put(rk(t.img,t.text));};
+}catch(e){if(window.console)console.warn('PC64 guide:',e);}})();
+</script>
+</body></html>
