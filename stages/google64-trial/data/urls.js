@@ -1,476 +1,451 @@
-/* Google編 教材URL（2026-07-30 新データモデルへ移行）
-   ------------------------------------------------------------------
-   digest  : 動画概要（NotebookLM製の短い解説mp4・DriveファイルID）＝主教材。無い時は ""
-   archives: 朝活の生録画（長い・復習用）。日付ラベル付きの配列。主動画には出さない
-   notes   : その回の Gemini によるメモ（Googleドキュメント）＝テキスト解説
-   docs    : 配布資料・関連ドキュメント（PDF/Doc）
-   related : このマスの NotebookLM ノート（元素材。追加質問ができる）
-   check   : NotebookLM の理解度クイズ artifact
-   folder  : Driveのアーカイブフォルダ（まとめて見たい人用）
-   drive   : 旧フィールド。digest と同じ値。生録画は入れない（＝いきなり長尺が再生される問題の是正）
-   ------------------------------------------------------------------
-   共有ノート 809d99c3-1d05-405d-abf7-b2a0ebb48aae のクイズは _GH_quiz_urls_確定.md 由来。
-   digest が "" の21マスは動画概要が未生成（生成待ちリストは _Google編_教材棚卸し.md 参照）。 */
-var NB = 'https://notebooklm.google.com/notebook/809d99c3-1d05-405d-abf7-b2a0ebb48aae/artifact/';
+/* 動画・スライドの配置先と原本ID。 */
 window.MCQ_URLS = {
-  "A1": { digest:"12n-8uD8GAHCKhEMNxaUoJkYzxj07U-lz", slide:"slide/A1.pdf", drive:"12n-8uD8GAHCKhEMNxaUoJkYzxj07U-lz",
-    archives:[{date:"2025-08-21", id:"1jT_PLwF9LNMcNH1dKJXLf3IE69HhbMQA"}],
-    notes:"1BLVGtPr4WtT4QtlNhAJ8L9gyFukWxR_vhlzaVKj0cGU",
-    docs:[{t:"Googleアカウント完全ガイド", id:"1rQ9giTFcIkKkMvyOjQA26hPs7tF7T3VS"}],
-    related:"https://notebooklm.google.com/notebook/10267e53-24ab-4f0a-8cdf-930faf4e4444", check:"",
-    folder:"https://drive.google.com/drive/folders/1zHzwKZesZZ759uqvyNjMJLfHhv3W-wHl",
-    archive:"https://drive.google.com/drive/folders/1zHzwKZesZZ759uqvyNjMJLfHhv3W-wHl", info:"info/A1.jpg", mp4:"video/A1.mp4"},
-
-  "A2": { digest:"1yLQgQGU667eQvntSnyeIkuplXC_lAcDN", slide:"slide/A2.pdf", drive:"1yLQgQGU667eQvntSnyeIkuplXC_lAcDN",
-    archives:[{date:"2025-08-26", id:"1rehxArsjAuvKZO8-CzQjRsnNP6NiDFMc"}],
-    notes:"1Hlq-gPck_Xq__ApR-jCr-bosla9R9BP_S3_Uf4MYjvs", docs:[],
-    related:"https://notebooklm.google.com/notebook/6e3ebfd4-099b-43d6-8472-d0c67fe48dcd", check:"",
-    folder:"https://drive.google.com/drive/folders/1qIsGylfqBuo8srdrWbwnARsjVJNYERJM",
-    archive:"https://drive.google.com/drive/folders/1qIsGylfqBuo8srdrWbwnARsjVJNYERJM", info:"info/A2.jpg", mp4:"video/A2.mp4"},
-
-  "A3": { digest:"1IeX4OO8k7zM4qy2CxAdgX_GRgU0ZIbyL", slide:"slide/A3.pdf", drive:"1IeX4OO8k7zM4qy2CxAdgX_GRgU0ZIbyL",
-    archives:[], summaryPage:"practice/20261015/A3/archive-summary.html",
-    notes:"", docs:[],
-    related:"https://notebooklm.google.com/notebook/fded3be0-fd87-4c6c-b99f-c25fdd39bf4e", check:"",
-    folder:"", archive:"", info:"info/A3.jpg", mp4:"video/A3.mp4"},
-
-  "A4": { digest:"1q63A9VQEPfBtU8j552bzA9q6I0rsQ646", slide:"slide/A4.pdf", drive:"1q63A9VQEPfBtU8j552bzA9q6I0rsQ646",
-    archives:[], summaryPage:"practice/20261015/A4/archive-summary.html",
-    notes:"", docs:[],
-    related:"https://notebooklm.google.com/notebook/80155e85-9705-453f-8282-722eff9ae98a", check:"",
-    folder:"", archive:"", info:"info/A4.jpg", mp4:"video/A4.mp4"},
-
-  "A5": { digest:"1Ty17UMdok6vBPWy72cCWUtZDDd0Ysrta", slide:"slide/A5.pdf", drive:"1Ty17UMdok6vBPWy72cCWUtZDDd0Ysrta",
-    archives:[{date:"2025-12-07", id:"1109TfWZgEAOlOfugwdaSnmaCGxJACrtJ"}],
-    notes:"15O48rOzGcU7wC70CiwwfqYg8ChcS_Wz1JrtspY7II-c", docs:[],
-    related:"https://notebooklm.google.com/notebook/4ac5c237-9627-46ec-b2f6-60ef6e069b51", check:"",
-    folder:"https://drive.google.com/drive/folders/1N1blWcYoyncBLD83KUWPJZhXInH1vyhz",
-    archive:"https://drive.google.com/drive/folders/1N1blWcYoyncBLD83KUWPJZhXInH1vyhz", info:"info/A5.jpg", mp4:"video/A5.mp4"},
-
-  "A6": { digest:"1LNX9WsqdBDEGojE3l-MhKSwJbtpqJ4oE", slide:"slide/A6.pdf", drive:"1LNX9WsqdBDEGojE3l-MhKSwJbtpqJ4oE",
-    archives:[{date:"2025-12-03", id:"1u6uvIO14awSH8gd4CMd_Q30zEMLVvHOQ"}],
-    notes:"18JLkwh--kQePgKKNWDGEbTT1cyuo_WBpGiue8NWhwAw",
-    docs:[{t:"GEM「経理のけいちゃん」の中身", id:"1wwOezHXFC0dKYcGH9K5FQ6-pFRLknq7sHwYAIhqqcjY"}],
-    related:"https://notebooklm.google.com/notebook/61608585-6b6c-466b-b157-3eeae760bb11", check:"",
-    folder:"https://drive.google.com/drive/folders/1Ka86GJ70bQ0cjRFmFHvohH0aFygVMP6l",
-    archive:"https://drive.google.com/drive/folders/1Ka86GJ70bQ0cjRFmFHvohH0aFygVMP6l", info:"info/A6.jpg", mp4:"video/A6.mp4"},
-
-  "A7": { digest:"1AVcSa1DEqjmswG8KKUWiDHESyN-TaY6i", slide:"slide/A7.pdf", drive:"1AVcSa1DEqjmswG8KKUWiDHESyN-TaY6i",
-    archives:[{date:"2025-12-07", id:"1109TfWZgEAOlOfugwdaSnmaCGxJACrtJ"}],
-    notes:"15O48rOzGcU7wC70CiwwfqYg8ChcS_Wz1JrtspY7II-c", docs:[],
-    related:"https://notebooklm.google.com/notebook/84f11edb-ee2c-4925-b330-e57daf74ffde", check:"",
-    folder:"https://drive.google.com/drive/folders/1N1blWcYoyncBLD83KUWPJZhXInH1vyhz",
-    archive:"https://drive.google.com/drive/folders/1N1blWcYoyncBLD83KUWPJZhXInH1vyhz", info:"info/A7.jpg", mp4:"video/A7.mp4"},
-
-  "A8": { digest:"1ye8OXG5sGzse05hp4MxWQnmu1hmQZU3d", slide:"slide/A8.pdf", drive:"1ye8OXG5sGzse05hp4MxWQnmu1hmQZU3d",
-    /* 46分のGmail録画は主導線から外し、A8に一致する2区間だけを要点ページで扱う。 */
-    archives:[], summaryPage:"practice/20261015/A8/archive-summary.html", notes:"", docs:[],
-    related:"https://notebooklm.google.com/notebook/33905a5d-227e-4cfd-8d1f-0ea6e3c58038", check:"",
-    folder:"", archive:"", info:"info/A8.jpg", mp4:"video/A8.mp4"},
-
-  "B1": { digest:"1jpPBY0ZTISDAi4vT23Sh_vIDU1aD8XVN", slide:"slide/B1.pdf", drive:"1jpPBY0ZTISDAi4vT23Sh_vIDU1aD8XVN",
-    /* 2025-11-13録画は文字起こし確認の結果Gmail講座で、B1とは内容が異なるため掲載しない。 */
-    archives:[], notes:"", docs:[],
-    related:"https://notebooklm.google.com/notebook/6331688c-9311-4942-810b-ac1d4b944199", check:"",
-    folder:"", archive:"", info:"info/B1.jpg", mp4:"video/B1.mp4"},
-
-  "B2": { digest:"1GWI2VF7EcpnKZaFadu_RHMKR9DFWgdt5", slide:"slide/B2.pdf", drive:"1GWI2VF7EcpnKZaFadu_RHMKR9DFWgdt5",
-    archives:[{date:"2025-09-24", id:"1ru16D2aK_AnfULg0MQVWKqvSg6cYFf60"}],
-    notes:"1QN5OJuYCektmObqltGTD4Ot3utrmTCQ0vrKCrz4jLes", docs:[],
-    related:"https://notebooklm.google.com/notebook/6f6b8622-9790-442c-9ced-05a934410095", check:"",
-    folder:"https://drive.google.com/drive/folders/1qiqweHA55jSvA505vcbCE9kZdMeE4kQh",
-    archive:"https://drive.google.com/drive/folders/1qiqweHA55jSvA505vcbCE9kZdMeE4kQh", info:"info/B2.jpg", mp4:"video/B2.mp4"},
-
-  "B3": { digest:"1pmzz84nSj22uQNGLTohIypKj_0v4zGH4", slide:"slide/B3.pdf", drive:"1pmzz84nSj22uQNGLTohIypKj_0v4zGH4",
-    archives:[{date:"2025-11-04", id:"1oJfx1JBX8tjzRjYI8BR7JEXm1J4E9IJi"}],
-    notes:"1UBmTUBSyc31PoSbb6oqtxEELmxXUQEDTE_JSn2Kigfc", docs:[],
-    related:"https://notebooklm.google.com/notebook/dddd6291-9a01-4343-8381-ab9c0ea19b52", check:"",
-    folder:"https://drive.google.com/drive/folders/1rwjZmdLR0__L0e2nkjRKhPRgg3ZLfTqn",
-    archive:"https://drive.google.com/drive/folders/1rwjZmdLR0__L0e2nkjRKhPRgg3ZLfTqn", info:"info/B3.jpg", mp4:"video/B3.mp4"},
-
-  "B4": { digest:"14JpGCDG_bnV2QhIUKVSYp0plV-L0VPDL", slide:"slide/B4.pdf", drive:"14JpGCDG_bnV2QhIUKVSYp0plV-L0VPDL",
-    archives:[{date:"2025-11-04", id:"1oJfx1JBX8tjzRjYI8BR7JEXm1J4E9IJi"}],
-    notes:"1UBmTUBSyc31PoSbb6oqtxEELmxXUQEDTE_JSn2Kigfc", docs:[],
-    related:"https://notebooklm.google.com/notebook/e248e2cc-158c-452c-b083-049201fa69dc", check:"",
-    folder:"https://drive.google.com/drive/folders/1rwjZmdLR0__L0e2nkjRKhPRgg3ZLfTqn",
-    archive:"https://drive.google.com/drive/folders/1rwjZmdLR0__L0e2nkjRKhPRgg3ZLfTqn", info:"info/B4.jpg", mp4:"video/B4.mp4"},
-
-  "B5": { digest:"1gcspzqfoD129kJOSToQZNeWnGHScrvTE", slide:"slide/B5.pdf", drive:"1gcspzqfoD129kJOSToQZNeWnGHScrvTE",
-    archives:[{date:"2025-10-15", id:"157DVlhCTTD5EECMj8cuw3S3SCWgwjcFu"}],
-    notes:"1XJebNRevu8B_H_qESokWQZpord8zwCNLJfskCz1bpDE", docs:[],
-    related:"https://notebooklm.google.com/notebook/239a0fff-59a8-4091-a067-cbf3f89aee1e", check:"",
-    folder:"https://drive.google.com/drive/folders/1MwqzDPG-K2sB9mHUmpJkXelGVLk5jpAw",
-    archive:"https://drive.google.com/drive/folders/1MwqzDPG-K2sB9mHUmpJkXelGVLk5jpAw", info:"info/B5.jpg", mp4:"video/B5.mp4"},
-
-  "B6": { digest:"1xTv_feTsWeGS3BODCrX6fmHTTJk7xS6f", slide:"slide/B6.pdf", drive:"1xTv_feTsWeGS3BODCrX6fmHTTJk7xS6f",
-    archives:[{date:"2025-12-09", id:"1X4vVb-Zs8FLm1Imp86Yvm5BpSBPnWCZ1",label:"後半"},
-              {date:"2025-12-09", id:"1lUX1bsbNcC_0aH4p0k21JwLs13hNxs_R", label:"前半"}],
-    notes:"1E2XwiV94CoFxxCvIA0e6j-ThNqXmafUvnKqfKqXJt8U",
-    docs:[{t:"議事録とタスク抽出の完全マニュアル", id:"1kPQwPYYLEgcMtrvhsqciJA-BRQ_SaQbB_nCbqwxf4CQ"},
-          {t:"タスクダンジョンと賢者NotebookLM", id:"1_aopgyek7akgb3-EOqZcmwW4INVdNo6W"},
-          {t:"記憶を資産に変える議事録術", id:"1460wOXgX9wxpvdBkwZA4LXCp74lU0Zha"}],
-    related:"https://notebooklm.google.com/notebook/c68d6542-2c01-478f-9f41-60780dbcb537", check:"",
-    folder:"https://drive.google.com/drive/folders/1TMfuE0e1du0z4tr5yCIrx2sVJZOh84n8",
-    archive:"https://drive.google.com/drive/folders/1TMfuE0e1du0z4tr5yCIrx2sVJZOh84n8", info:"info/B6.jpg", mp4:"video/B6.mp4"},
-
-  "B7": { digest:"142CLjo5gSW7fAel65UX6jSKy2jqnmcs7", slide:"slide/B7.pdf", drive:"142CLjo5gSW7fAel65UX6jSKy2jqnmcs7",
-    archives:[{date:"2025-12-18", id:"1QndEYAfCUjRzl8Uw0vteN3O4s_z6APAB"}],
-    notes:"1jE78cHmOv4nUIE03BMDVyrOI51cf7stYA2yFfIXBb84",
-    docs:[{t:"【超】ライフログ蓄積術", id:"1ao_slOtCw5abyM6WfB1_Nadb4v1oCBFYfTujAAUxnDA"}],
-    related:"https://notebooklm.google.com/notebook/9b19eb78-280b-46eb-9a97-eb4cbbe6942a", check:"",
-    folder:"https://drive.google.com/drive/folders/1NyBKoBwNhoZUu1F-Uq33bAhHsZdZjNl-",
-    archive:"https://drive.google.com/drive/folders/1NyBKoBwNhoZUu1F-Uq33bAhHsZdZjNl-", info:"info/B7.jpg", mp4:"video/B7.mp4"},
-
-  "B8": { digest:"1wlRUPmCGy6Rkc7FtbGR8fs5EAckTbL_b", drive:"1wlRUPmCGy6Rkc7FtbGR8fs5EAckTbL_b",
-    archives:[{date:"2025-12-18", id:"1QndEYAfCUjRzl8Uw0vteN3O4s_z6APAB" }],
-    notes:"1jE78cHmOv4nUIE03BMDVyrOI51cf7stYA2yFfIXBb84",
-    docs:[{t:"【超】ライフログ蓄積術", id:"1ao_slOtCw5abyM6WfB1_Nadb4v1oCBFYfTujAAUxnDA"}],
-    related:"https://notebooklm.google.com/notebook/bf210099-8281-4819-a4ee-c33f3dfae887", check:"",
-    folder:"https://drive.google.com/drive/folders/1NyBKoBwNhoZUu1F-Uq33bAhHsZdZjNl-",
-    archive:"https://drive.google.com/drive/folders/1NyBKoBwNhoZUu1F-Uq33bAhHsZdZjNl-", info:"info/B8.jpg", slide:"slide/B8.pdf", mp4:"video/B8.mp4"},
-
-  "C1": { digest:"", slide:new URL('slide/C1-20261112-v2.pdf', location.href).href, drive:"",
-    archives:[{date:"2025-11-27", id:"1bHkszRVSORIkSWiB6xDToiWA6sJUU9f5",label:"旧画面・旧料金を含む復習用"}], notes:"", docs:[],
-    related:"", check:"",
-    folder:new URL('materials/C1-archive-notes.html', location.href).href, archive:new URL('materials/C1-archive-notes.html', location.href).href,
-    info:new URL('info/C1-20261112.png', location.href).href,
-    mp4:new URL('video/C1-20261112-long.mp4', location.href).href},
-
-  "C2": { digest:"", slide:new URL('slide/C2-20261112-v2.pdf', location.href).href, drive:"",
-    archives:[], notes:"", docs:[],
-    related:"", check:"",
-    folder:"", archive:"",
-    info:new URL('info/C2-20261112.png', location.href).href,
-    mp4:new URL('video/C2-20261112-long.mp4', location.href).href},
-
-  "C3": { digest:"", slide:new URL('slide/C3-20261112-v2.pdf', location.href).href, drive:"",
-    archives:[], notes:"", docs:[],
-    related:"", check:"",
-    folder:"", archive:"",
-    info:new URL('info/C3-20261112.png', location.href).href,
-    mp4:new URL('video/C3-20261112-long.mp4', location.href).href},
-
-  "C4": { digest:"", slide:new URL('slide/C4-20261112-v2.pdf', location.href).href, drive:"",
-    archives:[], notes:"", docs:[],
-    related:"", check:"",
-    folder:"", archive:"",
-    info:new URL('info/C4-20261112.png', location.href).href,
-    mp4:new URL('video/C4-20261112-long.mp4', location.href).href},
-
-  "C5": { digest:"", slide:new URL('slide/C5-20261112-v2.pdf', location.href).href, drive:"",
-    archives:[], notes:"", docs:[],
-    related:"", check:"",
-    folder:"", archive:"",
-    info:new URL('info/C5-20261112.png', location.href).href,
-    mp4:new URL('video/C5-20261112-long.mp4', location.href).href},
-
-  "C6": { digest:"", slide:new URL('slide/C6-20261112-v2.pdf', location.href).href, drive:"",
-    archives:[], notes:"", docs:[],
-    related:"", check:"",
-    folder:"", archive:"",
-    info:new URL('info/C6-20261112.png', location.href).href,
-    mp4:new URL('video/C6-20261112-long.mp4', location.href).href},
-
-  "C7": { digest:"", slide:new URL('slide/C7-20261112-v2.pdf', location.href).href, drive:"",
-    archives:[], notes:"", docs:[],
-    related:"", check:"",
-    folder:"", archive:"",
-    info:new URL('info/C7-20261112.png', location.href).href,
-    mp4:new URL('video/C7-20261112-long.mp4', location.href).href},
-
-  "C8": { digest:"", slide:new URL('slide/C8-20261112-v2.pdf', location.href).href, drive:"",
-    archives:[], notes:"", docs:[],
-    related:"", check:"",
-    folder:"", archive:"",
-    info:new URL('info/C8-20261112.png', location.href).href,
-    mp4:new URL('video/C8-20261112-long.mp4', location.href).href},
-
-  "D1": { digest:"1tZSOXPySdBhdyn1JmIzOXeTeUWlGOkOR", slide:"slide/D1.pdf", drive:"1tZSOXPySdBhdyn1JmIzOXeTeUWlGOkOR",
-    archives:[{date:"2025-10-29", id:"1delV5cAEEPRfiFnVXdJzbvQheraK-DmG"}],
-    notes:"1pA5AH35fxDqe-_doNGId2GcA6dHmX4plPRFVU7syg8A", docs:[],
-    related:"https://notebooklm.google.com/notebook/3b7556b5-538c-41de-806f-4ed001778e8d", check:"",
-    folder:"https://drive.google.com/drive/folders/1E13HADsbgpwkON8rJ-bKVWPjCjPVPW2t",
-    archive:"https://drive.google.com/drive/folders/1E13HADsbgpwkON8rJ-bKVWPjCjPVPW2t", info:"info/D1.jpg", mp4:"video/D1.mp4"},
-
-  "D2": { digest:"", drive:"",
-    archives:[{date:"2025-11-04", id:"1oJfx1JBX8tjzRjYI8BR7JEXm1J4E9IJi" }],
-    notes:"1UBmTUBSyc31PoSbb6oqtxEELmxXUQEDTE_JSn2Kigfc", docs:[],
-    related:"", check:"",
-    folder:"https://drive.google.com/drive/folders/1rwjZmdLR0__L0e2nkjRKhPRgg3ZLfTqn",
-    archive:"https://drive.google.com/drive/folders/1rwjZmdLR0__L0e2nkjRKhPRgg3ZLfTqn", info:"info/D2.jpg", slide:"slide/D2.pdf", mp4:"video/D2.mp4"},
-
-  "D3": { digest:"", drive:"",
-    archives:[{date:"2025-12-18", id:"1QndEYAfCUjRzl8Uw0vteN3O4s_z6APAB" }],
-    notes:"1jE78cHmOv4nUIE03BMDVyrOI51cf7stYA2yFfIXBb84", docs:[],
-    related:"", check:"",
-    folder:"https://drive.google.com/drive/folders/1NyBKoBwNhoZUu1F-Uq33bAhHsZdZjNl-",
-    archive:"https://drive.google.com/drive/folders/1NyBKoBwNhoZUu1F-Uq33bAhHsZdZjNl-", info:"info/D3.jpg", slide:"slide/D3.pdf", mp4:"video/D3.mp4"},
-
-  "D4": { digest:"1oB28Zp8Xek1V0qzT1RowsQI0QSTwXDZ0", slide:"slide/D4.pdf", drive:"1oB28Zp8Xek1V0qzT1RowsQI0QSTwXDZ0",
-    archives:[{date:"2025-10-02", id:"11i84wu1jFfySWu9sLpG1uyAvcwip1aXn"}],
-    notes:"1bGt8AuDqQnxt-9Mhv_n0xpwXigyYMpX8EY5lrNnT-js", docs:[],
-    related:"https://notebooklm.google.com/notebook/18335231-3ea3-4873-8e07-a23b12d7e69d", check:"",
-    folder:"https://drive.google.com/drive/folders/1J8kBDIuNckPFaLRoP4PFsvfXGU8mv0yU",
-    archive:"https://drive.google.com/drive/folders/1J8kBDIuNckPFaLRoP4PFsvfXGU8mv0yU", info:"info/D4.jpg", mp4:"video/D4.mp4"},
-
-  "D5": { digest:"", drive:"",
-    archives:[{date:"2025-10-02", id:"11i84wu1jFfySWu9sLpG1uyAvcwip1aXn" }],
-    notes:"1bGt8AuDqQnxt-9Mhv_n0xpwXigyYMpX8EY5lrNnT-js", docs:[],
-    related:"", check:"",
-    folder:"https://drive.google.com/drive/folders/1J8kBDIuNckPFaLRoP4PFsvfXGU8mv0yU",
-    archive:"https://drive.google.com/drive/folders/1J8kBDIuNckPFaLRoP4PFsvfXGU8mv0yU", info:"info/D5.jpg", slide:"slide/D5.pdf", mp4:"video/D5.mp4"},
-
-  "D6": { digest:"", drive:"",
-    archives:[{date:"2025-08-27", id:"1f34WyIUI9CPL3aA2D2etz57dVSKEbKYN" }],
-    notes:"1XHRzc4z_PdPKUEdrCQFIuXPNcNRLkUY7kUs8YoiakSg", docs:[],
-    related:"", check:"",
-    folder:"https://drive.google.com/drive/folders/1tIMRaSAzu_fGqx_1fc33tcYYfonDL4xU",
-    archive:"https://drive.google.com/drive/folders/1tIMRaSAzu_fGqx_1fc33tcYYfonDL4xU", info:"info/D6.jpg", slide:"slide/D6.pdf", mp4:"video/D6.mp4"},
-
-  "D7": { digest:"", drive:"",
-    archives:[{date:"2025-09-21", id:"1mUz2BFl72OlWVpQ32twvqryv4r6o0g-e" }],
-    notes:"1oxWCtgppT76id4whbBWypLOXwDr162F6Co9oi1hGDAE", docs:[],
-    related:"", check:"",
-    folder:"https://drive.google.com/drive/folders/1Q87UhE1DaAn9Ba3ulOv1G0aPLQC8X7qd",
-    archive:"https://drive.google.com/drive/folders/1Q87UhE1DaAn9Ba3ulOv1G0aPLQC8X7qd", info:"info/D7.jpg", slide:"slide/D7.pdf", mp4:"video/D7.mp4"},
-
-  "D8": { digest:"", drive:"",
-    archives:[{date:"2025-09-21", id:"1mUz2BFl72OlWVpQ32twvqryv4r6o0g-e" }],
-    notes:"1oxWCtgppT76id4whbBWypLOXwDr162F6Co9oi1hGDAE", docs:[],
-    related:"", check:"",
-    folder:"https://drive.google.com/drive/folders/1Q87UhE1DaAn9Ba3ulOv1G0aPLQC8X7qd",
-    archive:"https://drive.google.com/drive/folders/1Q87UhE1DaAn9Ba3ulOv1G0aPLQC8X7qd", info:"info/D8.jpg", slide:"slide/D8.pdf", mp4:"video/D8.mp4"},
-
-  "E1": { digest:"1v_CLd5ep21YJbD5rWEp33X-QB7Ltk37n", slide:"slide/E1.pdf", drive:"1v_CLd5ep21YJbD5rWEp33X-QB7Ltk37n",
-    archives:[{date:"2025-09-21", id:"1mUz2BFl72OlWVpQ32twvqryv4r6o0g-e"}],
-    notes:"1oxWCtgppT76id4whbBWypLOXwDr162F6Co9oi1hGDAE", docs:[],
-    related:"https://notebooklm.google.com/notebook/7f4b5a84-9c8e-41ee-8455-b3300dd7bd74", check:"",
-    folder:"https://drive.google.com/drive/folders/1Q87UhE1DaAn9Ba3ulOv1G0aPLQC8X7qd",
-    archive:"https://drive.google.com/drive/folders/1Q87UhE1DaAn9Ba3ulOv1G0aPLQC8X7qd", info:"info/E1.jpg", mp4:"video/E1.mp4"},
-
-  "E2": { digest:"", drive:"",
-    archives:[{date:"2025-11-19", id:"1Q_RIY13MX9kOBut_8hjBqOB0rJmfC3QO" }],
-    notes:"10brA39kfdtDab-IFgHmQ6uzv9Qgd8DqrtYaI4L90cAY", docs:[],
-    related:"", check:"",
-    folder:"https://drive.google.com/drive/folders/1_kd7D5tWTZP1BsARPKMLVSuYhPrBuOjg",
-    archive:"https://drive.google.com/drive/folders/1_kd7D5tWTZP1BsARPKMLVSuYhPrBuOjg", info:"info/E2.jpg", slide:"slide/E2.pdf", mp4:"video/E2.mp4"},
-
-  "E3": { digest:"", drive:"",
-    archives:[{date:"2025-11-19", id:"1Q_RIY13MX9kOBut_8hjBqOB0rJmfC3QO" }],
-    notes:"10brA39kfdtDab-IFgHmQ6uzv9Qgd8DqrtYaI4L90cAY", docs:[],
-    related:"", check:"",
-    folder:"https://drive.google.com/drive/folders/1_kd7D5tWTZP1BsARPKMLVSuYhPrBuOjg",
-    archive:"https://drive.google.com/drive/folders/1_kd7D5tWTZP1BsARPKMLVSuYhPrBuOjg", info:"info/E3.jpg", slide:"slide/E3.pdf", mp4:"video/E3.mp4"},
-
-  "E4": { digest:"1ed5_Eq6S1cPqumLxlsH3-l4_HC38nztk", slide:"slide/E4.pdf", drive:"1ed5_Eq6S1cPqumLxlsH3-l4_HC38nztk",
-    archives:[{date:"2025-11-23", id:"1zFkirXmy2JE9JKBSQZLu_klkNtz4BAEu"}],
-    notes:"1pWENY9ikN7iziAN-Beeq27a-rOi8VAH4tXgGsgn-Dxk", docs:[],
-    related:"https://notebooklm.google.com/notebook/b6c935cf-33c8-4b78-8e7b-f36c60c19b2b", check:"",
-    folder:"https://drive.google.com/drive/folders/1DW22-P1r6wFZQ5sjYzNMYBbVfPca8P8x",
-    archive:"https://drive.google.com/drive/folders/1DW22-P1r6wFZQ5sjYzNMYBbVfPca8P8x", info:"info/E4.jpg", mp4:"video/E4.mp4"},
-
-  "E5": { digest:"1I4CCVgp0x0Nu-nG4FUdPvmA_R5YQnv6s", slide:"slide/E5.pdf", drive:"1I4CCVgp0x0Nu-nG4FUdPvmA_R5YQnv6s",
-    archives:[{date:"2025-11-02", id:"1QSXR7HZPloUIOmcKMeDfaEAWnTmjfUPH"}],
-    notes:"1ozVZD848TBwCyEG9s7kC1-z3iaCbjlFsYKkCxeTf1wQ", docs:[],
-    related:"https://notebooklm.google.com/notebook/8c2bb4e9-5757-45eb-bc20-3b0f5cc0b0c8", check:"",
-    folder:"https://drive.google.com/drive/folders/1vqnlBb2bW6xly1XrQtFA0RNvVxPr77fD",
-    archive:"https://drive.google.com/drive/folders/1vqnlBb2bW6xly1XrQtFA0RNvVxPr77fD", info:"info/E5.jpg", mp4:"video/E5.mp4"},
-
-  "E6": { digest:"1h02_MvFQRBSEm75OCvWhDGdlUKGUtLXU", slide:"slide/E6.pdf", drive:"1h02_MvFQRBSEm75OCvWhDGdlUKGUtLXU",
-    archives:[{date:"2025-11-02", id:"1QSXR7HZPloUIOmcKMeDfaEAWnTmjfUPH"}],
-    notes:"1ozVZD848TBwCyEG9s7kC1-z3iaCbjlFsYKkCxeTf1wQ", docs:[],
-    related:"https://notebooklm.google.com/notebook/0dab09e0-990e-4b59-bab1-0ebce3842658", check:"",
-    folder:"https://drive.google.com/drive/folders/1vqnlBb2bW6xly1XrQtFA0RNvVxPr77fD",
-    archive:"https://drive.google.com/drive/folders/1vqnlBb2bW6xly1XrQtFA0RNvVxPr77fD", info:"info/E6.jpg", mp4:"video/E6.mp4"},
-
-  "E7": { digest:"1k1zsUQzLMPa-zve0TgAjhcRFOvNC_ZV8", slide:"slide/E7.pdf", drive:"1k1zsUQzLMPa-zve0TgAjhcRFOvNC_ZV8",
-    archives:[{date:"2025-11-02", id:"1QSXR7HZPloUIOmcKMeDfaEAWnTmjfUPH"}],
-    notes:"1ozVZD848TBwCyEG9s7kC1-z3iaCbjlFsYKkCxeTf1wQ", docs:[],
-    related:"https://notebooklm.google.com/notebook/2010cf7b-9374-40bd-ab5a-890aa0f7abae", check:"",
-    folder:"https://drive.google.com/drive/folders/1vqnlBb2bW6xly1XrQtFA0RNvVxPr77fD",
-    archive:"https://drive.google.com/drive/folders/1vqnlBb2bW6xly1XrQtFA0RNvVxPr77fD", info:"info/E7.jpg", mp4:"video/E7.mp4"},
-
-  "E8": { digest:"1mhm7VJV-rR2aCl-W1dNtIo4eA8TQ-sfd", slide:"slide/E8.pdf", drive:"1mhm7VJV-rR2aCl-W1dNtIo4eA8TQ-sfd",
-    archives:[{date:"2025-11-02", id:"1QSXR7HZPloUIOmcKMeDfaEAWnTmjfUPH"}],
-    notes:"1ozVZD848TBwCyEG9s7kC1-z3iaCbjlFsYKkCxeTf1wQ", docs:[],
-    related:"https://notebooklm.google.com/notebook/4e846665-7ddf-4085-9c0f-4bfab685fae6", check:"",
-    folder:"https://drive.google.com/drive/folders/1vqnlBb2bW6xly1XrQtFA0RNvVxPr77fD",
-    archive:"https://drive.google.com/drive/folders/1vqnlBb2bW6xly1XrQtFA0RNvVxPr77fD", info:"info/E8.jpg", mp4:"video/E8.mp4"},
-
-  "F1": { digest:"", slide:"slide/F1.pdf", drive:"",
-    archives:[{date:"2025-10-16", id:"1L2OSNuc3-OQ9sV922p8f9UGytFSTCkim"}],
-    notes:"1913FvS3XAoxLVKg3vaee3395RnaiNWJThaI9D-HZQco", docs:[],
-    related:"https://notebooklm.google.com/notebook/429d978a-52e8-4ee8-bb83-969dbdcaf230", check:"",
-    folder:"https://drive.google.com/drive/folders/1xjOnp7UiTi9BEaIn2NvvI4S8Z5UYLxXM",
-    archive:"https://drive.google.com/drive/folders/1xjOnp7UiTi9BEaIn2NvvI4S8Z5UYLxXM", info:"info/F1.jpg", mp4:"video/F1.mp4"},
-
-  "F2": { digest:"1yZV1qY3yG8tTEdLXhENCBh-w3F3_xrZE", slide:"slide/F2.pdf", drive:"1yZV1qY3yG8tTEdLXhENCBh-w3F3_xrZE",
-    archives:[{date:"2025-10-16", id:"1L2OSNuc3-OQ9sV922p8f9UGytFSTCkim"}],
-    notes:"1913FvS3XAoxLVKg3vaee3395RnaiNWJThaI9D-HZQco", docs:[],
-    related:"https://notebooklm.google.com/notebook/ebd3f24e-7014-4c42-8ec8-e91dd8afb3ee", check:"",
-    folder:"https://drive.google.com/drive/folders/1xjOnp7UiTi9BEaIn2NvvI4S8Z5UYLxXM",
-    archive:"https://drive.google.com/drive/folders/1xjOnp7UiTi9BEaIn2NvvI4S8Z5UYLxXM", info:"info/F2.jpg", mp4:"video/F2.mp4"},
-
-  "F3": { digest:"", drive:"",
-    archives:[{date:"2025-10-16", id:"1L2OSNuc3-OQ9sV922p8f9UGytFSTCkim" }],
-    notes:"1913FvS3XAoxLVKg3vaee3395RnaiNWJThaI9D-HZQco", docs:[],
-    related:"", check:"",
-    folder:"https://drive.google.com/drive/folders/1xjOnp7UiTi9BEaIn2NvvI4S8Z5UYLxXM",
-    archive:"https://drive.google.com/drive/folders/1xjOnp7UiTi9BEaIn2NvvI4S8Z5UYLxXM", info:"info/F3.jpg", slide:"slide/F3.pdf", mp4:"video/F3.mp4"},
-
-  "F4": { digest:"", drive:"",
-    archives:[{date:"2025-10-16", id:"1L2OSNuc3-OQ9sV922p8f9UGytFSTCkim"}],
-    notes:"1913FvS3XAoxLVKg3vaee3395RnaiNWJThaI9D-HZQco", docs:[],
-    related:"", check:"",
-    folder:"https://drive.google.com/drive/folders/1xjOnp7UiTi9BEaIn2NvvI4S8Z5UYLxXM",
-    archive:"https://drive.google.com/drive/folders/1xjOnp7UiTi9BEaIn2NvvI4S8Z5UYLxXM", info:"info/F4.jpg", slide:"slide/F4.pdf", mp4:"video/F4.mp4"},
-
-  "F5": { digest:"", drive:"",
-    archives:[{date:"2026-05-16", id:"1d1z2esU_csi3_vO1SNfCHhL0paigbuCc"}],
-    notes:"1wieaXT2QxMlbhLqZBu-NUlUBMdRJgRcGoVCXYyBUYhQ", docs:[],
-    related:"", check:NB+"60cb6121-bf7a-4ea3-96a7-b61834600497",
-    folder:"https://drive.google.com/drive/folders/1DNnCjihwhajUEvRsyjbx6ihZ7SzDXCTn",
-    archive:"https://drive.google.com/drive/folders/1DNnCjihwhajUEvRsyjbx6ihZ7SzDXCTn", info:"info/F5.jpg", slide:"slide/F5.pdf", mp4:"video/F5.mp4"},
-
-  "F6": { digest:"11ynwxTF03SFnfze_c5Dd0nbaQDx6Mmf-", slide:"slide/F6.pdf", drive:"11ynwxTF03SFnfze_c5Dd0nbaQDx6Mmf-",
-    archives:[{date:"2026-05-16", id:"1d1z2esU_csi3_vO1SNfCHhL0paigbuCc"}],
-    notes:"1wieaXT2QxMlbhLqZBu-NUlUBMdRJgRcGoVCXYyBUYhQ", docs:[],
-    related:"https://notebooklm.google.com/notebook/b19cabfa-92cc-4053-a51c-b53407aa6422", check:"",
-    folder:"https://drive.google.com/drive/folders/1DNnCjihwhajUEvRsyjbx6ihZ7SzDXCTn",
-    archive:"https://drive.google.com/drive/folders/1DNnCjihwhajUEvRsyjbx6ihZ7SzDXCTn", info:"info/F6.jpg", mp4:"video/F6.mp4"},
-
-  "F7": { digest:"", drive:"",
-    archives:[{date:"2025-10-12", id:"1A2VQcBxX9tkmCbhfFNddMuLTiemcS_8t"}],
-    notes:"1uilob3Ctci6jvMVAjMnY3mxG-s758TLI3TKlm3yP6JY", docs:[],
-    related:"", check:"",
-    folder:"https://drive.google.com/drive/folders/1u3P85xFyJR2cl7st1fs7fik7aYkz8BkV",
-    archive:"https://drive.google.com/drive/folders/1u3P85xFyJR2cl7st1fs7fik7aYkz8BkV", info:"info/F7.jpg", slide:"slide/F7.pdf", mp4:"video/F7.mp4"},
-
-  "F8": { digest:"1STKmQCVIfxy3KFajXeTZ6lQZaHlcWm5p", slide:"slide/F8.pdf", drive:"1STKmQCVIfxy3KFajXeTZ6lQZaHlcWm5p",
-    archives:[{date:"2025-10-12", id:"1A2VQcBxX9tkmCbhfFNddMuLTiemcS_8t"}],
-    notes:"1uilob3Ctci6jvMVAjMnY3mxG-s758TLI3TKlm3yP6JY", docs:[],
-    related:"https://notebooklm.google.com/notebook/b1da271c-5de0-4e35-9266-a5508cc7ab2e", check:"",
-    folder:"https://drive.google.com/drive/folders/1u3P85xFyJR2cl7st1fs7fik7aYkz8BkV",
-    archive:"https://drive.google.com/drive/folders/1u3P85xFyJR2cl7st1fs7fik7aYkz8BkV", info:"info/F8.jpg", mp4:"video/F8.mp4"},
-
-  "G1": { digest:"", drive:"",
-    archives:[{date:"2025-12-09", id:"1X4vVb-Zs8FLm1Imp86Yvm5BpSBPnWCZ1",label:"後半"},
-              {date:"2025-12-09", id:"1lUX1bsbNcC_0aH4p0k21JwLs13hNxs_R", label:"前半"}],
-    notes:"1E2XwiV94CoFxxCvIA0e6j-ThNqXmafUvnKqfKqXJt8U",
-    docs:[{t:"議事録とタスク抽出の完全マニュアル", id:"1kPQwPYYLEgcMtrvhsqciJA-BRQ_SaQbB_nCbqwxf4CQ"},
-          {t:"記憶を資産に変える議事録術", id:"1460wOXgX9wxpvdBkwZA4LXCp74lU0Zha"}],
-    related:"", check:NB+"82ff9125-e47a-4d34-a7d5-76bc76af649c",
-    folder:"https://drive.google.com/drive/folders/1TMfuE0e1du0z4tr5yCIrx2sVJZOh84n8",
-    archive:"https://drive.google.com/drive/folders/1TMfuE0e1du0z4tr5yCIrx2sVJZOh84n8", info:"info/G1.jpg", slide:"slide/G1.pdf", mp4:"video/G1.mp4"},
-
-  "G2": { digest:"", drive:"",
-    archives:[{date:"2025-12-09", id:"1X4vVb-Zs8FLm1Imp86Yvm5BpSBPnWCZ1",label:"後半"},
-              {date:"2025-12-09", id:"1lUX1bsbNcC_0aH4p0k21JwLs13hNxs_R", label:"前半"}],
-    notes:"1E2XwiV94CoFxxCvIA0e6j-ThNqXmafUvnKqfKqXJt8U",
-    docs:[{t:"タスクダンジョンと賢者NotebookLM", id:"1_aopgyek7akgb3-EOqZcmwW4INVdNo6W"}],
-    related:"", check:NB+"b828e9a3-8b8d-436b-9c58-2aafc60558c8",
-    folder:"https://drive.google.com/drive/folders/1TMfuE0e1du0z4tr5yCIrx2sVJZOh84n8",
-    archive:"https://drive.google.com/drive/folders/1TMfuE0e1du0z4tr5yCIrx2sVJZOh84n8", info:"info/G2.jpg", slide:"slide/G2.pdf", mp4:"video/G2.mp4"},
-
-  "G3": { digest:"1vpPqZZpu6aBHIvpuTAn8B-X4Di6dNY-I", slide:"slide/G3.pdf", drive:"1vpPqZZpu6aBHIvpuTAn8B-X4Di6dNY-I",
-    archives:[{date:"2025-12-09", id:"1X4vVb-Zs8FLm1Imp86Yvm5BpSBPnWCZ1",label:"後半"}],
-    notes:"1E2XwiV94CoFxxCvIA0e6j-ThNqXmafUvnKqfKqXJt8U", docs:[],
-    related:"https://notebooklm.google.com/notebook/f0dc8bc2-138e-402f-aac8-733e4169bf84", check:"",
-    folder:"https://drive.google.com/drive/folders/1TMfuE0e1du0z4tr5yCIrx2sVJZOh84n8",
-    archive:"https://drive.google.com/drive/folders/1TMfuE0e1du0z4tr5yCIrx2sVJZOh84n8", info:"info/G3.jpg", mp4:"video/G3.mp4"},
-
-  "G4": { digest:"1LoOPRqEM8AtZbgdJeVxYcU3Ue-fnXOCM", drive:"1LoOPRqEM8AtZbgdJeVxYcU3Ue-fnXOCM",
-    archives:[{date:"2025-08-13", id:"1oQqc5fL97ZIwo9gNI8rXG-foX8NDJNgb"}],
-    notes:"1iD1CKwD3XsBjB7pDdjGF9kmCZlJAw5EZjCgpSJSc06U", docs:[],
-    related:"https://notebooklm.google.com/notebook/809d99c3-1d05-405d-abf7-b2a0ebb48aae", check:"",
-    folder:"https://drive.google.com/drive/folders/137VpDsylQ_MZl1FSoJ8a417FSzjpjnjW",
-    archive:"https://drive.google.com/drive/folders/137VpDsylQ_MZl1FSoJ8a417FSzjpjnjW", info:"info/G4.jpg", slide:"slide/G4.pdf", mp4:"video/G4.mp4"},
-
-  "G5": { digest:"1XrYnOZmEtTQqoXbg0gLF-CvqoY0gM2ck", slide:"slide/G5.pdf", drive:"1XrYnOZmEtTQqoXbg0gLF-CvqoY0gM2ck",
-    archives:[{date:"2025-08-13", id:"1oQqc5fL97ZIwo9gNI8rXG-foX8NDJNgb"}],
-    notes:"1iD1CKwD3XsBjB7pDdjGF9kmCZlJAw5EZjCgpSJSc06U", docs:[],
-    related:"https://notebooklm.google.com/notebook/66aa02db-93fc-49b6-85de-5f39035cb325", check:"",
-    folder:"https://drive.google.com/drive/folders/137VpDsylQ_MZl1FSoJ8a417FSzjpjnjW",
-    archive:"https://drive.google.com/drive/folders/137VpDsylQ_MZl1FSoJ8a417FSzjpjnjW", info:"info/G5.jpg", mp4:"video/G5.mp4"},
-
-  "G6": { digest:"1SY787VgjfPU9e16CEmOgxpvYmPRaNoJS", slide:"slide/G6.pdf", drive:"1SY787VgjfPU9e16CEmOgxpvYmPRaNoJS",
-    archives:[{date:"2026-05-19", id:"1J9OMJsw_AeniErOzIWuLwU_7LoLjop6v"}],
-    notes:"1P2DH2KvNF2AhixpjoB22n4yBbmbwkC23uASWwOcx6HU", docs:[],
-    related:"https://notebooklm.google.com/notebook/d87303cc-af71-401f-8ca6-25a2970ca82b",
-    check:"https://notebooklm.google.com/notebook/d87303cc-af71-401f-8ca6-25a2970ca82b/artifact/f7d8bd47-b146-4382-8178-be96f9124855",
-    folder:"https://drive.google.com/drive/folders/1Sqy7dqUnkwhuwGqqi02xFTDoInDeJ5SA",
-    archive:"https://drive.google.com/drive/folders/1Sqy7dqUnkwhuwGqqi02xFTDoInDeJ5SA", info:"info/G6.jpg", mp4:"video/G6.mp4"},
-
-  "G7": { digest:"1CSW2StaKlyt743eNqQJ1GojoTPyjQ8gE", slide:"slide/G7.pdf", drive:"1CSW2StaKlyt743eNqQJ1GojoTPyjQ8gE",
-    archives:[{date:"2025-07-30", id:"1rN8z_TDAJx3ja9l26ZDaumiN-qp-hWCs"}],
-    notes:"1n0leyMUdp8mjTVQrVf5tCFXw-7cHeXf92Rj0rifz49E",
-    docs:[{t:"NotebookLM活用法 最前線", id:"1CyxLWvioF9KdcQfK5QhQFyOMDJX6oox6Z4NCIRxHezo"}],
-    related:"https://notebooklm.google.com/notebook/3fb41fc0-28e9-4e68-bd0d-a2fadade1aaa", check:"",
-    folder:"https://drive.google.com/drive/folders/1hYEHLUqQ1v5pbt_h8UGh1b2yDHOvNuOa",
-    archive:"https://drive.google.com/drive/folders/1hYEHLUqQ1v5pbt_h8UGh1b2yDHOvNuOa", info:"info/G7.jpg", mp4:"video/G7.mp4"},
-
-  "G8": { digest:"", drive:"",
-    archives:[{date:"2025-10-10", id:"1D_UnUXe2kEIMyFEgKTOKrbTzLgBD63Qu"}],
-    notes:"14zn1Yg2xMfGhhjxaSf_lWXeJC4XjQMnTgiomcsnsbuA", docs:[],
-    related:"", check:NB+"c26aead2-45eb-4188-9c3c-66bb4be1365a",
-    folder:"https://drive.google.com/drive/folders/1MfbatORR8bYVo3d9WBuhjM-bUgIDOQ6R",
-    archive:"https://drive.google.com/drive/folders/1MfbatORR8bYVo3d9WBuhjM-bUgIDOQ6R", info:"info/G8.jpg", slide:"slide/G8.pdf", mp4:"video/G8.mp4"},
-
-  "H1": { digest:"1T9UeXWmKwKgfvm0bueQXlduwIvX3HEuk", slide:"slide/H1.pdf", drive:"1T9UeXWmKwKgfvm0bueQXlduwIvX3HEuk",
-    archives:[{date:"2025-07-30", id:"1rN8z_TDAJx3ja9l26ZDaumiN-qp-hWCs"}],
-    notes:"1n0leyMUdp8mjTVQrVf5tCFXw-7cHeXf92Rj0rifz49E", docs:[],
-    related:"https://notebooklm.google.com/notebook/b916849b-7aa1-4231-b6d1-fa8a9d59cced",
-    check:"https://notebooklm.google.com/notebook/b916849b-7aa1-4231-b6d1-fa8a9d59cced/artifact/9480fd69-6b4f-4c9a-839a-937068736abe",
-    folder:"https://drive.google.com/drive/folders/1hYEHLUqQ1v5pbt_h8UGh1b2yDHOvNuOa",
-    archive:"https://drive.google.com/drive/folders/1hYEHLUqQ1v5pbt_h8UGh1b2yDHOvNuOa", info:"info/H1.jpg", mp4:"video/H1.mp4"},
-
-  "H2": { digest:"", drive:"",
-    archives:[{date:"2025-09-16", id:"1sN_BZZ0GLSn7c1-3DJD5__enY-fn5lL_"}],
-    notes:"1I0Tp7-KkmUpBJDcB5SHJQFdgygFDdTezgAIjA4eE-Ig", docs:[],
-    related:"", check:NB+"6d1956ed-6689-42db-8c2d-166e9a7bdf70",
-    folder:"https://drive.google.com/drive/folders/1osSo8YGMs2TzX0d2KIT5aClqJzSicf7e",
-    archive:"https://drive.google.com/drive/folders/1osSo8YGMs2TzX0d2KIT5aClqJzSicf7e", info:"info/H2.jpg", slide:"slide/H2.pdf", mp4:"video/H2.mp4"},
-
-  "H3": { digest:"1W6XvYnAV_P9NN5lWzT_fF311UENcPnOo", slide:"slide/H3.pdf", drive:"1W6XvYnAV_P9NN5lWzT_fF311UENcPnOo",
-    archives:[{date:"2025-11-26", id:"1a8tZ2nrzWyNZxZuEmkKTaFpu3_piaLGT"}],
-    notes:"1686qKHaiv4nm--kZcPDtRGtWPFfR1_Y_ypjMcZp7PdU", docs:[],
-    related:"https://notebooklm.google.com/notebook/d61be171-36d7-458e-8852-bd3feba2ce31", check:"",
-    folder:"https://drive.google.com/drive/folders/12g_bbueoQMfNAntzkZ-oTO9U2BhsNGLp",
-    archive:"https://drive.google.com/drive/folders/12g_bbueoQMfNAntzkZ-oTO9U2BhsNGLp", info:"info/H3.jpg", mp4:"video/H3.mp4"},
-
-  "H4": { digest:"", drive:"",
-    archives:[{date:"2025-10-24", id:"1yu7H-ebhsdvQJJICCTRuXb0SLRd99z1-"}],
-    notes:"1XB_tQ1W5VjAfy_0Un2AcI3QSSZke3wKykIPfXnt9IUo",
-    docs:[{t:"Meet文字起こし→NotebookLM 集約マニュアル", id:"1CdKk3dWCvLwMAc4Zgomby7dtuahRl81Ery2Qnx12qe0"},
-          {t:"NotebookLM 振り返り（2025-10-24）", id:"1uoCU9gFVyuKQxz8FnZTfF8MYNAnYJNXdDo7pxUsvtyY"}],
-    related:"", check:NB+"caeaff34-89e4-4380-a5c7-cb4142e5d893",
-    folder:"https://drive.google.com/drive/folders/18s0rDxUqrdTtwl-0rsXws0MlnoX0eHG2",
-    archive:"https://drive.google.com/drive/folders/18s0rDxUqrdTtwl-0rsXws0MlnoX0eHG2", info:"info/H4.jpg", slide:"slide/H4.pdf", mp4:"video/H4.mp4"},
-
-  "H5": { digest:"1PLlB1wkMQAsKEfHv_6Dbwv-mqBHykDJP", slide:"slide/H5.pdf", drive:"1PLlB1wkMQAsKEfHv_6Dbwv-mqBHykDJP",
-    archives:[{date:"2025-10-24", id:"1yu7H-ebhsdvQJJICCTRuXb0SLRd99z1-"}],
-    notes:"1XB_tQ1W5VjAfy_0Un2AcI3QSSZke3wKykIPfXnt9IUo", docs:[],
-    related:"https://notebooklm.google.com/notebook/0ea5c6f4-010a-4ff8-9998-e8d719fa7a4a", check:"",
-    folder:"https://drive.google.com/drive/folders/18s0rDxUqrdTtwl-0rsXws0MlnoX0eHG2",
-    archive:"https://drive.google.com/drive/folders/18s0rDxUqrdTtwl-0rsXws0MlnoX0eHG2", info:"info/H5.jpg", mp4:"video/H5.mp4"},
-
-  "H6": { digest:"", drive:"",
-    archives:[], summaryPage:"practice/20261015/H6/archive-summary.html",
-    notes:"", docs:[],
-    related:"", check:NB+"b987d00e-609e-4ac8-87ee-87c52cf97f82",
-    folder:"", archive:"", info:"info/H6.jpg", slide:"slide/H6.pdf", mp4:"video/H6.mp4"},
-
-  "H7": { digest:"", drive:"",
-    archives:[{date:"2025-12-07", id:"1109TfWZgEAOlOfugwdaSnmaCGxJACrtJ"}],
-    notes:"15O48rOzGcU7wC70CiwwfqYg8ChcS_Wz1JrtspY7II-c", docs:[],
-    related:"", check:NB+"229ec94d-b5f0-4e8f-b1b8-c62039e085b0",
-    folder:"https://drive.google.com/drive/folders/1N1blWcYoyncBLD83KUWPJZhXInH1vyhz",
-    archive:"https://drive.google.com/drive/folders/1N1blWcYoyncBLD83KUWPJZhXInH1vyhz", info:"info/H7.jpg", slide:"slide/H7.pdf", mp4:"video/H7.mp4"},
-
-  "H8": { digest:"", drive:"",
-    archives:[{date:"2025-12-07", id:"1109TfWZgEAOlOfugwdaSnmaCGxJACrtJ"}],
-    notes:"15O48rOzGcU7wC70CiwwfqYg8ChcS_Wz1JrtspY7II-c", docs:[],
-    related:"", check:NB+"93b4a7ca-f227-4790-829b-9be8b5b13a30",
-    folder:"https://drive.google.com/drive/folders/1N1blWcYoyncBLD83KUWPJZhXInH1vyhz",
-    archive:"https://drive.google.com/drive/folders/1N1blWcYoyncBLD83KUWPJZhXInH1vyhz", info:"info/H8.jpg", slide:"slide/H8.pdf", mp4:"video/H8.mp4"}
+  "A1": {
+    "digest": "1QOT8Irt1aFoTEMIjtlxF-k9jAqkKSxBS",
+    "drive": "1QOT8Irt1aFoTEMIjtlxF-k9jAqkKSxBS",
+    "slideDrive": "1y26TFEIEmlgeZ5L8EPYyO00aTiwwfxX-",
+    "mp4": "video/A1.mp4",
+    "slide": "slide/A1.pdf"
+  },
+  "A2": {
+    "digest": "1YTWe47oxzBE-MSmPU-sIVaem0mFGCEBc",
+    "drive": "1YTWe47oxzBE-MSmPU-sIVaem0mFGCEBc",
+    "slideDrive": "1tZdMEff4qgfugARHzbEbZ-YbIEnhLbns",
+    "mp4": "video/A2.mp4",
+    "slide": "slide/A2.pdf"
+  },
+  "A3": {
+    "digest": "1N2py9JUN-z5ICxKe5rmYGyb5kv8yCbKr",
+    "drive": "1N2py9JUN-z5ICxKe5rmYGyb5kv8yCbKr",
+    "slideDrive": "1xy2-p1NVCSRw-LL5q2ghpT0AiEi5BGsb",
+    "mp4": "video/A3.mp4",
+    "slide": "slide/A3.pdf"
+  },
+  "A4": {
+    "digest": "1wfh5qPXjl-3WgChu4I5J6i6A9Suue7C7",
+    "drive": "1wfh5qPXjl-3WgChu4I5J6i6A9Suue7C7",
+    "slideDrive": "15-qpLvdNuCrlotzj2GYzygL_5DFP8ejz",
+    "mp4": "video/A4.mp4",
+    "slide": "slide/A4.pdf"
+  },
+  "A5": {
+    "digest": "1Zk2TKP59RW8sKXWyh5QFY_ywRAYl89ok",
+    "drive": "1Zk2TKP59RW8sKXWyh5QFY_ywRAYl89ok",
+    "slideDrive": "1xLLSGzO-B50TecZ9Ry7NnBSGl1COq3GM",
+    "mp4": "video/A5.mp4",
+    "slide": "slide/A5.pdf"
+  },
+  "A6": {
+    "digest": "1lpffgw2KVaiRfxZHN5xLDnLh6_ByIBTy",
+    "drive": "1lpffgw2KVaiRfxZHN5xLDnLh6_ByIBTy",
+    "slideDrive": "1GfTrSg__5ZedmuZACRvAGsz7a_oIJbyY",
+    "mp4": "video/A6.mp4",
+    "slide": "slide/A6.pdf"
+  },
+  "A7": {
+    "digest": "1qHLx7AhpkLdoMEGp5MaN-oD4Kw_eFxwI",
+    "drive": "1qHLx7AhpkLdoMEGp5MaN-oD4Kw_eFxwI",
+    "slideDrive": "1Nt5XEjoucbL4AGvBBDt37OsnQqk_YSAQ",
+    "mp4": "video/A7.mp4",
+    "slide": "slide/A7.pdf"
+  },
+  "A8": {
+    "digest": "1nWt-eMgD6yb0Lg5L0mbrAcQW_4W19afA",
+    "drive": "1nWt-eMgD6yb0Lg5L0mbrAcQW_4W19afA",
+    "slideDrive": "12BdHuvvHKGsP9mt9ovHyRoNH79IgMGfb",
+    "mp4": "video/A8.mp4",
+    "slide": "slide/A8.pdf"
+  },
+  "B1": {
+    "digest": "1l7sMKHmfmfLt4e5WW-OzVkogRrtx6dXt",
+    "drive": "1l7sMKHmfmfLt4e5WW-OzVkogRrtx6dXt",
+    "slideDrive": "1jhi8DwgwEOOgAcDB_ebJpEt1JNzO9tlH",
+    "mp4": "video/B1.mp4",
+    "slide": "slide/B1.pdf"
+  },
+  "B2": {
+    "digest": "1QtIG02emCVreuJIu2PDo2SiEz1vXZeHL",
+    "drive": "1QtIG02emCVreuJIu2PDo2SiEz1vXZeHL",
+    "slideDrive": "1M_UdsCfzVAQFkoYGPQDV1d58l0Qhg2_e",
+    "mp4": "video/B2.mp4",
+    "slide": "slide/B2.pdf"
+  },
+  "B3": {
+    "digest": "1fNRkqt-Od50Qe1RAjYIJOTOR6XK8ITod",
+    "drive": "1fNRkqt-Od50Qe1RAjYIJOTOR6XK8ITod",
+    "slideDrive": "1nnhUkcgTG1Nb8ed1UvIkAPZhq-H6odth",
+    "mp4": "video/B3.mp4",
+    "slide": "slide/B3.pdf"
+  },
+  "B4": {
+    "digest": "1VxNq8OgELtbgpiBBdR19qmb8ZA1mjWFv",
+    "drive": "1VxNq8OgELtbgpiBBdR19qmb8ZA1mjWFv",
+    "slideDrive": "16Q78QbitHBgsvptCcgT4GkRrMRt_mfDI",
+    "mp4": "video/B4.mp4",
+    "slide": "slide/B4.pdf"
+  },
+  "B5": {
+    "digest": "14uR7lx_lrQT8NDwxQla2kJHHaA_qQqda",
+    "drive": "14uR7lx_lrQT8NDwxQla2kJHHaA_qQqda",
+    "slideDrive": "1R0TnvtRIM5ClU6rqpR0NbXMJUfgq9cyB",
+    "mp4": "video/B5.mp4",
+    "slide": "slide/B5.pdf"
+  },
+  "B6": {
+    "digest": "1WkhRT5PdpjhpAs_xYTCFqQANpb9JVsLB",
+    "drive": "1WkhRT5PdpjhpAs_xYTCFqQANpb9JVsLB",
+    "slideDrive": "1KXcVy8KU9-b8A--NX5sHy0_a_hz7gpeL",
+    "mp4": "video/B6.mp4",
+    "slide": "slide/B6.pdf"
+  },
+  "B7": {
+    "digest": "1bjI64gijYVWyJk67x0f8nx1kYj3aax37",
+    "drive": "1bjI64gijYVWyJk67x0f8nx1kYj3aax37",
+    "slideDrive": "1T_p9Wy3viNBxxtbU03HNXLp4KTbhb7q4",
+    "mp4": "video/B7.mp4",
+    "slide": "slide/B7.pdf"
+  },
+  "B8": {
+    "digest": "1ayrOusNMoY2i6UnssDxyZOJjJVUNK947",
+    "drive": "1ayrOusNMoY2i6UnssDxyZOJjJVUNK947",
+    "slideDrive": "1uY-2z21-UL_ZvpgjVOp7UkSmve4T2B4y",
+    "mp4": "video/B8.mp4",
+    "slide": "slide/B8.pdf"
+  },
+  "C1": {
+    "digest": "1XbgUOLPI3N8dq2tMRIVCeciRvvqKMaHD",
+    "drive": "1XbgUOLPI3N8dq2tMRIVCeciRvvqKMaHD",
+    "slideDrive": "1an5iP51rXKXUB6lmGb1O4gtwTntq5tuE",
+    "mp4": "video/C1.mp4",
+    "slide": "slide/C1.pdf"
+  },
+  "C2": {
+    "digest": "1-CN4LLH8YNeArEUz4A7kwz0gm-6oPhfJ",
+    "drive": "1-CN4LLH8YNeArEUz4A7kwz0gm-6oPhfJ",
+    "slideDrive": "1B2I331fgT-JGBTC0JlGh_kRkh5mEnzux",
+    "mp4": "video/C2.mp4",
+    "slide": "slide/C2.pdf"
+  },
+  "C3": {
+    "digest": "1zBxKCIZZXspR7LwAUO3z5naKexXeMsWP",
+    "drive": "1zBxKCIZZXspR7LwAUO3z5naKexXeMsWP",
+    "slideDrive": "1I9R9jsPLTIwA46UNN3aOQoJlFWBLeGkJ",
+    "mp4": "video/C3.mp4",
+    "slide": "slide/C3.pdf"
+  },
+  "C4": {
+    "digest": "1z1fcBTRJbedVkCc3jL5dhvTdAOxsT9zI",
+    "drive": "1z1fcBTRJbedVkCc3jL5dhvTdAOxsT9zI",
+    "slideDrive": "1_txojdbjy6Vs3a7xDcVaxV7bHNRcFbjf",
+    "mp4": "video/C4.mp4",
+    "slide": "slide/C4.pdf"
+  },
+  "C5": {
+    "digest": "1iSP-O00GXedJvKMFT9pXFZrmc3SsDtEo",
+    "drive": "1iSP-O00GXedJvKMFT9pXFZrmc3SsDtEo",
+    "slideDrive": "1S-Q6uCxpockdd6mUAD56bqLOtw9d3SXK",
+    "mp4": "video/C5.mp4",
+    "slide": "slide/C5.pdf"
+  },
+  "C6": {
+    "digest": "11V_LwMLzl120U8Yffxg-zcxpxJyg29yr",
+    "drive": "11V_LwMLzl120U8Yffxg-zcxpxJyg29yr",
+    "slideDrive": "1hJUQLwFd6_5olG7D5tZpvk0PeLI2fEqu",
+    "mp4": "video/C6.mp4",
+    "slide": "slide/C6.pdf"
+  },
+  "C7": {
+    "digest": "12838_lP-muV1UpkWelvJian4A_HCiyyJ",
+    "drive": "12838_lP-muV1UpkWelvJian4A_HCiyyJ",
+    "slideDrive": "1DnpErZfxgZqYThZuQr0HsjlWiUOyyBsT",
+    "mp4": "video/C7.mp4",
+    "slide": "slide/C7.pdf"
+  },
+  "C8": {
+    "digest": "1YEzF1-Qzb9iV6OhV6GfE_eCPjqRULLlV",
+    "drive": "1YEzF1-Qzb9iV6OhV6GfE_eCPjqRULLlV",
+    "slideDrive": "1dPlOsjSJs3wc702DBugEoA5U7eGZJlxV",
+    "mp4": "video/C8.mp4",
+    "slide": "slide/C8.pdf"
+  },
+  "D1": {
+    "digest": "1MFDYi1D09OPPz9CztSNxyMQN2wbzpDXU",
+    "drive": "1MFDYi1D09OPPz9CztSNxyMQN2wbzpDXU",
+    "slideDrive": "1V-D5CTUNvR0ONIYv1aVh4kHpEGYI4J98",
+    "mp4": "video/D1.mp4",
+    "slide": "slide/D1.pdf"
+  },
+  "D2": {
+    "digest": "1jWAyyM0Y1yhEVN0VaLYWZnYDXEY_BFx7",
+    "drive": "1jWAyyM0Y1yhEVN0VaLYWZnYDXEY_BFx7",
+    "slideDrive": "1vY3UG8XW6no7Jx1_2SULBCPdaq61VwoV",
+    "mp4": "video/D2.mp4",
+    "slide": "slide/D2.pdf"
+  },
+  "D3": {
+    "digest": "1bhwuchX8-PVPB8ifnNcJUlT1pfa4jSm9",
+    "drive": "1bhwuchX8-PVPB8ifnNcJUlT1pfa4jSm9",
+    "slideDrive": "1cAENU-qqqHDUzDwetIjjF3OROs6GDqOl",
+    "mp4": "video/D3.mp4",
+    "slide": "slide/D3.pdf"
+  },
+  "D4": {
+    "digest": "12UFB24J0s6tt1q-LRf9bxA_YR3iO-ecq",
+    "drive": "12UFB24J0s6tt1q-LRf9bxA_YR3iO-ecq",
+    "slideDrive": "1-9leGmZ9a071cty3tXjpBPmNJCPSzppq",
+    "mp4": "video/D4.mp4",
+    "slide": "slide/D4.pdf"
+  },
+  "D5": {
+    "digest": "1wCHbNA8fz94MwDK2tekq6N9P6B8aYnTR",
+    "drive": "1wCHbNA8fz94MwDK2tekq6N9P6B8aYnTR",
+    "slideDrive": "1N68Cijo-GK3dpSNaZEgNyiH8BsxCNLgx",
+    "mp4": "video/D5.mp4",
+    "slide": "slide/D5.pdf"
+  },
+  "D6": {
+    "digest": "1KR35WS9KPF_rfbR6YTILCynIWZwKb4lR",
+    "drive": "1KR35WS9KPF_rfbR6YTILCynIWZwKb4lR",
+    "slideDrive": "1v8E7zk_rxJW6bMpZPL6DV8BgfQBSp3lQ",
+    "mp4": "video/D6.mp4",
+    "slide": "slide/D6.pdf"
+  },
+  "D7": {
+    "digest": "1PYwvKt_n1w94qw_3YjYBelLTZ0gOjWv4",
+    "drive": "1PYwvKt_n1w94qw_3YjYBelLTZ0gOjWv4",
+    "slideDrive": "1X1d1mwFNRqECvpShBYLf8_jEoRrVyTda",
+    "mp4": "video/D7.mp4",
+    "slide": "slide/D7.pdf"
+  },
+  "D8": {
+    "digest": "1wg_E3US4lAf2-R4alLeaiJ4qS3zIcEOp",
+    "drive": "1wg_E3US4lAf2-R4alLeaiJ4qS3zIcEOp",
+    "slideDrive": "1hSdIGigO4c1oYLLIDCneBLR3lBp8-Sp4",
+    "mp4": "video/D8.mp4",
+    "slide": "slide/D8.pdf"
+  },
+  "E1": {
+    "digest": "1S6X15-32fcZ8OOtG5IRG7HtjWGfVVT9Q",
+    "drive": "1S6X15-32fcZ8OOtG5IRG7HtjWGfVVT9Q",
+    "slideDrive": "1cMMUY2BBU_UcS32PExBFi5P3nm30jkm0",
+    "mp4": "video/E1.mp4",
+    "slide": "slide/E1.pdf"
+  },
+  "E2": {
+    "digest": "1o5s1-tLIaDxxS4fKqmPtV7GzBv2frl5m",
+    "drive": "1o5s1-tLIaDxxS4fKqmPtV7GzBv2frl5m",
+    "slideDrive": "1M2hH4gd0L00aOOGCnj_x19lFWO_DdlK-",
+    "mp4": "video/E2.mp4",
+    "slide": "slide/E2.pdf"
+  },
+  "E3": {
+    "digest": "1Rrbawr7Nhs2CjupOmd40HJi3GTKJkHk2",
+    "drive": "1Rrbawr7Nhs2CjupOmd40HJi3GTKJkHk2",
+    "slideDrive": "1VJm6NEHdfXZiKl1IZ3T_rhjmLC44lQvZ",
+    "mp4": "video/E3.mp4",
+    "slide": "slide/E3.pdf"
+  },
+  "E4": {
+    "digest": "1NnrIFNlZGStVdmV0lMbf5Kqc6KyaSnSM",
+    "drive": "1NnrIFNlZGStVdmV0lMbf5Kqc6KyaSnSM",
+    "slideDrive": "1Rz6YH_eGPHbHByNjxH6McABhNM7gZ2PL",
+    "mp4": "video/E4.mp4",
+    "slide": "slide/E4.pdf"
+  },
+  "E5": {
+    "digest": "1q8gNMy1nDUc1q4R32G38w70oP8k1bRw_",
+    "drive": "1q8gNMy1nDUc1q4R32G38w70oP8k1bRw_",
+    "slideDrive": "1umaE5JR2tWMfCHx4s8IsR-ybKgbpr7sx",
+    "mp4": "video/E5.mp4",
+    "slide": "slide/E5.pdf"
+  },
+  "E6": {
+    "digest": "1xSpk6mCE5xrR6usqxh7EMAugu49kUUK9",
+    "drive": "1xSpk6mCE5xrR6usqxh7EMAugu49kUUK9",
+    "slideDrive": "1EJGk5wWED_k8CgCJN_-z7aY35bpmuI0d",
+    "mp4": "video/E6.mp4",
+    "slide": "slide/E6.pdf"
+  },
+  "E7": {
+    "digest": "12oDYC9X-zAtVLvjMz5UEO5agueYNqif_",
+    "drive": "12oDYC9X-zAtVLvjMz5UEO5agueYNqif_",
+    "slideDrive": "1e8rItZvnViN1iBEtSA7oWL08-jibW0rb",
+    "mp4": "video/E7.mp4",
+    "slide": "slide/E7.pdf"
+  },
+  "E8": {
+    "digest": "10yQUPbabriBRphimLM9iPBSKWIHXtfav",
+    "drive": "10yQUPbabriBRphimLM9iPBSKWIHXtfav",
+    "slideDrive": "19Q7ZeRTGEo3SWwMWmlB3o4Bj8VsmLDgn",
+    "mp4": "video/E8.mp4",
+    "slide": "slide/E8.pdf"
+  },
+  "F1": {
+    "digest": "1SaOd8laZftZKozGh536OQNuc7t3AIMef",
+    "drive": "1SaOd8laZftZKozGh536OQNuc7t3AIMef",
+    "slideDrive": "14xujkZv3s7ywZPhRinlSn518nadrYbvh",
+    "mp4": "video/F1.mp4",
+    "slide": "slide/F1.pdf"
+  },
+  "F2": {
+    "digest": "1EviQO8bbVPpUgQh912r5AklkLyl19m8-",
+    "drive": "1EviQO8bbVPpUgQh912r5AklkLyl19m8-",
+    "slideDrive": "12MqAyHdkzmtTPhroDnoLWlhpIqoDXSgp",
+    "mp4": "video/F2.mp4",
+    "slide": "slide/F2.pdf"
+  },
+  "F3": {
+    "digest": "1QPHuvOZ78xJjcVWxRASzfSTD_JLLeDLe",
+    "drive": "1QPHuvOZ78xJjcVWxRASzfSTD_JLLeDLe",
+    "slideDrive": "1ocS7SGoO3B97BfBumBVN4U_qM-2wZvLU",
+    "mp4": "video/F3.mp4",
+    "slide": "slide/F3.pdf"
+  },
+  "F4": {
+    "digest": "12oWKdxYWIgc2Is32zW4miOZPfKwvXiHh",
+    "drive": "12oWKdxYWIgc2Is32zW4miOZPfKwvXiHh",
+    "slideDrive": "1sM9H-LJy2i9igrSS3j9EXBqyiPwVzeKp",
+    "mp4": "video/F4.mp4",
+    "slide": "slide/F4.pdf"
+  },
+  "F5": {
+    "digest": "1e1mNwKQwjhCMk-mW2nmkHaQtaZ_A7SQj",
+    "drive": "1e1mNwKQwjhCMk-mW2nmkHaQtaZ_A7SQj",
+    "slideDrive": "11h3i7Uo5OUVY72q8R3AvjS3wVELptLoz",
+    "mp4": "video/F5.mp4",
+    "slide": "slide/F5.pdf"
+  },
+  "F6": {
+    "digest": "1_Dhan1UpE_EcXKPuk-mrXxikRzE9XQ4x",
+    "drive": "1_Dhan1UpE_EcXKPuk-mrXxikRzE9XQ4x",
+    "slideDrive": "1fyiZ4iA4rEvCknjtaDr7ceClKPhkZ-PJ",
+    "mp4": "video/F6.mp4",
+    "slide": "slide/F6.pdf"
+  },
+  "F7": {
+    "digest": "1kYYaQjq7H0qWmwGoutEouKHq3IcBRW2D",
+    "drive": "1kYYaQjq7H0qWmwGoutEouKHq3IcBRW2D",
+    "slideDrive": "1-_rUNX97AlSgQvRh7A8QrTaFrqfXXBsE",
+    "mp4": "video/F7.mp4",
+    "slide": "slide/F7.pdf"
+  },
+  "F8": {
+    "digest": "1LNRFaYXdfPUWIhjtmScwjJeWFzpU9hlg",
+    "drive": "1LNRFaYXdfPUWIhjtmScwjJeWFzpU9hlg",
+    "slideDrive": "1RdsTrv3Ox1yYf-HUwFU_2xpg34nNCfND",
+    "mp4": "video/F8.mp4",
+    "slide": "slide/F8.pdf"
+  },
+  "G1": {
+    "digest": "1GBmwoIlZFH09ncuHUqnDPYFE--EE-Kxy",
+    "drive": "1GBmwoIlZFH09ncuHUqnDPYFE--EE-Kxy",
+    "slideDrive": "1GupSEzvbV8gUYFEhsNhZcfynrGcxJih6",
+    "mp4": "video/G1.mp4",
+    "slide": "slide/G1.pdf"
+  },
+  "G2": {
+    "digest": "1hXN07yn8rZbx7ZakuYZvxLEdVHRr8u0u",
+    "drive": "1hXN07yn8rZbx7ZakuYZvxLEdVHRr8u0u",
+    "slideDrive": "1g1Pg_2thh3s_SxRiMGiVx5K_ORe5lTQ-",
+    "mp4": "video/G2.mp4",
+    "slide": "slide/G2.pdf"
+  },
+  "G3": {
+    "digest": "1njq5W_As5zPMnq0b8rVVIS4pSuDo6Xth",
+    "drive": "1njq5W_As5zPMnq0b8rVVIS4pSuDo6Xth",
+    "slideDrive": "1ykv5bmRVsrFe6QHAol-Fw-9Ylun5i1MQ",
+    "mp4": "video/G3.mp4",
+    "slide": "slide/G3.pdf"
+  },
+  "G4": {
+    "digest": "1hThwovcOiGyk2LLWyakhhE0uwgbs_NZv",
+    "drive": "1hThwovcOiGyk2LLWyakhhE0uwgbs_NZv",
+    "slideDrive": "1g1ZqTL2RHbnkvk6nVmF8YUyI9y-Gy8tD",
+    "mp4": "video/G4.mp4",
+    "slide": "slide/G4.pdf"
+  },
+  "G5": {
+    "digest": "1pNYBLTk5ir-FSoX_qfFpS40eE5FHLEeL",
+    "drive": "1pNYBLTk5ir-FSoX_qfFpS40eE5FHLEeL",
+    "slideDrive": "1bgueV9zf-heAQdmq53uKht6EIAE2Dgk_",
+    "mp4": "video/G5.mp4",
+    "slide": "slide/G5.pdf"
+  },
+  "G6": {
+    "digest": "1tP3XQA6zbxssujJlBKP4vT9ExOV1_fMH",
+    "drive": "1tP3XQA6zbxssujJlBKP4vT9ExOV1_fMH",
+    "slideDrive": "1pAJRpLxm-90q9ZeQlcma9jEUOsdpNQjE",
+    "mp4": "video/G6.mp4",
+    "slide": "slide/G6.pdf"
+  },
+  "G7": {
+    "digest": "1Cy3Kv5EXtwNiO3oaGduEHS2w9bDYiEFl",
+    "drive": "1Cy3Kv5EXtwNiO3oaGduEHS2w9bDYiEFl",
+    "slideDrive": "1DTBv5r6Jyf39kycrXd69KtrcGa5jEqiU",
+    "mp4": "video/G7.mp4",
+    "slide": "slide/G7.pdf"
+  },
+  "G8": {
+    "digest": "1DlnbXnuXdnLQw1kEptgNU2TmLxkCgN2D",
+    "drive": "1DlnbXnuXdnLQw1kEptgNU2TmLxkCgN2D",
+    "slideDrive": "10cIRnT5hldIq2LE0pspsbJj08s-uue2Y",
+    "mp4": "video/G8.mp4",
+    "slide": "slide/G8.pdf"
+  },
+  "H1": {
+    "digest": "1-8zdAD8PsfdF-bJR9I-BLOXHP8dvukcw",
+    "drive": "1-8zdAD8PsfdF-bJR9I-BLOXHP8dvukcw",
+    "slideDrive": "1uauRHFMaElHqUcDbA03o9Z_7XR6p0ZX6",
+    "mp4": "video/H1.mp4",
+    "slide": "slide/H1.pdf"
+  },
+  "H2": {
+    "digest": "1JKIhHLLC2XPxhSmJ08ksBhNjawHCQ-ds",
+    "drive": "1JKIhHLLC2XPxhSmJ08ksBhNjawHCQ-ds",
+    "slideDrive": "1bhxYC7r78CUFxJU4QC3IvxdzTqZ-5bx2",
+    "mp4": "video/H2.mp4",
+    "slide": "slide/H2.pdf"
+  },
+  "H3": {
+    "digest": "1JxUUdwW4Hn_9wKNO5a3xtqdPAiykAPzy",
+    "drive": "1JxUUdwW4Hn_9wKNO5a3xtqdPAiykAPzy",
+    "slideDrive": "1J4NzFmFKcDIvf6noi875m6JrtLzMpOxC",
+    "mp4": "video/H3.mp4",
+    "slide": "slide/H3.pdf"
+  },
+  "H4": {
+    "digest": "1BzG9HWPRaDFbLOBXhgb8CNK6UOpeMuZW",
+    "drive": "1BzG9HWPRaDFbLOBXhgb8CNK6UOpeMuZW",
+    "slideDrive": "10TdBWlRoTIjmL9KRICH4UNUtYHV2Xc2v",
+    "mp4": "video/H4.mp4",
+    "slide": "slide/H4.pdf"
+  },
+  "H5": {
+    "digest": "1kPgQS78h-NTn_7U6zeggulyV7PcmU29I",
+    "drive": "1kPgQS78h-NTn_7U6zeggulyV7PcmU29I",
+    "slideDrive": "1FiPma1x7jII9I-IKyqjM_-aiipgt1F2w",
+    "mp4": "video/H5.mp4",
+    "slide": "slide/H5.pdf"
+  },
+  "H6": {
+    "digest": "13yH3-_X5nG6DpeffIbuKVHLdlJ3xNmlo",
+    "drive": "13yH3-_X5nG6DpeffIbuKVHLdlJ3xNmlo",
+    "slideDrive": "1eF5pk3dAH2xiPpFIpl7qA7qRhNXTk_tr",
+    "mp4": "video/H6.mp4",
+    "slide": "slide/H6.pdf"
+  },
+  "H7": {
+    "digest": "1RPTsQdYSbqjRojNZ2oEXgs6sxNwgPO03",
+    "drive": "1RPTsQdYSbqjRojNZ2oEXgs6sxNwgPO03",
+    "slideDrive": "1c_FC4XR7C149DL_FWeesmgZ-Zs2-lzFD",
+    "mp4": "video/H7.mp4",
+    "slide": "slide/H7.pdf"
+  },
+  "H8": {
+    "digest": "18ACOrxPeOJTTDCsCkkuEv8g_77RPp4vE",
+    "drive": "18ACOrxPeOJTTDCsCkkuEv8g_77RPp4vE",
+    "slideDrive": "1LxvJ6nXCIuf7TAe4Vbn7PxxNSwSSjtRi",
+    "mp4": "video/H8.mp4",
+    "slide": "slide/H8.pdf"
+  }
 };

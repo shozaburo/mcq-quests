@@ -890,7 +890,8 @@
   function slideHtml(){
     if(!slideId) return '';
     var isPdf = /\.pdf(\?.*)?$/i.test(slideId);
-    var src = !isPdf ? ('https://drive.google.com/file/d/' + slideId + '/preview')
+    if(URLS.trial && !isPdf) return '';
+    var src = URLS.trial ? slideId : !isPdf ? ('https://drive.google.com/file/d/' + slideId + '/preview')
       : /^https?:/i.test(slideId) ? slideId
       : (REMOTE_SLIDE_BASE ? REMOTE_SLIDE_BASE + slideId.replace(/^slide\//, '') : slideId);
     var open = isPdf ? src : driveView(slideId);
@@ -903,7 +904,7 @@
       +   'style="width:100%;aspect-ratio:4/3;height:auto;min-height:280px;max-height:72vh;'
       +   'border:1px solid rgba(255,255,255,.18);border-radius:12px;background:#fff;display:block"></iframe>'
       + '<a class="btn btn-ghost" href="' + esc(open) + '" target="_blank" rel="noopener" style="margin-top:6px">'
-      +   (SOFT ? '🔍 大きい画面で見る' : '🔍 スライドを別タブで大きく見る') + '</a>'
+      +   (SOFT && !URLS.trial ? '🔍 大きい画面で見る' : '🔍 スライドを別タブで大きく見る') + '</a>'
       + '</div>';
   }
 
@@ -957,7 +958,7 @@
     render(
       '<video id="qVideo" controls playsinline preload="metadata" '
       +   'style="display:none;width:100%;aspect-ratio:16/9;max-height:62vh;height:auto;border-radius:12px;background:#000;margin-bottom:4px"></video>'
-      + '<div id="extWrap">' + extHtml + '</div>'
+      + '<div id="extWrap">' + (URLS.trial ? '' : extHtml) + '</div>'
       + '<button class="btn btn-primary" id="watched">見た！ <span class="pct pct-25">25%</span> → '
       +   (slideId ? 'スライドへ' : '次へ') + '</button>');
     $('watched').onclick = function(){ bump(25); sceneSlide(); };
@@ -971,6 +972,15 @@
       if(window.MCQTrack) MCQTrack('video_inline', (CFG.goalId||'?') + ':' + QID);
     });
     v.addEventListener('error', function(){
+      if(URLS.trial){
+        if(!v.isConnected) return;
+        v.remove();
+        var message = $('extWrap');
+        message.style.display = '';
+        message.setAttribute('role', 'status');
+        message.textContent = '動画を読み込めませんでした。再読み込みするか、スライド・解説へ進んでください。';
+        return;
+      }
       if(!triedRemote && (REMOTE_VIDEO_BASE || URLS.mp4)){
         triedRemote = true;
         // urls.js の mp4 が他ステージ相対（../google64/…）なら本番サーバーの同パスへ
@@ -1162,7 +1172,7 @@
   function scenePractice(){
     setStep(2);
     showStage(true); stageHero(false);
-    say(URLS.trial && URLS.trial.mediaStatus ? L.ladder : 'ここからは操作練習だ。完成見本を先に見て、同じ状態まで手を動かそう。');
+    say(URLS.trial ? L.ladder : 'ここからは操作練習だ。完成見本を先に見て、同じ状態まで手を動かそう。');
     var p = PRACTICE || {}, files = p.files || [], h = '';
     if(IS_GOOGLE64_B_AREA){
       say('プロンプトをコピーして演習し、完成した画面を1枚提出しよう。');
