@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../../assets/trial-session.js"></script>
+<title>ソースを入れて1か所にまとめる</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=G1">学習画面に戻る</a>
+<a href="G1_演習_v1.html">演習を読む</a>
+<a href="G1_解説_v1.docx">解説DOCX</a>
+<a href="G1_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>ソースを入れて1か所にまとめる</h1>
+<p>学習目標は「PDF・URL・Google ドライブの資料を1つのノートブックに集めて管理できる」です。Google Workspace Business Standard を前提に、青葉商事の架空の題材で練習します。</p>
+<h2>バラバラの資料を「話せる書庫」にまとめる</h2>
+<ul>
+<li>仕事の資料は、PDF のカタログ、社内規定の Google ドキュメント、商品ページや法令の URL、会議のメモなど、あちこちに散らばりがちである。</li>
+<li><strong>Gemini Notebook</strong> は、自分が選んだ資料（ソース）を1つのノートブックに集め、その資料を前提に質問・整理・要約・資料作成ができる専用の作業場である。</li>
+<li>まず「1テーマ＝1ノートブック」の単位でソースを1か所に集めておくと、毎回ファイルを探し直す手間が消える。</li>
+</ul>
+<h2>ソースの入れ方と整理のコツ</h2>
+<p>ノートブックを新規作成したら、左側のソース欄から次のような資料を追加できる：</p>
+<ol>
+<li>
+<p><strong>パソコンのファイル</strong>：PDF、テキスト、Markdown、音声ファイルなど</p>
+</li>
+<li>
+<p><strong>Google ドライブ</strong>：Google ドキュメント、Google スライドなど（更新は自動同期され、必要に応じて手動でも同期できる）</p>
+</li>
+<li>
+<p><strong>ウェブサイト URL・動画 URL</strong>：公開記事や解説ページの URL</p>
+</li>
+<li>
+<p><strong>テキストの貼り付け</strong>：メモや要点を直接貼り付ける
+- ソースが増えてきたら、ファイル名に「日付_種類_テーマ」（例：<code>202612_規定_経費精算.pdf</code>）を付けておくと、あとからどれを有効・無効にするか判断しやすい。
+- 質問するときに、ソース横のチェックボックスで「今回参照する資料」だけを選び分けることもできる。</p>
+</li>
+</ol>
+<h2>実演例（架空：青葉商事）</h2>
+<ol>
+<li>
+<p>青葉商事の「新人受け入れパック」用ノートブックを新規作成し、タイトルを <code>青葉商事_新人研修2026</code> にする。</p>
+</li>
+<li>
+<p>架空の資料3点（①社内ルールメモのテキスト、②Google ドキュメントの研修日程表、③公開のITセキュリティ啓発ページのURL）をソースとして追加する。</p>
+</li>
+<li>
+<p>ソース一覧に3件が並んだことを確認し、1件だけチェックを外して対象を絞り込めることも確かめる。</p>
+</li>
+</ol>
+
+<details>
+<summary>利用条件と注意</summary>
+
+<h2>Business Standard での安心ポイントと上限（2026年12月19日確認）</h2>
+<ul>
+<li><strong>Google Workspace Business Standard</strong> では、Gemini Notebook は Gmail や Google ドライブと同じ <strong>コアサービス</strong> 扱いとなり、企業向けのセキュリティとプライバシー保護が適用される（アップロードした資料・チャット・出力は人間のレビューや生成AIモデルの学習に使われない）。</li>
+<li>Business Standard（Higher Level Access）の主な上限は <strong>ノートブック500件／ユーザー、1ノートブックあたり300ソース、チャット500回／日</strong>。なお、最上位の追加プラン（AI Ultra Access 等）では <strong>1ノートブック最大600ソース</strong> まで拡張できる。</li>
+<li>社外秘の資料を入れるときは、共有範囲を広げず自分専用または必要な社内メンバー限定で管理する。</li>
+</ul>
+<h2>提供条件と出典（2026年12月19日確認）</h2>
+<ul>
+<li>Google Workspace Business Standard（コアサービス・Higher Level Access：300ソース／ノートブック、500ノートブック／ユーザー）。個人のGoogleアカウントでも無料枠（50ソース／ノートブック）から利用可能。</li>
+</ul>
+<h2>公式ヘルプと発表</h2>
+<p>2026年12月19日確認</p>
+<ul>
+<li><a href="https://support.google.com/gemininotebook/answer/16337734?hl=en">Gemini Notebook ヘルプ「職場または学校の Google アカウントで Gemini Notebook を使用する」</a></li>
+<li><a href="https://support.google.com/gemininotebook/answer/16213268?hl=en">Gemini Notebook ヘルプ「Gemini Notebook のプランについて」</a></li>
+<li><a href="https://support.google.com/gemininotebook/answer/16215270?hl=en">ソースの形式と更新</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>

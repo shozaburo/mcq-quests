@@ -8,7 +8,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>クエスト | みんなのAI実践塾</title>
-<link rel="stylesheet" href="assets/style.css?v=10">
+<link rel="stylesheet" href="assets/style.css?v=11">
 
 <!-- 2026-09-13 追記：不足していた canonical / OGP / favicon -->
 <link rel="canonical" href="https://re-gi.jp/mcq-site/stages/google64-trial/quest.html">
@@ -30,7 +30,7 @@
 <script>window.PAGE={questId:(new URLSearchParams(location.search).get('id')||new URLSearchParams(location.search).get('q')||'A1').toUpperCase()};</script>
 <script src="data/config.js?v=9"></script>
 <script src="assets/devtools.js?v=1"></script>
-<script src="data/characters.js?v=15"></script>
+<script src="data/characters.js?v=16"></script>
 <script src="data/urls.js?v=51"></script>
 <script>
 /* v19: 1マス表示に必要なエリア分だけ読む（初期ロード軽量化。全64マス分は読まない） */
@@ -44,10 +44,10 @@
 </script>
 <script src="data/revision-20261015.js?v=20261001b"></script>
 <script>
-if(/^([ABCDEF][1-8]|H1)$/.test(window.PAGE.questId)){
+if(/^([ABCDEFG][1-8]|H1)$/.test(window.PAGE.questId)){
   var trialStyle = document.createElement('link');
   trialStyle.rel = 'stylesheet';
-  trialStyle.href = 'trial-h1f2.css?v=8';
+  trialStyle.href = 'trial-h1f2.css?v=9';
   document.head.appendChild(trialStyle);
   document.write('<script src="quiz/trial-h1f2.js?v=1"><\/script>');
   if(/^A[1-8]$/.test(window.PAGE.questId)){
@@ -74,12 +74,16 @@ if(/^([ABCDEF][1-8]|H1)$/.test(window.PAGE.questId)){
     document.write('<script src="quiz/trial-areaF.js?v=1"><\/script>');
     document.write('<script src="data/trial-lessons-areaF.js?v=1"><\/script>');
   }
-  document.write('<script src="data/trial-h1f2.js?v=7"><\/script>');
+  if(/^G[1-8]$/.test(window.PAGE.questId)){
+    document.write('<script src="quiz/trial-areaG.js?v=1"><\/script>');
+    document.write('<script src="data/trial-lessons-areaG.js?v=1"><\/script>');
+  }
+  document.write('<script src="data/trial-h1f2.js?v=8"><\/script>');
 }
 </script>
 <script src="assets/engine.js?v=T0255-B1"></script>
 <script>
-if(/^([ABCDEF][1-8]|H1)$/.test(window.PAGE.questId)){
+if(/^([ABCDEFG][1-8]|H1)$/.test(window.PAGE.questId)){
   document.write('<script src="data/trial-h1f2-view.js?v=2"><\/script>');
 }
 </script>

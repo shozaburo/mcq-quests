@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../../assets/trial-session.js"></script>
+<title>自分の資料だけに基づいて答えさせる</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=G2">学習画面に戻る</a>
+<a href="G2_演習_v1.html">演習を読む</a>
+<a href="G2_解説_v1.docx">解説DOCX</a>
+<a href="G2_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>自分の資料だけに基づいて答えさせる</h1>
+<p>学習目標は「ウェブ検索を切り、アップロードした自分の資料に忠実な答えを得られる」です。Google Workspace Business Standard を前提に、青葉商事の架空の題材で練習します。</p>
+<h2>「外の知識」を混ぜずに、手元の資料だけで答えてもらう</h2>
+<ul>
+<li>通常のAIチャットはインターネット上の一般知識も混ぜて答えるため、社内規定や特定の契約条件を聞くときに「世間一般のルール」が混ざってしまうことがある。</li>
+<li><strong>Gemini Notebook</strong> は、2026年12月の大型アップデートで <strong>Gemini 4 推論モデル</strong> が導入され、資料に基づく回答の精度が大きく向上した（GoogleのNotebookBenchで誤りが93%減少し、複雑な質問の処理は33%以上高速化したと報告）。</li>
+<li>さらに、<strong>ウェブ検索をオフに切り替える設定</strong> が加わり、検索の参照範囲をノートブックのソースに絞れる。回答の根拠は引用で確認する。</li>
+</ul>
+<h2>忠実な回答を引き出す3つの設定・聞き方</h2>
+<ol>
+<li>
+<p><strong>ウェブ検索をオフにする</strong>：社内マニュアルや自社ルールを確認するときは、検索ソースをアップロード済み資料のみに絞る。</p>
+</li>
+<li>
+<p><strong>「資料に書いていないことは『記載なし』と答えて」と添える</strong>：推測で穴埋めさせない一言を習慣にする。</p>
+</li>
+<li>
+<p><strong>チャット設定（Configure Chat）を使い分ける</strong>：チャットパネルの設定から、会話スタイル（標準・学習ガイド・カスタム）や回答の長さを用途に合わせて調整できる。</p>
+</li>
+</ol>
+<h2>実演例（架空：青葉商事）</h2>
+<ol>
+<li>
+<p>青葉商事の「架空・経費精算ルール（交通費上限1日5,000円、領収書は翌月5日までに提出、宿泊費の記載なし）」をソースに入れる。</p>
+</li>
+<li>
+<p>ウェブ検索をオフにした状態で、「①交通費の上限と提出期限、②宿泊費の上限を教えてください。資料に書かれていない項目は『記載なし』と答えてください」と質問する。</p>
+</li>
+<li>
+<p>①は資料どおり「1日5,000円・翌月5日まで」と返り、②は世間の相場を勝手に答えず「記載なし」と返ることを確認する。</p>
+</li>
+</ol>
+
+<details>
+<summary>利用条件と注意</summary>
+
+<h2>提供条件と出典（2026年12月19日確認）</h2>
+<ul>
+<li>Googleはウェブ検索の切替を全ユーザー向け、Gemini 4 のチャット品質向上を Google AI サブスクリプション向けとして案内しています。利用できるモデルや操作は組織の設定と画面で確認します。ウェブ検索切替ボタンが未表示の環境でも、ソース限定のプロンプト指定とチャット設定で同じ確認ができる。</li>
+</ul>
+<h2>公式ヘルプと発表</h2>
+<p>2026年12月19日確認</p>
+<ul>
+<li><a href="https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/">Google 公式ブログ「Quality and speed upgrades in Gemini Notebook」（2026年12月）</a></li>
+<li><a href="https://support.google.com/gemininotebook/answer/16179559?hl=en">Gemini Notebook ヘルプ「Gemini Notebook でチャットを使用する」</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>
