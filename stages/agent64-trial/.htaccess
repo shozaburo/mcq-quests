@@ -1,0 +1,5 @@
+# Only the files of this explicitly public A1 trial are served here.
+RewriteEngine On
+RewriteRule ^$ - [END]
+RewriteRule ^(?:(?:index|quest|demo-dest)\.html|app\.js|style\.css|assets/(?:style\.css|board\.css|board\.jpg)|assets/chara/(?:sq_reika_(?:cheer|joy|normal|think|wow)\.jpg)|bg/A\.jpg|video/(?:A1\.mp4|A1-poster\.jpg)|slide/A1(?:\.pdf|-0[1-7]\.png))$ - [END]
+RewriteRule ^ - [F]

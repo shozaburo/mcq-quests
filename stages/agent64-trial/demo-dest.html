@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>詳しい手順（戻り導線デモ） | みんなのAI実践塾</title>
-<link rel="stylesheet" href="style.css?v=2">
+<title>詳しい手順（戻り導線デモ） | エージェント編64 試作 | みんなのAI実践塾</title>
+<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="icon" href="/favicon.ico" sizes="any">
 </head>
-<body class="has-back">
+<body class="quest-page demo-page" style="--chara:#e0568a;background-image:linear-gradient(rgba(15,12,26,.84),rgba(15,12,26,.92)),url('bg/A.jpg');background-size:cover;background-position:center;background-repeat:no-repeat;">
 <div class="backbar" role="navigation" aria-label="エージェント編へ戻る"><div class="in">
 <a class="back" id="backLink" href="quest.html?id=A1#practice">← エージェント編 A1 に戻る</a>
 <span class="here" id="here">現在地：エージェント編 A1 → …</span>
 </div></div>
-<main class="wrap">
-<div class="fakepage">
-<p style="margin:0"><span class="tag">戻り導線デモ</span> <span class="cbadge" id="cb">コース</span></p>
-<h1 id="ttl" style="font-size:24px;line-height:1.4;margin:8px 0">詳しい手順</h1>
-<p id="desc"></p>
-<details class="ph">
-<summary><strong>ここから下が、そのコースの詳しい手順の画面にあたります（デモ用の見本）。</strong></summary>
-<p>実際のコースページの中身は、「実際のコースページを開く（別タブ）」で確かめられます。このページは、同じタブで飛んだときに上部の戻りバーで戻れるかを試すためのものです。</p>
-<p>下までスクロールしても、戻りバーは画面の上に固定されたままです。</p>
-</details>
-<div style="height:60vh"></div>
-<p style="text-align:center"><a class="btn ghost" id="backLink2" href="quest.html?id=A1#practice">← エージェント編 A1 に戻る</a></p>
-</div>
-</main>
-<footer class="foot">エージェント編64 A1 モック（見本）・本番未反映　2026-12-20</footer>
+<span class="mock-pill demo-pill">モック（見本）・本番未反映</span>
+<div id="app"><div class="app">
+  <div class="head"><span class="badge" id="cb">コース</span><h1 id="ttl">詳しい手順</h1></div>
+  <div class="stage"><img class="chara" alt="大塚麗夏" src="assets/chara/sq_reika_normal.jpg" id="rkDemo"><div class="dlg"><div class="nameplate">大塚麗夏<small>AI実践塾ガイド</small></div><span id="rkText">ここは、お使いの道具の詳しい手順のページよ。読み終わったら、上の「← エージェント編 A1 に戻る」を押してね。エージェント編 A1 の「詳しい手順へ」のところに戻れるわ。</span><span class="cursor">▼</span></div></div>
+  <div class="card"><div class="fade">
+    <p style="margin:0 0 6px"><span class="tag">戻り導線デモ</span></p>
+    <h2 id="ttl2" style="font-size:1.1rem;line-height:1.5;margin:6px 0">詳しい手順</h2>
+    <p id="desc"></p>
+    <details class="memo"><summary><strong>ここから下が、そのコースの詳しい手順の画面にあたります（デモ用の見本）。</strong></summary>
+      <p>実際のコースページの中身は、「実際のコースページを開く（別タブ）」で確かめられます。このページは、同じタブで飛んだときに上部の戻りバーで戻れるかを試すためのものです。</p>
+      <p>下までスクロールしても、戻りバーは画面の上に固定されたままです。</p>
+    </details>
+    <div style="height:60vh"></div>
+    <p style="text-align:center"><a class="btn btn-ghost" id="backLink2" href="quest.html?id=A1#practice">← エージェント編 A1 に戻る</a></p>
+  </div></div>
+  <footer>エージェント編64 A1 モック（見本）・本番未反映　2026-12-20</footer>
+</div></div>
 <script>
 (function(){
   var q=new URLSearchParams(location.search), c=q.get('course')||'google', id=(q.get('id')||'A1').toUpperCase();
@@ -42,8 +45,9 @@
   var label=d[1]+' '+id;
   document.getElementById('here').textContent='現在地：エージェント編 A1 → '+label+' の詳しい手順';
   document.getElementById('ttl').textContent=d[2];
-  var b=document.getElementById('cb'); b.textContent=d[1]; b.classList.add(d[0]);
-  document.getElementById('desc').textContent=label+' の詳しい手順ページに来ました。読み終わったら、上の「← エージェント編 A1 に戻る」を押すと、エージェント編 A1 の「④ 実践」の位置に戻ります。';
+  document.getElementById('ttl2').textContent=d[2];
+  document.getElementById('cb').textContent=d[1];
+  document.getElementById('desc').textContent=label+' の詳しい手順ページに来ました。読み終わったら、上の「← エージェント編 A1 に戻る」を押すと、エージェント編 A1 の「詳しい手順へ」の位置に戻ります。';
   document.title=label+' の詳しい手順（戻り導線デモ） | みんなのAI実践塾';
 })();
 </script>

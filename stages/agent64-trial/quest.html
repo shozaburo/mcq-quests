@@ -4,101 +4,23 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>エージェント編64 A1 アカウントとアプリを整える（モック） | みんなのAI実践塾</title>
-<link rel="stylesheet" href="style.css?v=2">
+<title>A1 アカウントとアプリを整える | エージェント編64 試作 | みんなのAI実践塾</title>
+<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="icon" href="/favicon.ico" sizes="any">
 </head>
-<body>
-<header class="top"><div class="wrap"><div class="brand">みんなのAI実践塾<small>エージェント編64 試作</small></div><span class="badge-mock">モック（見本）・本番未反映</span></div></header>
-<nav class="steps" aria-label="学習の流れ"><ol>
-<li><a href="#video"><span class="n">①</span>動画（8分）</a></li><li class="arrow" aria-hidden="true">→</li>
-<li><a href="#slides"><span class="n">②</span>スライド（7枚）</a></li><li class="arrow" aria-hidden="true">→</li>
-<li><a href="#quiz"><span class="n">③</span>クイズ（5問）</a></li><li class="arrow" aria-hidden="true">→</li>
-<li><a href="#practice"><span class="n">④</span>3コースの詳しい手順へ</a></li>
-</ol></nav>
-<main class="wrap">
-<div class="hero" id="top">
-<p class="kicker">エージェント編64　A1</p>
-<h1>A1 アカウントとアプリを整える</h1>
-<p>AIを安全に使うための土台づくりは、手順を1つずつ踏めばシンプルです。動画で全体をつかみ、スライドで要点を見直し、クイズで確かめます。そのあと、お使いの道具の詳しい手順へ進みます。</p>
-<p class="goal"><strong>このマスのゴール：</strong>AIに仕事を任せる前に、アカウントを「守る・分ける・そろえる」</p>
-</div>
-
-<section class="card" id="video">
-<h2><span class="n">①</span>動画（8分22秒）</h2>
-<p class="lead">まずは動画で、なぜアカウントの設定が大切なのかをつかみましょう。</p>
-<video controls playsinline preload="metadata" poster="video/A1-poster.jpg" aria-label="A1 アカウントとアプリを整える の講義動画">
-<source src="video/A1.mp4" type="video/mp4">
-お使いのブラウザでは動画を再生できません。<a href="video/A1.mp4">動画ファイルを開く</a>
-</video>
-<details class="chapters"><summary>動画の流れ（チャプター）を見る</summary>
-<table>
-<tr><td>0:00</td><td><strong>はじめに</strong><br>AIを安全に使うための土台づくりは、手順を1つずつ踏めばシンプル</td></tr>
-<tr><td>0:42</td><td><strong>今回の流れ</strong><br>なぜ今 → 守る・分ける・そろえる → 3つのAIでの違い → まとめと次の手順</td></tr>
-<tr><td>1:07</td><td><strong>1. なぜ今、設定が必要か</strong><br>今のAIはあなたのアカウントで動く。乗っ取られるとメール・機密資料・お客様の情報まで被害が広がる</td></tr>
-<tr><td>2:34</td><td><strong>2. 2段階認証で守る</strong><br>パスワードに加えて2つ目の確認を設定し、不正に入られにくくする</td></tr>
-<tr><td>3:51</td><td><strong>3. 仕事と個人を分ける</strong><br>アカウント、ブラウザのプロファイル、仕事の資料の置き場所を分ける</td></tr>
-<tr><td>4:59</td><td><strong>4. 公式アプリでそろえる</strong><br>公式のダウンロードページから入れ、PCとスマホに同じアカウントでログインする</td></tr>
-<tr><td>5:42</td><td><strong>5. 3つのAIでの違い</strong><br>やることは同じ。違うのは設定の場所とアプリの入れ方</td></tr>
-<tr><td>6:52</td><td><strong>6. まとめと次の手順</strong><br>3つの柱の復習。詳しい練習は使う道具のコースで</td></tr>
-</table></details>
-<div class="next"><a class="btn primary" href="#slides">スライドへ進む →</a></div>
-</section>
-
-<section class="card" id="slides">
-<h2><span class="n">②</span>スライド（7枚）</h2>
-<p class="lead">要点をスライドで見直します。「次へ」ボタン、画像の左右タップ、スワイプ、下のサムネイルでめくれます。</p>
-<div class="viewer" id="viewer">
-<img id="slideImg" src="slide/A1-01.png" alt="スライド 1枚目：A1 アカウントとアプリを整える" width="2800" height="1575">
-<button class="tap prev" id="tapPrev" type="button" aria-label="前のスライド"></button>
-<button class="tap next" id="tapNext" type="button" aria-label="次のスライド"></button>
-</div>
-<div class="slidebar">
-<button class="btn ghost small" id="prevBtn" type="button">← 前へ</button>
-<span class="count" id="slideCount" aria-live="polite">1 / 7</span>
-<button class="btn blue small" id="nextBtn" type="button">次へ →</button>
-<span class="title" id="slideTitle">A1 アカウントとアプリを整える</span>
-<a class="btn ghost small" href="slide/A1.pdf" target="_blank" rel="noopener">PDFを開く</a>
-</div>
-<div class="thumbs" id="thumbs" aria-label="スライドのサムネイル"></div>
-<p class="hint">スマホでは左右にスワイプしてもめくれます。文字が小さいときは画像をタップして拡大するか、「PDFを開く」をお使いください。</p>
-<div class="next"><a class="btn primary" href="#quiz">クイズへ進む →</a></div>
-</section>
-
-<section class="card" id="quiz">
-<h2><span class="n">③</span>理解度クイズ（5問）</h2>
-<p class="lead">答えをタップすると、その場で正解・不正解と解説が出ます。</p>
-<div id="quizBox"></div>
-<div class="score"><span class="s" id="scoreText">答えた数 0 / 5　正解 0</span><button class="btn ghost small" id="retryBtn" type="button">もう一度</button></div>
-<div class="next"><a class="btn primary" href="#practice">3コースの詳しい手順へ →</a></div>
-</section>
-
-<section class="card" id="practice">
-<h2><span class="n">④</span>実践：3コースの詳しい手順へ</h2>
-<p class="lead">やり方は道具ごとに少しずつ違います。お使いの道具のコースを1つ選んで、詳しい手順で練習してください。「戻り導線デモで試す」で同じタブのまま移動すると、移動先の画面の上に「← エージェント編 A1 に戻る」が出て、押すとこの場所に戻れます。</p>
-<div class="links" id="links"></div>
-<details class="memo"><summary><strong>なぜこのリンク方式か（比較メモ）</strong></summary>
-<table>
-<tr><th></th><th>同じタブ＋上部の戻りバー（おすすめ案）</th><th>別タブで開く</th></tr>
-<tr><td>戻り方</td><td>画面上部にいつも「← エージェント編 A1 に戻る」が出るので、迷わず戻れる</td><td>元のタブに切り替える必要がある。スマホではタブが増えて迷いやすい</td></tr>
-<tr><td>戻る場所</td><td>「④ 実践」の位置にそのまま戻る</td><td>元のタブの位置は保たれるが、どのタブか探す手間がある</td></tr>
-<tr><td>コース側の変更</td><td>リンク元がエージェント編のときだけ戻りバーを出す小さな追加が必要</td><td>コース側は変えなくてよい</td></tr>
-</table>
-<p style="font-size:13px;color:#4a5568;margin:6px 0 0">このモックでは、「戻り導線デモで試す」が同じタブ＋戻りバーの体験、「実際のコースページを開く（別タブ）」が今の本番コースページを別タブで開く動きです。本番コース側には戻りバーはまだ入れていません。</p>
-</details>
-</section>
-
-<section class="card review" id="review">
-<h2>ふりかえり → A2へ</h2>
-<ol>
-<li><strong>確認リストを見直す</strong>：2段階認証・仕事と個人を分ける・公式アプリ・同じアカウントでログイン・1通送って確かめる</li>
-<li><strong>できたことを書き残す</strong>：どの道具で、どのアカウントを分け、どの端末に入れたか</li>
-<li><strong>次のA2へ</strong>：初期設定と「考える深さ」の使い分け（このモックではA1のみ）</li>
-</ol>
-<p><a href="index.html">← エージェント編64 の一覧（モック）へ</a></p>
-</section>
-</main>
-<footer class="foot">エージェント編64 A1 モック（見本）・本番未反映　2026-12-20</footer>
-<script src="app.js?v=2"></script>
+<body class="quest-page" style="--chara:#e0568a;background-image:linear-gradient(rgba(15,12,26,.84),rgba(15,12,26,.92)),url('bg/A.jpg');background-size:cover;background-position:center;background-repeat:no-repeat;">
+<a class="home-top" href="index.html" title="エージェント編64の一覧へ">🗾 一覧</a>
+<span class="mock-pill">モック（見本）・本番未反映</span>
+<div id="app"><div class="app">
+  <div class="head"><span class="badge" id="qBadge">A1</span><h1 id="qName">アカウントとアプリを整える</h1><span class="course-tag">エージェント編64</span></div>
+  <div class="stepper" id="stepper" aria-label="学習の進み具合"><div class="dot" data-step="1" title="動画"></div><div class="dot" data-step="2" title="スライド"></div><div class="dot" data-step="3" title="クイズ"></div><div class="dot" data-step="4" title="結果"></div><div class="dot" data-step="5" title="詳しい手順へ"></div></div>
+  <div class="steplabels" aria-hidden="true"><span>動画</span><span>スライド</span><span>クイズ</span><span>結果</span><span>詳しい手順へ</span></div>
+  <div class="stage"><img class="chara" id="charaImg" alt="大塚麗夏" src="assets/chara/sq_reika_normal.jpg"><div class="dlg" id="dlg"><div class="nameplate" id="charaName">大塚麗夏<small>AI実践塾ガイド</small></div><span id="dlgText"></span><span class="cursor" id="dlgCur">▼</span></div></div>
+  <div class="card"><div id="action"></div></div>
+  <footer><a href="index.html">🗾 エージェント編64の一覧へ</a></footer>
+</div></div>
+<noscript>このページは JavaScript を有効にしてご覧ください。</noscript>
+<script src="app.js?v=3"></script>
 </body>
 </html>
