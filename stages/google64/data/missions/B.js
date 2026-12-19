@@ -35,7 +35,7 @@ window.MCQ_MISSIONS = Object.assign(window.MCQ_MISSIONS||{}, {
     "social": false
   },
   "B8": {
-    "m125": "Skillsの再利用指示とタスクの実行を区別し、現行のGems移行条件を確認する。",
+    "m125": "Skillsの再利用指示とタスクの実行を区別し、現行のカスタムのAIアシスタント移行条件を確認する。",
     "evidence": "再利用指示、2回の確認結果、Skills／タスク／人の関係表。",
     "social": false
   }

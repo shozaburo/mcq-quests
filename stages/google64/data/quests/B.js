@@ -453,7 +453,7 @@ window.MCQ_QUESTS = Object.assign(window.MCQ_QUESTS||{}, {
         "explain": "結果は人が検証します。"
       },
       {
-        "q": "個人向けGemsは2026年11月17日から？",
+        "q": "個人向けカスタムのAIアシスタントは2026年11月17日から？",
         "choices": [
           "新規作成必須",
           "読み取り専用",
@@ -464,7 +464,7 @@ window.MCQ_QUESTS = Object.assign(window.MCQ_QUESTS||{}, {
         "explain": "個人向けの移行日です。"
       },
       {
-        "q": "個人向けGemsのサポート終了と移行は？",
+        "q": "個人向けカスタムのAIアシスタントのサポート終了と移行は？",
         "choices": [
           "11月でサポート終了し、自動でスキルへ移行",
           "2027年6月1日",
