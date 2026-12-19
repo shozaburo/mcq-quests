@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nano Banana 3で画像を作る</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=F1">学習画面に戻る</a>
+<a href="F1_演習_v1.html">演習を読む</a>
+<a href="F1_解説_v1.docx">解説DOCX</a>
+<a href="F1_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>Nano Banana 3で画像を作る</h1>
+<p>学習目標は「チラシやSNS用の画像を言葉の指示で作れる」です。Google Workspace Business Standard を前提に、青葉商事の架空の題材で練習します。</p>
+<h2>なぜ言葉だけで画像を仕上げられるのか</h2>
+<ul>
+<li>チラシ・SNS投稿・資料の挿絵を毎回フリー素材から探すと、意図に合う絵が見つからず時間もかかる。</li>
+<li>2026年12月8日に発表された最新画像モデル <strong>Nano Banana 3</strong> では、Geminiアプリや Google Pics で日本語の指示から高品質な画像を生成でき、要素の理解力や文字入れ精度も向上した。</li>
+<li>新しいギャラリーからテンプレートやスタイルを選んで始められ、1回のプロンプトで最大4枚（Google AI Pro / Ultra は最大10枚）のバリエーションを並べて比較できる。</li>
+</ul>
+<h2>狙い通りの画像を出す「5要素プロンプト」</h2>
+<ol>
+<li>
+<p><strong>用途と比率</strong>：SNS正方形（1:1）、スライド横長（16:9）、チラシ縦長（A4縦）など。</p>
+</li>
+<li>
+<p><strong>主役（被写体）</strong>：誰が・何が中央にあるか（例：青葉商事の季節限定ブレンドコーヒーの袋とマグカップ）。</p>
+</li>
+<li>
+<p><strong>雰囲気・画風</strong>：明るい自然光の写真風、やさしい水彩イラスト、フラットなビジネス図解など。</p>
+</li>
+<li>
+<p><strong>背景と配色</strong>：木目のテーブル、白と深緑を基調にした清潔感ある色合い。</p>
+</li>
+<li>
+<p><strong>入れる文字・入れないもの</strong>：見出しテキスト（「冬の新商品」など）や「文字は入れない」「余白を右側に空ける」といった制約。</p>
+</li>
+</ol>
+<h2>実演例（架空：青葉商事）</h2>
+<ul>
+<li>題材：青葉商事の社内イベント案内バナー（16:9 横長）。</li>
+<li>プロンプト例：「横長16:9の社内勉強会案内バナーを作ってください。明るいオフィスでノートPCを囲んで笑顔で話す3人のビジネスパーソンのフラットイラスト。配色は白・深緑・淡いオレンジ。左側に文字を載せるための広い白余白を空け、画像内には文字を入れないでください。」</li>
+<li>比較ポイント：複数案を見比べ、文字を載せる余白が十分か、不自然な手や小物がないかを目視で確認してから採用する。</li>
+</ul>
+
+<details>
+<summary>利用条件と注意</summary>
+
+<h2>提供条件と注意点（2026年12月19日確認）</h2>
+<ul>
+<li>Geminiアプリでは Nano Banana 3 による画像生成・発表で案内されたギャラリー・複数案比較は、画面で利用可否を確かめます。Google Workspace の Google Pics でも Business Standard が対象として展開されている。</li>
+<li>生成した画像には AI 生成を示す電子透かし（SynthID 等）が付与される。実在の人物の顔写真、著作権・商標を侵害するロゴやキャラクターの模倣は行わない。</li>
+<li>業務利用では、出力された画像に誤字・不自然な描写がないかを必ず人が確認する。</li>
+</ul>
+<h2>公式ヘルプと発表</h2>
+<p>2026年12月19日確認</p>
+<ul>
+<li><a href="https://blog.google/intl/ja-jp/company-news/technology/nano-banana-3-gemini-app/">Google 公式ブログ（日本語）「Nano Banana 3 を発表：Gemini の画像作成・編集体験を一新」（2026-12-08）</a></li>
+<li><a href="https://workspaceupdates.googleblog.com/2026/12/google-pics-upgrades-to-nano-banana-3-with-layer-editing-one-click-image-tools-and-visual-inspiration.html">Google Workspace Updates「Google Pics の Nano Banana 3 対応」（2026-12）</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>

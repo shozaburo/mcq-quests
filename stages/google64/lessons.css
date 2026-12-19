@@ -1,0 +1,27 @@
+.course-lesson .btn-ghost,
+.course-lesson .course-rewards {
+  color: #44536f;
+}
+
+.course-lesson .btn-blue:disabled {
+  color: #5d6b83;
+  opacity: 1;
+}
+
+.course-lesson .course-rewards {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.course-lesson .course-rewards summary {
+  cursor: pointer;
+}
+.course-lesson .trial-report-details{margin:.75rem 0;overflow-wrap:anywhere}
+.course-lesson .trial-report-details summary{cursor:pointer}
+
+.course-lesson .trial-media-status {
+  margin: 0.5rem 0 0.75rem;
+  color: #44536f;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}

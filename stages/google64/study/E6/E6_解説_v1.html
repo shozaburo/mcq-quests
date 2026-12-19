@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sheets canvasで表からミニアプリを作る</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=E6">学習画面に戻る</a>
+<a href="E6_演習_v1.html">演習を読む</a>
+<a href="E6_解説_v1.docx">解説DOCX</a>
+<a href="E6_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>Sheets canvasで表からミニアプリを作る</h1>
+<p>学習目標は「表のデータを話し言葉だけで画面つきの道具にできる」です。Google Workspace Business Standard を前提に、架空のデータで練習します。</p>
+<h2>Sheets canvas（Google スプレッドシートのキャンバス）とは</h2>
+<ul>
+<li>スプレッドシートにたまったデータを、プログラミングなしで「かんばんボード」「売上ダッシュボード」「カード一覧（ギャラリービュー）」「カレンダー」などの対話的なミニアプリへ変換できる Gemini 機能。</li>
+<li>2026年12月7日の公式発表で <strong>日本語を含む28言語</strong> に対応が拡大された（対象アカウントに段階展開）。</li>
+<li>日本語でプロンプトを書くと、タイトル・ラベル・操作ボタンまで日本語で生成され、日付や通貨はスプレッドシートの地域設定に従う（元データの文字列自体は翻訳されずそのまま表示される）。</li>
+</ul>
+<h2>提供条件と使えないケース（公式仕様）</h2>
+<ul>
+<li><strong>対象プラン</strong>：Google Workspace Business Standard / Plus、Enterprise Standard / Plus、Google AI Pro / Ultra、Google AI Pro for Education、AI Expanded Access（個人のGoogleアカウントでも月3回まで利用可）。</li>
+<li><strong>必要な設定</strong>：管理者が Gemini in Sheets を有効にしていること、Workspace のスマート機能がオンになっていること、Googleアカウントの言語が日本語など対応言語に設定されていること。</li>
+<li><strong>利用上の制約</strong>：</li>
+<li>パソコン版 Google スプレッドシートのみ（モバイルアプリでは不可）。</li>
+<li>Google ドライブに保存された標準の Google スプレッドシート形式であること（Excelファイルは［ファイル］＞［Google スプレッドシートとして保存］で変換する）。</li>
+<li>参照元タブ全体の合計サイズが <strong>100万セル以下</strong> であること。</li>
+<li>ダウンロード・コピー・印刷が無効になっているファイルでは使えない。</li>
+<li>作成・編集にはユーザーごとの利用上限がある。</li>
+</ul>
+<h2>基本の作り方とデータ同期</h2>
+<ol>
+<li>
+<p>パソコンで元になる表（1行目が見出し・表記が揃った表）を開く。</p>
+</li>
+<li>
+<p>メニューバーの <strong>［挿入］＞［キャンバスを作成］</strong>（またはサイドパネル・ボトムバーのキャンバスメニュー）をクリックする。</p>
+</li>
+<li>
+<p>日本語で作りたい画面を伝える。
+   - 例：「この案件一覧を、ステータス別のかんばんボードにして。担当者で絞り込めるフィルタと、金額合計カードを上に出して。」</p>
+</li>
+<li>
+<p>できあがった画面を見ながら、「このダッシュボードを見やすく色分けして」「期限が近い案件を強調して」のように追加プロンプトで仕上げる。</p>
+</li>
+<li>
+<p>編集権限があるユーザーは、キャンバス上でカードを動かしたり値を編集したりすると、<strong>元のスプレッドシートとリアルタイムに同期</strong>される。</p>
+</li>
+</ol>
+<h2>公開・共有するときの重要なセキュリティ注意</h2>
+<ul>
+<li>キャンバスは元シートとは別の共有設定で公開できるが、公式ヘルプに <strong>「基になるデータはブラウザに直接送信されるため、閲覧者がアクセスできる場合があります」</strong> と明記されている。</li>
+<li>そのため、個人情報・顧客リスト・原価や社外秘の数字が入ったシートを社外へ広く公開しないこと。共有範囲は必要最小限の社内メンバーに限定する。</li>
+</ul>
+<h2>まだ画面に出ない・対象外プランのときの代替演習</h2>
+<ul>
+<li>段階展開中でメニューが出ない場合や Business Starter などの場合は、次のどちらかで同じ考え方を実践できる：
+  1. Gemini アプリ（gemini.google.com）の Canvas 機能に架空の案件表データ（CSVまたはテキスト）を貼り、「ステータス別の進捗ボード（HTML）を作って」と依頼して動かす。
+  2. Google スプレッドシートの「フィルタ表示＋グラフ＋ピボットテーブル」で、担当者別に切り替えられる確認画面を作る。</li>
+</ul>
+<h2>機能が表示されないとき</h2>
+<p>Sheets canvas が表示されない場合は、組織で許可された Gemini アプリの Canvas を使うか、スプレッドシートでフィルタ表示とピボットテーブル、グラフを組み合わせます。担当者で絞り込み、件数または金額を改善前後で照合します。</p>
+<h2>青葉商事の例</h2>
+<p>案件名・担当・ステータス・金額・期限を用意します。例は「見積作成／担当A／進行中／1200／2026-12-22」「資料整理／担当B／完了／800／2026-12-24」「日程調整／担当A／未着手／500／2026-12-25」です。</p>
+<details>
+<summary>公式ヘルプと発表</summary>
+<p>2026年12月18日確認</p>
+<ul>
+<li><a href="https://workspaceupdates.googleblog.com/2026/12/sheets-canvas-is-now-available-in-28-additional-languages.html">Google Workspace Updates: Sheets canvas is now available in 28 additional languages（2026-12-07）</a></li>
+<li><a href="https://support.google.com/docs/answer/17035851?hl=ja">Google スプレッドシートでキャンバスを作成する（Google ドキュメント エディタ ヘルプ）</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>エリアマップ | みんなのAI実践塾</title>
@@ -132,7 +133,8 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script async src='https://www.googletagmanager.com/gtag/js?id=G-DFXTNZ25D8'></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DFXTNZ25D8');</script><script src=/_cv/cv.js data-ga=G-DFXTNZ25D8 defer></script></head>
+<script async src='https://www.googletagmanager.com/gtag/js?id=G-DFXTNZ25D8'></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DFXTNZ25D8');</script><script src=/_cv/cv.js data-ga=G-DFXTNZ25D8 defer></script>
+</head>
 <body>
 <div class="wrap">
   <header>
@@ -209,12 +211,12 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;
   }catch(e){}
 })();
 </script>
-<script src="../../assets/bgm.js?v=10"></script>
-<script src="data/config.js?v=6"></script>
-<script src="../../assets/devtools.js?v=1"></script>
-<script src="../../assets/myhud.js?v=1"></script>
-<script src="data/areas.js?v=9"></script>
-<script src="data/characters.js?v=10"></script>
+<script src="assets/bgm.js?v=10-20261220"></script>
+<script src="data/config.js?v=6-20261220"></script>
+<script src="assets/devtools.js?v=1-20261220"></script>
+<script src="assets/myhud.js?v=1-20261220"></script>
+<script src="data/areas.js?v=17-20261220"></script>
+<script src="data/characters.js?v=17-20261220"></script>
 <script>
 (function(){
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
@@ -228,7 +230,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;
   /* v32: 世界観の背景。ステージ専用画像(board.mapBg)があればそれ、無ければ共有ワールドマップ。
      「和風の日本」「帝国っぽい日本」などステージ固有の絵を用意したらconfigに足すだけで替わる。 */
   (function(){
-    var bg=(CFG.board&&CFG.board.mapBg)||'../../assets/worldmap.jpg';
+    var bg=(CFG.board&&CFG.board.mapBg)||'assets/worldmap.jpg';
     document.documentElement.style.setProperty('--mapbg', "url('"+bg+"')");
   })();
   if(window.MCQTrack) MCQTrack('map_view', CFG.goalId||'?');
@@ -329,9 +331,9 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;
 /* 2026-09-30 このワールドの達人。ログインしている人（mcq_member_token）にだけ出す。
    マイページのGAS ?api=masters から取る（ログイン情報は付けない＝どのGoogleアカウントでも同じ） */
 (function(){
-  var MY = 'https://script.google.com/macros/s/AKfycbwcWQkVDos5Jky6GCDqZk9ZBbgIz0FqAFmTOAeigLCoPCz6yl_P84GgXbHzGXacmBhp/exec';
+  var MY = (window.MCQ_CONFIG || {}).questApiUrl;
   var tk = ''; try { tk = localStorage.getItem('mcq_member_token') || ''; } catch (e) {}
-  if (!tk || !window.fetch) return;
+  if (!MY || !tk || !window.fetch) return;
   var gid = ((window.MCQ_CONFIG || {}).goalId) || '';
   var key = { 'θ': 'chatgpt', 'β': 'gemini', 'γ': 'claude' }[gid];
   if (!key) return;
@@ -356,7 +358,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;
     }).catch(function(){});
 })();
 </script>
-<script defer src="/mcq-site/assets/school-footer.js?v=p12-20261012-nav2"></script>
-<script defer src="../../assets/mandala/entry.js?v=1" data-stage="google64" data-j61-entry-loader></script>
+<script defer src="assets/school-footer.js?v=p12-20261012-nav2-20261220"></script>
+<script defer src="assets/mandala/entry.js?v=1-20261220" data-stage="google64" data-j61-entry-loader></script>
 </body>
 </html>

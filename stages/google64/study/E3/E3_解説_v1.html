@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XLOOKUPで2つの表を照らし合わせる</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=E3">学習画面に戻る</a>
+<a href="E3_演習_v1.html">演習を読む</a>
+<a href="E3_解説_v1.docx">解説DOCX</a>
+<a href="E3_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>XLOOKUPで2つの表を照らし合わせる</h1>
+<p>学習目標は「名簿や台帳の名寄せができる」です。Google Workspace Business Standard を前提に、架空のデータで練習します。</p>
+<h2>なぜ VLOOKUP ではなく XLOOKUP を使うのか</h2>
+<ul>
+<li>売上明細の「商品コード」から商品マスタの「商品名・単価」を引く、参加者名簿の「メールアドレス」から会員台帳の「会社名・会員区分」を引く——こうした「2つの表の照合（名寄せ）」が実務では頻繁に起きる。</li>
+<li>従来の VLOOKUP は「検索列が一番左にないと動かない」「列を挿入すると番号がずれる」という弱点があった。</li>
+<li><strong>XLOOKUP</strong> は「探す値」「探す列」「返す列」を直接指定できるため、検索範囲より左の列も参照できる。通常の一致モードは完全一致。検索範囲と結果範囲の行数を揃える。</li>
+</ul>
+<h2>XLOOKUPの基本の書き方（暗記不要・構造だけ理解する）</h2>
+<p><code>=XLOOKUP(検索キー, 検索範囲, 結果範囲, [見つからない場合の値])</code>
+- 例：<code>=XLOOKUP(A2, 商品マスタ!$A$2:$A$100, 商品マスタ!$B$2:$B$100, "未登録")</code>
+- 4番目の引数（<code>"未登録"</code> など）を入れておくと、一致しないときに <code>#N/A</code> エラーではなく分かりやすい文字を出せる。
+- 数式を下の行へコピーしても参照範囲がずれないよう、マスタ側の範囲には <code>$</code>（絶対参照）を付ける。</p>
+<h2>数式は暗記せずGeminiに書かせるコツ</h2>
+<ul>
+<li>Gemini（スプレッドシートのサイドパネルまたはGeminiアプリ）に、<strong>シート名・列の意味・やりたいこと</strong>をそのまま伝える。</li>
+<li>指示の例：「『売上明細』シートのB2セルにある商品コードを、『商品マスタ』シートのA2:A100から探し、一致したら同じ行のC2:C100（単価）を返すXLOOKUP関数を作って。見つからないときは『要確認』と出して、下にコピーしても範囲がずれないように絶対参照にして。」</li>
+<li>出てきた数式を貼ったら、<strong>必ず3件ほど自分の目で元表と照合して合っているか確かめる</strong>。</li>
+</ul>
+<h2>名寄せで失敗しないためのチェックポイント</h2>
+<ul>
+<li><strong>キーとなる値の一致</strong>：全角/半角・前後の空白・表記ゆれがあると一致しない（E2のマスター管理や TRIM 関数が効いてくる）。</li>
+<li><strong>重複キーに注意</strong>：マスタ側に同じコードが2回入っていると、標準の XLOOKUP は上から最初に見つかった行を返す。</li>
+</ul>
+<h2>Business Standard で使うとき</h2>
+<ul>
+<li>XLOOKUP 関数自体はすべてのGoogleスプレッドシートで利用できる。</li>
+<li>スプレッドシート右上の Gemini サイドパネルは Business Standard 以上（管理者設定で有効）で利用可。使えない環境では、Gemini アプリ（gemini.google.com）にシート構成を文章で伝えて数式を作らせる方法で同じ実践ができる。</li>
+</ul>
+<h2>機能が表示されないとき</h2>
+<p>Gemini のサイドパネルが使えない場合は、組織で許可された Gemini アプリに架空の列構成を渡すか、解説の式を手入力して検算します。</p>
+<h2>青葉商事の例</h2>
+<p>商品マスタに P01・ノート・250、P02・ファイル・400、P03・封筒・80、P04・ラベル・120、P05・ペン・150 を入れます。注文一覧の P02 は400円、P99は「未登録」になることを確かめます。</p>
+<details>
+<summary>公式ヘルプと発表</summary>
+<p>2026年12月18日確認</p>
+<ul>
+<li><a href="https://support.google.com/docs/answer/12405947?hl=ja">XLOOKUP 関数（Google ドキュメント エディタ ヘルプ）</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>

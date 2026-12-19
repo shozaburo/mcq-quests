@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geminiアプリからノートブックを呼び出す</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=G7">学習画面に戻る</a>
+<a href="G7_演習_v1.html">演習を読む</a>
+<a href="G7_解説_v1.docx">解説DOCX</a>
+<a href="G7_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>Geminiアプリからノートブックを呼び出す</h1>
+<p>学習目標は「Gemini アプリでのチャット中から自分のノートブックを呼び出し、資料をもとに作業を続けられる」です。Google Workspace Business Standard を前提に、青葉商事の架空の題材で練習します。</p>
+<h2>Gemini アプリと Gemini Notebook がつながる</h2>
+<ul>
+<li>以前は「資料の整理は Gemini Notebook」「普段のチャットや文章作成は Gemini アプリ」と別々に開いて行き来する必要があった。</li>
+<li><strong>Gemini アプリと Gemini Notebook の連携・同期機能</strong> を使うと、Gemini Notebook で作ったノートブックが <strong>Gemini アプリ（ウェブ <code>gemini.google.com</code>・モバイルアプリ）のナビゲーションに自動で表示</strong> され、どちらからでも同じノートブックを閲覧・編集・チャットできる。</li>
+<li>名前変更・ソース追加・カスタム指示の更新も、片方で直せばもう片方へ <strong>自動で同期</strong> される（反映に少し時間がかかる場合は再読み込みする）。</li>
+</ul>
+<h2>必ず知っておくべき「共有」に関する2つのルール</h2>
+<p>連携機能には、セキュリティとプライバシーを守るための重要な仕様がある（2026年12月19日 公式ヘルプ確認）：</p>
+<ol>
+<li>
+<p><strong>共有したノートブックは Gemini アプリに表示されない</strong>：Gemini Notebook で他者と共有しているノートブックは、自分がオーナーであっても Gemini アプリ側には表示されない（引き続き Gemini Notebook 側で利用する）。</p>
+</li>
+<li>
+<p><strong>Gemini チャットをコンテキストに含めたノートブックは共有不可</strong>：Gemini アプリでの会話履歴をノートブックの文脈として取り込む設定（オプトイン）を使うと、そのノートブックは<strong>非公開扱いとなり共有できなくなる</strong>。
+- つまり、<strong>「自分専用の作業・思考を深めるノートブック」＝Gemini アプリ連携向き</strong>、<strong>「チームで共有するノートブック」＝Gemini Notebook 側で運用</strong>、と使い分けるのがコツである。</p>
+</li>
+</ol>
+<p>Gemini アプリの回答にはウェブ検索などのツールが使われる場合があります。資料だけで確認したいときは Gemini Notebook 側で引用を照合します。</p>
+<h2>実演例（架空：青葉商事）</h2>
+<ol>
+<li>
+<p>Gemini Notebook で自分専用の非公開ノートブック <code>青葉商事_提案書ドラフト</code> を作り、商品概要メモを1件入れる。</p>
+</li>
+<li>
+<p><code>gemini.google.com</code>（Gemini アプリ）を開き、サイドバーのノートブック一覧から <code>青葉商事_提案書ドラフト</code> を開く。</p>
+</li>
+<li>
+<p>「このノートブックの資料をもとに、初回訪問時に使う提案文の下書きを300字で作ってください」と依頼し、資料を踏まえた文章が出ることを確認する。</p>
+</li>
+<li>
+<p>（※環境により Gemini アプリ側にノートブックが未表示の場合は、Gemini Notebook のチャット画面で同じ依頼を行い、仕様と使い分けを確認する。）</p>
+</li>
+</ol>
+
+<details>
+<summary>利用条件と注意</summary>
+
+<h2>提供条件と出典（2026年12月19日確認）</h2>
+<ul>
+<li>ウェブ版（<code>gemini.google.com</code>）およびモバイルアプリで順次展開中。欧州経済領域（EEA）では手動接続が必要、多くの地域では自動接続の設計です。組織の設定や履歴の設定によって一部機能に制限が出ます。設定変更や共有操作は演習に含めません。未表示環境では Gemini Notebook 画面で代替演習を行い、クイズで仕様を確認する。</li>
+</ul>
+<h2>公式ヘルプと発表</h2>
+<p>2026年12月19日確認</p>
+<ul>
+<li><a href="https://support.google.com/gemininotebook/answer/17003757?hl=en">Gemini Notebook ヘルプ「Notebooks in Gemini Apps」</a></li>
+<li><a href="https://support.google.com/gemini/answer/16972047?hl=en">Gemini アプリ ヘルプ「Organize your projects with notebooks in Gemini Apps」</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>
