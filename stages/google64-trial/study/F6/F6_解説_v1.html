@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../../assets/trial-session.js"></script>
+<title>スライドの構成から仕上げまでGeminiと作る</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=F6">学習画面に戻る</a>
+<a href="F6_演習_v1.html">演習を読む</a>
+<a href="F6_解説_v1.docx">解説DOCX</a>
+<a href="F6_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>スライドの構成から仕上げまでGeminiと作る</h1>
+<p>学習目標は「構成案・デザイン・話す原稿までそろえられる」です。Google Workspace Business Standard を前提に、青葉商事の架空の題材で練習します。</p>
+<h2>伝わるスライドは「構成→デザイン→話す原稿」の3段階で整える</h2>
+<ul>
+<li>いきなり1枚目から飾り始めると、話の筋がぶれて作り直しが増える。AIと一緒に進める場合も、①全体の構成案（ストーリー）、②1枚ごとの見栄え・余白・図解、③発表用のスピーカーノート（台本）、の順で仕上げるのが最短。</li>
+<li>資料の最後にアンケートや関連ページへ誘導したい場合は、URLリンク（テキストリンクやボタン図形）を添えて「見た人が次に動く設計」まで仕上げておく。</li>
+</ul>
+<h2>Gemini in Google スライドの提供条件と日本語での実践法（2026年12月19日確認）</h2>
+<ul>
+<li>公式ヘルプ（Gemini in Google スライドでスライドを生成、編集する）では、サイドパネル「Gemini に相談」からドライブ内ファイル（<code>@ファイル名</code>）を参照して複数スライドを生成・一括編集できるが、<strong>この生成・編集機能自体は現在パソコン版・英語のみ提供</strong>と明記されている。</li>
+<li>そのため、日本語の資料づくりでは次の2段構えで進めるのが実務的：<ol>
+<li><strong>構成案とスピーカーノート</strong>：Geminiアプリ（またはサイドパネルが日本語対応している項目）に「対象者・目的・枚数（例：5枚）・ドライブ資料の要点」を渡し、<strong>1枚ごとのタイトル・箇条書き3点・スピーカーノート案</strong>を日本語で作らせる。</li>
+<li><strong>スライド化とデザイン仕上げ</strong>：Google スライドに展開し、1スライド1メッセージ・文字サイズ統一・余白確保・図表や画像（F1〜F3）の配置・次アクション用URLリンクを整える（英語UIで試せる環境ではサイドパネルのスライド生成・一括編集も併用可）。</li>
+</ol>
+</li>
+</ul>
+<h2>実演例（架空：青葉商事）</h2>
+<ul>
+<li>題材：「青葉商事 社内AI活用ルール説明会（全5枚）」。<ol>
+<li>表紙（タイトル・日付・担当）</li>
+<li>今日のゴール（3つの結論）</li>
+<li>よくある失敗と対策（表または2列比較）</li>
+<li>明日から試す3ステップ（手順図）</li>
+<li>まとめと質問フォームへのURLリンク</li>
+</ol>
+</li>
+<li>各スライドの下部「スピーカーノート」に、1枚あたり約40〜60秒で話せる口語台本を配置し、読み上げて長さを確認する。</li>
+</ul>
+
+<details>
+<summary>利用条件と注意</summary>
+
+<h2>提供条件と出典（2026年12月19日確認）</h2>
+<ul>
+<li>Google Workspace Business Standard が対象（組織の管理者設定でスマート機能・Geminiが有効であること）。</li>
+</ul>
+<h2>公式ヘルプと発表</h2>
+<p>2026年12月19日確認</p>
+<ul>
+<li><a href="https://support.google.com/docs/answer/16961475?hl=ja">Google ドキュメント エディタ ヘルプ「Gemini in Google スライドでスライドを生成、編集する」</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../../assets/trial-session.js"></script>
+<title>Gemini Notebookでスライド・図解・漫画を作る</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=F7">学習画面に戻る</a>
+<a href="F7_演習_v1.html">演習を読む</a>
+<a href="F7_解説_v1.docx">解説DOCX</a>
+<a href="F7_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>Gemini Notebookでスライド・図解・漫画を作る</h1>
+<p>学習目標は「資料の山から説明用のスライド・インフォグラフィック・漫画を作れる」です。Google Workspace Business Standard を前提に、青葉商事の架空の題材で練習します。</p>
+<h2>資料の山を「3つの見せる形」へ一気に変える</h2>
+<ul>
+<li>長いマニュアル・議事録・提案メモを読み込ませても、読む側が全員全文を読んでくれるとは限らない。</li>
+<li><strong>Gemini Notebook</strong> の <strong>スタジオ（Studio）パネル</strong> を使うと、入れたソース（資料）だけをもとに、目的に合わせて次の3つのビジュアル資料を作れる：<ol>
+<li><strong>スライド（スライドデッキ）</strong>：会議・勉強会・提案の骨格を一気に可視化する。PDF や PowerPoint（<code>.pptx</code>）で書き出して、Google スライドで微調整することも可能。</li>
+<li><strong>インフォグラフィック（図解）</strong>：全体像・手順・比較を1枚で俯瞰できる図にまとめる。</li>
+<li><strong>コミック（漫画）</strong>：2026年12月8日発表の新機能（Nano Banana 3 搭載）。手順や考え方をストーリー仕立ての漫画にして、初心者にも楽しく伝えられる。</li>
+</ol>
+</li>
+</ul>
+<h2>生成前に「方向性」を固めるのが品質の分かれ目</h2>
+<ul>
+<li>ボタンをそのまま押すだけでも生成できるが、狙い通りに仕上げるには <strong>生成前にチャットで「対象者・結論・章立て・要点・トーン・長さ」を固め、その指示をカスタマイズ欄へ貼ってから生成する</strong> のが効果的。</li>
+<li>コミック（漫画）では、スタイル・言語・形式・長さを選べ、生成後も <strong>「修正（Revise）」</strong> から手直しできる。</li>
+</ul>
+<h2>実演例（架空：青葉商事）</h2>
+<ol>
+<li>
+<p>青葉商事の「新入社員向け・社内ツール活用メモ（テキストまたはPDF）」を Gemini Notebook にソースとして入れる。</p>
+</li>
+<li>
+<p>チャットで「新入社員向けに、最初の1週間で覚える3ステップをやさしいトーンで整理して」と方向性を固める。</p>
+</li>
+<li>
+<p>スタジオパネルで、①会議説明用の <strong>スライド</strong>、②掲示・配布用の <strong>インフォグラフィック</strong>、③楽しく読む導入用の <strong>コミック（漫画）</strong> を用途別に選び、カスタマイズ指示を入れて生成する。</p>
+</li>
+<li>
+<p>生成後、ソースにない数字や誤字・不自然な文字崩れがないか目視で確認し、必要なら修正または <code>.pptx</code> 書き出し後に Google スライドで手直しする。</p>
+</li>
+</ol>
+
+<details>
+<summary>利用条件と注意</summary>
+
+<h2>提供条件と出典（2026年12月19日確認）</h2>
+<ul>
+<li>Gemini Notebook は Google Workspace Business Standard で利用可能。スタジオのコミック機能は2026年12月8日発表（ウェブ・Android・iOS で提供案内。表示はアカウントや設定により異なる場合がある）。画面にコミックが未表示の環境では、スライドとインフォグラフィックで実践し、漫画の構成案をチャットで作る代替演習を行う。</li>
+</ul>
+<h2>公式ヘルプと発表</h2>
+<p>2026年12月19日確認</p>
+<ul>
+<li><a href="https://blog.google/innovation-and-ai/products/gemini-notebook/comic/">Google 公式ブログ「Turn notes into comics with Gemini Notebook」（2026-12-08）</a></li>
+<li><a href="https://support.google.com/gemininotebook/">Gemini Notebook ヘルプ</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../../assets/trial-session.js"></script>
+<title>Google Vidsで説明動画を作る</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=F5">学習画面に戻る</a>
+<a href="F5_演習_v1.html">演習を読む</a>
+<a href="F5_解説_v1.docx">解説DOCX</a>
+<a href="F5_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>Google Vidsで説明動画を作る</h1>
+<p>学習目標は「社内向けの説明動画を短時間で作れる」です。Google Workspace Business Standard を前提に、青葉商事の架空の題材で練習します。</p>
+<h2>なぜ社内説明に Google Vids が向いているのか</h2>
+<ul>
+<li>新人研修・手順共有・方針説明など「毎回同じ説明を繰り返す業務」は、2〜3分の説明動画にしておくと何度でも見返せる資産になる。</li>
+<li><strong>Google Vids</strong> は、Google ドキュメントやスライドと同じ感覚でブラウザ上で動画を編集・共同編集・共有できる動画作成アプリ。</li>
+<li>ゼロからタイムラインを組む必要がなく、①「動画作成サポート」でプロンプトやドライブ内ファイルから構成案（ストーリーボード）を自動生成する、②既存の <strong>Google スライドをそのまま取り込んで AI ナレーション付き動画へ変換する</strong>、の2通りの近道がある。</li>
+</ul>
+<h2>失敗しない作成ステップ（架空：青葉商事）</h2>
+<ol>
+<li>
+<p><strong>目的と長さを決める</strong>：「青葉商事の新人向け・社内ツールの基本ルール案内（約90秒・4シーン）」。</p>
+</li>
+<li>
+<p><strong>下書きを作る</strong>：「動画作成サポート」で社内案内ドキュメントを指定してシーン構成を作るか、既存のGoogleスライドを取り込む。</p>
+</li>
+<li>
+<p><strong>台本と読み上げを直す</strong>：AIが作った台本の漢字の読み間違い・専門用語・言い回しを人が直し、AIナレーション（または自分の声の録音）を当てて再生チェックする。</p>
+</li>
+<li>
+<p><strong>共有権限を整えて配る</strong>：Google ドライブと同じ仕組みで社内限定に共有し、必要に応じて MP4 で書き出す。</p>
+</li>
+</ol>
+
+<details>
+<summary>利用条件と注意</summary>
+
+<h2>Business Standard で使える主な機能と月間上限（2026年12月19日確認）</h2>
+<ul>
+<li><strong>無制限</strong>：動画作成サポート、AIナレーション、背景削除、スライドから Google Vids 動画への変換（AIナレーション付き）</li>
+<li><strong>月間上限あり</strong>：AI動画クリップ（月500秒）、AIアバター（月25個）、スライドから動画変換・AIアバター付き（月10回）、画像生成と編集（月30回、Workspace全体合算）</li>
+<li>※仕事用アカウントでは、組織の管理者が Google Vids や生成AI機能へのアクセスを管理している。</li>
+</ul>
+<h2>代替演習（管理者制限などで AI 機能がオフの場合）</h2>
+<ul>
+<li>組織設定で Vids の生成AI機能が無効の場合は、Google Vids の基本編集機能（テンプレート＋手動テキスト＋録音）または Google スライドの画面録画で90秒の説明動画構成を作る。</li>
+</ul>
+<p>生成機能ごとに対応言語が異なります。日本語の台本で音声が選べないときは、自分の声で練習用の音声を録音します。</p>
+<h2>公式ヘルプと発表</h2>
+<p>2026年12月19日確認</p>
+<ul>
+<li><a href="https://support.google.com/docs/answer/15609411?hl=ja">Google ドキュメント エディタ ヘルプ「Google Vids での Gemini 機能の提供状況について」</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>
