@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sheets canvasで表からミニアプリを作る（演習）</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=E6">学習画面に戻る</a>
+<a href="E6_解説_v1.html">解説を読む</a>
+</nav>
+<h1>Sheets canvasで表からミニアプリを作る（演習）</h1>
+<p>青葉商事は架空の会社です。練習には架空データか個人情報・機密情報を除いたコピーを使います。</p>
+<h2>練習用の見本</h2>
+<p>案件名・担当・ステータス・金額・期限を用意します。例は「見積作成／担当A／進行中／1200／2026-12-22」「資料整理／担当B／完了／800／2026-12-24」「日程調整／担当A／未着手／500／2026-12-25」です。</p>
+<h2>【基本】案件一覧からかんばんボードを作る</h2>
+<ul>
+<li>架空の「青葉商事 案件管理表」（案件名・担当者・ステータス［未着手／進行中／完了］・金額・期限の10件）を用意する。</li>
+<li>［挿入］＞［キャンバスを作成］から「ステータス別のかんばんボードにして、担当者で絞り込めるようにして」と日本語で指示する（未反映・対象外環境ではGeminiアプリCanvasまたはフィルタ＋グラフで代替）。</li>
+<li>提出するスクショ：生成されたかんばんボード（または代替ダッシュボード）の画面。</li>
+</ul>
+<p><strong>確認ポイント</strong>　元の表の件数とカード総数が一致し、担当者で絞り込めます。</p>
+<h2>【応用】追加プロンプトで見た目を改善し、同期を確かめる</h2>
+<ul>
+<li>「上部にステータス別の件数と金額合計カードを追加して」と追加指示して更新する。</li>
+<li>キャンバス上で1件のステータスを変更し、元のスプレッドシートの値も変わったことを確認する（代替演習ではグラフ連動を確認）。</li>
+<li>提出するスクショ：更新後の画面と、元シートが更新された画面。</li>
+</ul>
+<p><strong>確認ポイント</strong>　追加前後の違いと、1件の変更がテスト用の元表または代替グラフへ反映されたことを確認します。</p>
+<h2>【実務】自分の業務の表（架空・匿名化）でミニアプリを試作する</h2>
+<ul>
+<li>在庫表・タスク表・イベント進行表などのコピー（社外秘・個人情報は除く）から、チームが確認しやすいダッシュボードを1つ試作する（自分の練習用として作成し、公開しない）。</li>
+<li>提出するスクショ：試作した画面（機密情報はマスク）。</li>
+</ul>
+<p><strong>確認ポイント</strong>　公開操作をせず、絞り込みと追加の改善を自分の画面で確認します。</p>
+<h2>機能が表示されないとき</h2>
+<p>Sheets canvas が表示されない場合は、組織で許可された Gemini アプリの Canvas を使うか、スプレッドシートでフィルタ表示とピボットテーブル、グラフを組み合わせます。担当者で絞り込み、件数または金額を改善前後で照合します。</p>
+<h2>125%の実践</h2>
+<p>業務で使える表（タスク・在庫・案件などの匿名化・テスト版）から Sheets canvas（対象外・未反映環境は代替手段）でミニアプリまたはダッシュボードを作り、追加指示で1回以上改善する（共有範囲は安全に設定）。</p>
+<p>代替演習でも、操作結果と確認内容の画面を提出できます。</p>
+<p>完成したミニアプリ／ダッシュボード画面のスクリーンショット（実名・社外秘は隠す）。</p>
+<h2>スクリーンショット提出</h2>
+<p>確認ポイントが読める画面を用意します。個人情報と機密情報は隠します。試作では報告受付を停止しています。</p>
+</main>
+</body>
+</html>

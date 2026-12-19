@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QUERYとピボットテーブルで集計する</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=E4">学習画面に戻る</a>
+<a href="E4_演習_v1.html">演習を読む</a>
+<a href="E4_解説_v1.docx">解説DOCX</a>
+<a href="E4_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>QUERYとピボットテーブルで集計する</h1>
+<p>学習目標は「条件で絞った集計表やダッシュボードを作れる」です。Google Workspace Business Standard を前提に、架空のデータで練習します。</p>
+<h2>QUERY関数とピボットテーブルの使い分け</h2>
+<ul>
+<li>どちらも「元の明細データ（1行1データ）を壊さずに、別の場所で集計・抽出する」ための強力な道具。</li>
+<li><strong>ピボットテーブル</strong>：マウス操作だけで「部署別×月別の売上合計」「担当者別の件数」などのクロス集計表を数秒で作れる。項目を入れ替えながら数字を眺める（探索する）のに最適。</li>
+<li><strong>QUERY関数</strong>：<code>=QUERY(データ範囲, "select ... where ... group by ...", 1)</code> の1つの式で、「特定条件で抽出＋集計＋並べ替え」を自動更新する表を作れる。毎月の定型レポートやダッシュボードの土台に最適。</li>
+</ul>
+<h2>ピボットテーブルの基本ステップ</h2>
+<ol>
+<li>
+<p>明細表のセルを1つ選び、メニューの［挿入］＞［ピボットテーブル］＞［新しいシート］をクリックする。</p>
+</li>
+<li>
+<p>右側のピボットテーブルエディタで、<strong>行</strong>（例：部署）、<strong>列</strong>（例：月）、<strong>値</strong>（例：売上のSUM）、<strong>フィルタ</strong>（例：ステータス＝完了）を設定する。</p>
+</li>
+<li>
+<p>元の明細データに新しい行が追加されたら、範囲を広げる（または行番号を省略して <code>A:F</code> のように指定しておく）ことで最新状態が反映される。</p>
+</li>
+</ol>
+<h2>QUERY関数の基本とGeminiに書かせるコツ</h2>
+<ul>
+<li>QUERY関数の第2引数（クエリ文）は英語のSQL風で書き間違いやすいため、<strong>構文は暗記せずGeminiに書かせる</strong>。</li>
+<li>例：<code>=QUERY('売上明細'!A1:F, "select B, sum(E) where D = '完了' group by B order by sum(E) desc label B '部署', sum(E) '売上合計'", 1)</code></li>
+<li>Geminiへの指示の例：「『売上明細』シートのA1:F（A=日付、B=部署、C=担当、D=ステータス、E=金額）から、ステータスが『完了』の行だけを対象に、部署別の金額合計を大きい順に出すGoogleスプレッドシートのQUERY関数を書いて。」</li>
+<li>落とし穴：QUERY関数では列名を <code>A</code> <code>B</code> と大文字で書き、文字条件はシングルクォート <code>'完了'</code> で囲む。日付の比較には <code>date '2026-12-01'</code> の形を使う。金額列は数値型に揃える。</li>
+</ul>
+<h2>集計表からミニダッシュボードを作る</h2>
+<ul>
+<li>集計専用タブに「全体サマリー（ピボットテーブルまたはQUERY）」と「グラフ（棒グラフ・折れ線グラフ）」を並べておけば、元データを更新するだけで最新の状況が一目でわかるダッシュボードになる。</li>
+<li>検算の鉄則：ピボットテーブルの総合計と、元データ側の同じ対象行の合計（全件は <code>SUM</code>、完了行のみなら <code>SUMIF</code>） が一致するかを必ず1回確かめる（フィルタの掛け忘れ・範囲漏れを防ぐ）。</li>
+</ul>
+<h2>Business Standard で使うとき</h2>
+<ul>
+<li>QUERY関数・ピボットテーブル・グラフはすべてのGoogleスプレッドシートで利用できる。</li>
+<li>Gemini in Sheets（サイドパネル）が有効な環境では、QUERY式のたたき台やピボットテーブルの設定案を日本語で頼める。使えない環境でも、GeminiアプリにQUERY式を作らせる方法で同様に実践できる。</li>
+</ul>
+<h2>機能が表示されないとき</h2>
+<p>Gemini のサイドパネルが使えない場合は、解説の式を使うか、組織で許可された Gemini アプリに架空の列構成を渡します。</p>
+<h2>青葉商事の例</h2>
+<p>営業・12月・完了・1200、営業・12月・未着手・300、総務・12月・完了・800、総務・1月・完了・500。全件合計は2800、完了のみは2500です。</p>
+<details>
+<summary>公式ヘルプと発表</summary>
+<p>2026年12月18日確認</p>
+<ul>
+<li><a href="https://support.google.com/docs/answer/3093343?hl=ja">QUERY 関数（Google ドキュメント エディタ ヘルプ）</a></li>
+<li><a href="https://support.google.com/docs/answer/1272900?co=GENIE.Platform%3DDesktop&amp;hl=ja">ピボット テーブルを作成、使用する（パソコン - Google ドキュメント エディタ ヘルプ）</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>

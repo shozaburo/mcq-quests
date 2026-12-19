@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Google編 マンダラチャートクエスト | みんなのAI実践塾</title>
@@ -159,7 +160,9 @@
     opacity:0;transition:opacity .25s;pointer-events:none;z-index:99;}
   .toast.on{opacity:1;}
 </style>
-<script async src='https://www.googletagmanager.com/gtag/js?id=G-DFXTNZ25D8'></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DFXTNZ25D8');</script><script src=/_cv/cv.js data-ga=G-DFXTNZ25D8 defer></script></head>
+<link rel="canonical" href="https://re-gi.jp/mcq-site/stages/google64/index.html">
+<script async src='https://www.googletagmanager.com/gtag/js?id=G-DFXTNZ25D8'></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DFXTNZ25D8');</script><script src=/_cv/cv.js data-ga=G-DFXTNZ25D8 defer></script>
+</head>
 <body>
 <div class="wrap">
   <header>
@@ -216,7 +219,7 @@
     <label style="font-size:.78rem;color:var(--muted)">だれに（ニックネーム or メンバーID）</label>
     <input type="text" id="thTo" placeholder="例：たろう">
     <label style="font-size:.78rem;color:var(--muted)">メッセージ</label>
-    <textarea id="thMsg" rows="2" placeholder="例：G3のNotebookLM設定、教えてくれてありがとう！"></textarea>
+    <textarea id="thMsg" rows="2" placeholder="例：G3の引用の確かめ方を教えてくれてありがとう！"></textarea>
     <button class="pbtn" id="thSend">🍙 サンクスを送る</button>
   </div>
 
@@ -253,7 +256,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="../../assets/bgm.js?v=10"></script>
+<script src="assets/bgm.js?v=10-20261220"></script>
 <script>
 /* 初回はワールド導入（麗夏の解説→教官挨拶）へ */
 (function(){
@@ -264,41 +267,29 @@
   }
 })();
 </script>
-<script src="data/config.js?v=6"></script>
-<script src="../../assets/devtools.js?v=1"></script>
-<script src="data/characters.js?v=10"></script>
-<script src="data/areas.js?v=9"></script>
+<script src="data/config.js?v=6-20261220"></script>
+<script src="assets/devtools.js?v=1-20261220"></script>
+<script src="data/characters.js?v=17-20261220"></script>
+<script src="data/areas.js?v=17-20261220"></script>
 <script src="data/progress.js"></script>
-<script src="data/urls.js?v=48"></script>
+<script src="data/urls.js?v=52-20261220"></script>
 <script src="data/quests/A.js"></script>
-<script src="data/quests/B.js?v=T0029b"></script>
-<script src="data/quests/C.js?v=20260827"></script>
+<script src="data/quests/B.js?v=T0029b-20261220"></script>
+<script src="data/quests/C.js?v=20260827-20261220"></script>
 <script src="data/quests/D.js"></script>
 <script src="data/quests/E.js"></script>
 <script src="data/quests/F.js"></script>
 <script src="data/quests/G.js"></script>
 <script src="data/quests/H.js"></script>
-<!-- Preserve existing B1-B8 media URLs while applying the B-area quest revision. -->
-<script>
-(function(){
-  var media=window.MCQ_B_MEDIA_URLS_T0029b={};
-  for(var n=1;n<=8;n++){
-    var id='B'+n;
-    if(window.MCQ_URLS[id]) media[id]=window.MCQ_URLS[id];
-  }
-})();
-</script>
-<script src="data/b-area-20261118.js?v=T0029b"></script>
-<script>
-(function(){
-  var media=window.MCQ_B_MEDIA_URLS_T0029b;
-  for(var n=1;n<=8;n++){
-    var id='B'+n;
-    if(media[id]) window.MCQ_URLS[id]=media[id];
-  }
-  delete window.MCQ_B_MEDIA_URLS_T0029b;
-})();
-</script>
+<script src="data/lessons-areaA.js?v=2-20261220"></script>
+<script src="data/lessons-areaB.js?v=2-20261220"></script>
+<script src="data/lessons-areaC.js?v=2-20261220"></script>
+<script src="data/lessons-areaD.js?v=2-20261220"></script>
+<script src="data/lessons-areaE.js?v=2-20261220"></script>
+<script src="data/lessons-areaF.js?v=2-20261220"></script>
+<script src="data/lessons-areaG.js?v=2-20261220"></script>
+<script src="data/lessons-areaH.js?v=2-20261220"></script>
+<script src="data/lessons.js?v=10-20261220"></script>
 <script>
 (function(){
   function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}

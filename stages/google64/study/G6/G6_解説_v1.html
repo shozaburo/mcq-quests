@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マインドマップ・学習ガイド・クイズを作る</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=G6">学習画面に戻る</a>
+<a href="G6_演習_v1.html">演習を読む</a>
+<a href="G6_解説_v1.docx">解説DOCX</a>
+<a href="G6_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>マインドマップ・学習ガイド・クイズを作る</h1>
+<p>学習目標は「資料の全体像をマインドマップでつかみ、学習ガイドや確認クイズまでまとめて作れる」です。Google Workspace Business Standard を前提に、青葉商事の架空の題材で練習します。</p>
+<h2>「全体像→要点整理→定着テスト」を1つのノートブックで完結</h2>
+<ul>
+<li>資料を読んだだけで終わると、数日後にはほとんど忘れてしまう。理解を定着させるには、①全体像をつかむ、②要点を整理する、③問題で確かめる、の3段階が効く。
+<strong>Gemini Notebook</strong> には、この3段階を一気に作る機能がそろっている：</li>
+</ul>
+<ol>
+<li>
+<p><strong>マインドマップ</strong>：チャットの［マインドマップ］チップから生成でき、資料の主要テーマと関連トピックを分岐図で可視化できる。枝を開閉して眺めたり、<strong>気になるノードをクリックしてそのままチャットで深掘り質問</strong> したりできる。</p>
+</li>
+<li>
+<p><strong>学習ガイド・ブリーフィング資料（レポート）</strong>：Studio パネルから、要約・重要用語集・FAQ などを構造化された文書として出力できる。</p>
+</li>
+<li>
+<p><strong>クイズ・フラッシュカード</strong>：同じく Studio パネルから理解度テストや暗記カードを生成し、自分や新人スタッフの定着確認に使える。</p>
+</li>
+</ol>
+<h2>実務での活かし方（新人研修・資格勉強・社内勉強会）</h2>
+<ul>
+<li>新人研修マニュアルを入れて、まず <strong>マインドマップ</strong> で全体像を見せ、次に <strong>学習ガイド</strong> を配り、最後に <strong>クイズ</strong> で理解度を確かめると、研修準備の時間を大きく短縮できる。</li>
+<li>なお、マインドマップ機能は現在モバイルアプリ非対応のため、パソコンのブラウザから操作する。</li>
+</ul>
+<h2>実演例（架空：青葉商事）</h2>
+<ol>
+<li>
+<p>青葉商事の「架空・接客マナーとクレーム初期対応マニュアル（約800字）」をソースに入れる。</p>
+</li>
+<li>
+<p>チャットの［マインドマップ］を押して全体像を出し、「初期対応の3ステップ」のノードをクリックして詳しい手順をチャットで確認する。</p>
+</li>
+<li>
+<p>Studio パネルから <strong>学習ガイド（レポート）</strong> と <strong>クイズ</strong> を生成し、出力された問題の正解・解説がソースと合っているか確かめる。</p>
+</li>
+</ol>
+
+<details>
+<summary>利用条件と注意</summary>
+
+<h2>提供条件と出典（2026年12月19日確認）</h2>
+<ul>
+<li>Business Standard ではマインドマップ・レポート・フラッシュカード・クイズ各 100回／日。マインドマップは PC ブラウザ対応（モバイルアプリは現在非対応）。</li>
+</ul>
+<h2>公式ヘルプと発表</h2>
+<p>2026年12月19日確認</p>
+<ul>
+<li><a href="https://support.google.com/gemininotebook/answer/16212283?hl=en">Gemini Notebook ヘルプ「Gemini Notebook でマインドマップを使用する」</a></li>
+<li><a href="https://support.google.com/gemininotebook/answer/16337734?hl=en">Gemini Notebook ヘルプ「職場または学校の Google アカウントで Gemini Notebook を使用する」</a></li>
+<li><a href="https://support.google.com/gemininotebook/answer/16206563?hl=en">レポートやクイズを作る</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>

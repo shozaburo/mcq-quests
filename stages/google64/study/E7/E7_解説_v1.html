@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini Notebookで表の数字を計算させる</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=E7">学習画面に戻る</a>
+<a href="E7_演習_v1.html">演習を読む</a>
+<a href="E7_解説_v1.docx">解説DOCX</a>
+<a href="E7_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>Gemini Notebookで表の数字を計算させる</h1>
+<p>学習目標は「売上表などから合計・平均・傾向を出させ、確かめられる」です。Google Workspace Business Standard を前提に、架空のデータで練習します。</p>
+<h2>なぜ「文章を読むAI」ではなく「コード実行」で計算させるのか</h2>
+<ul>
+<li>従来の生成AIは文章の続きを予測して答える仕組みのため、数十行〜数百行の売上表の合計や平均をそのまま暗算させると、桁ずれや足し算ミスが起きやすかった。</li>
+<li><strong>Gemini Notebook</strong> では、ソースを根拠に答える強みに加え、対応する環境ではコード実行も使い、 <strong>プログラムを書いて計算・集計し、表やグラフを作る</strong> ことができる。公式ヘルプではコード実行を含む拡張機能を試験段階と案内している。</li>
+<li>これにより、会議メモ（PDF・ドキュメント）と売上表（スプレッドシート・CSV）を同じノートブックに入れて、「商品別の売上合計と平均を出し、議事録の施策とあわせて傾向を整理して」といった横断分析ができる。</li>
+</ul>
+<h2>基本の進め方（準備 → 計算指示 → 検算）</h2>
+<ol>
+<li>
+<p><strong>きれいな表をソースに入れる</strong>：1行目が見出し・1行1データに整えた表（スプレッドシートやCSV）と、関連するメモを Gemini Notebook に追加する。</p>
+</li>
+<li>
+<p><strong>計算の条件を具体的に伝える</strong>：「『売上明細』のソースだけを使って、商品カテゴリ別の売上合計・明細1行当たりの平均金額・明細件数を出して。計算に使った前提と除外した行があれば明記して。」</p>
+</li>
+<li>
+<p><strong>必ず検算する（最重要）</strong>：コード実行やきれいなグラフが出てくると一見もっともらしく見えるが、<strong>列の取り違え・空欄や合計行の二重計上・対象期間の誤解</strong> が起きることはある。
+   - 必ず元表（スプレッドシート）側で <strong>総合計・件数・代表的な1カテゴリの合計</strong> の2〜3点を <code>SUM</code> / <code>COUNT</code> で確かめて突き合わせる。</p>
+</li>
+</ol>
+<h2>よくある失敗と防ぎ方</h2>
+<ul>
+<li><strong>表の中に「小計行」「合計行」が混ざっている</strong>：AIが合計行まで二重に足してしまう。元データからは小計・合計行を除いておく。</li>
+<li><strong>複数ソースの似た表を取り違える</strong>：ノートブック内のチェックボックスで、計算に使うソースを明示的に選ぶ。</li>
+<li><strong>出典と計算根拠を確認せずに報告資料へ貼る</strong>：引用（ソース箇所）と計算結果の両方を確かめてから使う。</li>
+</ul>
+<h2>Business Standard で使うとき（提供条件と代替演習）</h2>
+<ul>
+<li>Gemini Notebook は Google Workspace Business Standard でも利用できる（アカウントや組織の管理者設定によって機能の提供状況が異なる）。</li>
+<li>もし自分のアカウントの Gemini Notebook でコード実行・グラフ出力がまだ利用できない場合は、次の代替演習で同じ「AI分析＋人の検算」を実践できる：
+  1. スプレッドシート側で基本集計表を作り、そのシートと会議メモを Gemini Notebook に入れて引用つきで傾向分析させる。
+  2. または、架空のCSV／表データを Gemini アプリ（gemini.google.com）へ渡して集計・グラフを作らせ、スプレッドシートの <code>SUM</code> と突き合わせて検算する。</li>
+</ul>
+<h2>機能が表示されないとき</h2>
+<p>コード実行を選べない場合は、スプレッドシートで先に集計し、集計表とメモの傾向を Gemini Notebook に尋ねます。ノートブックが使えない場合は、許可された Gemini アプリに架空表を渡すか、スプレッドシートだけで同じ検算と根拠メモを作ります。</p>
+<h2>青葉商事の例</h2>
+<p>12月・文具・1200、12月・文具・800、12月・備品・600、1月・備品・1400。4明細の合計は4000、文具の合計は2000です。会議メモの例は「12月の会議で文具の陳列を変更した」です。</p>
+<details>
+<summary>公式ヘルプと発表</summary>
+<p>2026年12月18日確認</p>
+<ul>
+<li><a href="https://support.google.com/gemininotebook/answer/16179559?hl=en">Use chat in Gemini Notebook（Gemini Notebook Help）</a></li>
+<li><a href="https://support.google.com/gemininotebook/answer/16215270?hl=en">Gemini Notebook にソースを追加する</a></li>
+<li><a href="https://support.google.com/gemininotebook/answer/16164461?hl=en">Gemini Notebook の利用条件</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>

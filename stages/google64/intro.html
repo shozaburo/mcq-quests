@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>はじめに | みんなのAI実践塾</title>
@@ -9,13 +10,13 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans",sans-serif;line-height:1.75;overflow:hidden}
-.stage{height:100dvh;max-width:720px;margin:0 auto;display:flex;flex-direction:column;position:relative;
+.stage{overflow-x:clip;height:100dvh;max-width:720px;margin:0 auto;display:flex;flex-direction:column;position:relative;
   background:#1a1426 center top/cover no-repeat;}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,18,.35),rgba(10,8,18,.82) 70%);pointer-events:none}
 .inner{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
 .chip{position:absolute;top:12px;left:14px;background:rgba(255,255,255,.92);color:#7a5a08;font-weight:900;
   font-size:13px;border-radius:999px;padding:5px 16px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.skip{position:absolute;top:12px;right:14px;background:rgba(0,0,0,.5);color:#ddd;border:1px solid rgba(255,255,255,.35);
+.skip{position:absolute;z-index:3;top:12px;right:14px;background:rgba(0,0,0,.5);color:#ddd;border:1px solid rgba(255,255,255,.35);
   border-radius:999px;padding:5px 14px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
 /* 話者 */
 .face{display:flex;align-items:flex-end;gap:10px;margin-bottom:-12px;position:relative;z-index:2;padding-left:4px}
@@ -58,7 +59,8 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script async src='https://www.googletagmanager.com/gtag/js?id=G-DFXTNZ25D8'></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DFXTNZ25D8');</script><script src=/_cv/cv.js data-ga=G-DFXTNZ25D8 defer></script></head>
+<script async src='https://www.googletagmanager.com/gtag/js?id=G-DFXTNZ25D8'></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DFXTNZ25D8');</script><script src=/_cv/cv.js data-ga=G-DFXTNZ25D8 defer></script>
+</head>
 <body>
 <div class="stage" id="bgstage">
   <div class="chip" id="chip">📖 はじめに</div>
@@ -75,15 +77,16 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
   </div>
 </div>
 
-<script src="../../assets/bgm.js?v=10"></script>
-<script src="../../assets/navs.js?v=5"></script>
-<script src="data/intro.js?v=8"></script>
+<script src="assets/bgm.js?v=10-20261220"></script>
+<script src="assets/navs.js?v=5-20261220"></script>
+<script src="data/areas.js?v=17-20261220"></script>
+<script src="data/intro.js?v=10-20261220"></script>
 <script>
 (function(){
   var I = window.MCQ_INTRO || {steps:[]};
   // 案内役＝タイトルで選んだナビ（麗夏 or 池坊サトル）
   var NAV = (window.MCQ_nav ? window.MCQ_nav() : null) || {name:'大塚麗夏', icon:'https://re-gi.jp/icon/reika_tujo.jpg', color:'#e0568a', tachie:'reika.png', point:'reika_point.png', joy:'reika_joy.png'};
-  var REIKA = {name:NAV.name, img:(/^http/.test(NAV.icon)?NAV.icon:"../../"+NAV.icon), color:NAV.color};
+  var REIKA = {name:NAV.name, img:(/^http/.test(NAV.icon)?NAV.icon:NAV.icon), color:NAV.color};
   var stageKey = (location.pathname.match(/\/stages\/([^\/]+)\//)||[])[1] || 'google64';
   var $ = function(id){ return document.getElementById(id); };
 
@@ -122,7 +125,7 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
       else { el.style.display='none'; }
       return;
     }
-    var tachie = ('../../assets/chara/' + (b.pose==='joy' ? NAV.joy
+    var tachie = ('assets/chara/' + (b.pose==='joy' ? NAV.joy
                   : b.pose==='point' ? NAV.point
                   : NAV.tachie));
     var probe = new Image();
@@ -173,10 +176,14 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
     if(window.MCQBgm) MCQBgm.se('fanfare');
   }
   $('dlg').addEventListener('click', next);
-  $('skip').addEventListener('click', function(){ if(window.MCQTrack) MCQTrack('intro_skip', stageKey+':'+(i+1)); finish(); });
+  $('skip').addEventListener('click', function(){
+    if(window.MCQTrack) MCQTrack('intro_skip', stageKey+':'+(i+1));
+    try{ localStorage.setItem('mcq_intro_'+stageKey, '1'); }catch(e){}
+    location.assign('index.html?skipintro=1');
+  });
   show(0);
 })();
 </script>
-<script defer src="/mcq-site/assets/school-footer.js?v=p12-20261012-nav2"></script>
+<script defer src="assets/school-footer.js?v=p12-20261012-nav2-20261220"></script>
 </body>
 </html>
