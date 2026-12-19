@@ -53,7 +53,7 @@
     return FORM + (FORM.indexOf('?') >= 0 ? '&' : '?') + 'usp=pp_url&' + q.join('&');
   }
 
-  /* ── v9: 並行ルート（⚡Spark / 🆓無料）──
+  /* ── v9: 並行ルート（⚡上位プラン / 🆓無料）──
      QUEST.routes = { spark:{t,d,m125,evidence}, free:{t,d,m125,evidence} } がある
      マスだけ有効。選択は MCQTrialStorage（マスごと）＋グローバル既定（mcq_spark_on）。 */
   var ROUTES = (QUEST && QUEST.routes) || null;
@@ -87,7 +87,7 @@
   var slideId   = URLS.slide  || '';                     // スライド（PDF等）
   var notesId   = URLS.notes  || '';                     // その回のGeminiメモ（テキスト解説）
   var docsList  = URLS.docs   || [];                     // 配布資料
-  var checkUrl  = URLS.check  || '';                     // NotebookLMの理解度クイズ
+  var checkUrl  = URLS.check  || '';                     // 資料の理解度クイズ
   var folderUrl = URLS.folder || URLS.archive || '';     // Driveフォルダ（まとめて見る）
   // アーカイブ生録画：新 archives[] を優先。無ければ旧 archive がDriveの動画IDだった場合のみ拾う
   var archiveList = (URLS.archives && URLS.archives.length) ? URLS.archives.slice() : [];
@@ -294,7 +294,7 @@
   var PLAN_BADGE = {
     free:  { t:'🆓 無料でOK',              bg:'#e8f5e9', bd:'#66bb6a', fg:'#2e7d32' },
     pro:   { t:'💎 Google AI Pro',         bg:'#e3f2fd', bd:'#42a5f5', fg:'#1565c0' },
-    ultra: { t:'⚡ Ultra（Gemini Spark）',  bg:'#fff3e0', bd:'#ffa726', fg:'#e65100' },
+    ultra: { t:'⚡ Google AI Ultra',  bg:'#fff3e0', bd:'#ffa726', fg:'#e65100' },
     ws:    { t:'🏢 Workspace Business+',   bg:'#e0f2f1', bd:'#26a69a', fg:'#00695c' }
   };
   if(QUEST.plan && PLAN_BADGE[QUEST.plan]){
@@ -775,7 +775,7 @@
 
   /* ───────── シーン ───────── */
 
-  /* v9: ルート選択チップ（⚡Spark / 🆓無料）。routes を持つマスだけ表示 */
+  /* v9: ルート選択チップ（⚡上位プラン / 🆓無料）。routes を持つマスだけ表示 */
   function routeHtml(){
     if(!ROUTES) return '';
     var cur = currentRoute();
@@ -784,7 +784,7 @@
       return '<div class="rchip" data-r="' + key + '" style="flex:1;min-width:140px;cursor:pointer;border-radius:12px;padding:9px 11px;'
         + 'border:2px solid ' + (on ? (spark ? '#ffa726' : '#66bb6a') : 'rgba(128,128,128,.35)') + ';'
         + 'background:' + (on ? (spark ? '#fff3e0' : '#e8f5e9') : 'rgba(128,128,128,.06)') + ';opacity:' + (on ? '1' : '.8') + '">'
-        + '<b style="font-size:.85rem">' + esc(o.t || (spark ? '⚡ Sparkルート' : '🆓 無料ルート')) + (on ? ' ✔' : '') + '</b>'
+        + '<b style="font-size:.85rem">' + esc(o.t || (spark ? '⚡ 上位プランのルート' : '🆓 無料ルート')) + (on ? ' ✔' : '') + '</b>'
         + '<div style="font-size:.72rem;color:var(--muted);margin-top:2px;line-height:1.5">' + esc(o.d || '') + '</div></div>';
     }
     return '<div style="margin-bottom:10px">'
@@ -841,7 +841,7 @@
       list.forEach(function(c){
         h += '<div style="font-size:.82rem;margin-top:4px;line-height:1.6">'
           + '<span class="pct pct-' + (c.pct>=200?'200':c.pct>=150?'150':c.pct>=125?'125':'100') + '">' + c.pct + '%</span> '
-          + (c.route === 'spark' ? '<span title="Sparkルートで達成">⚡</span> ' : '')
+          + (c.route === 'spark' ? '<span title="上位プランのルートで達成">⚡</span> ' : '')
           + '<b>' + esc(c.nick) + '</b>' + (c.date ? '<small style="color:var(--muted)">（' + esc(c.date) + '）</small>' : '')
           + '<br><span style="color:#5a5245">「' + esc(c.note) + '」</span></div>';
       });
@@ -861,8 +861,8 @@
   //   優先順位：①ステージ内 video/{QID}.mp4 をページ内再生
   //             ②本番サーバー(re-gi.jp)の同mp4（テスト環境用フォールバック）
   //             ③アーカイブ動画へ直リンク（動画に直で行ける）
-  //             ④最後の手段：NotebookLMページ（ラベルで明示）
-  //   ※「動画を押したらNotebookLMが開いて迷う」問題への対策。
+  //             ④最後の手段：資料ページ（ラベルで明示）
+  //   ※「動画を押したら資料ページが開いて迷う」問題への対策。
   //     mp4が再生できる時は外部ボタンを一切出さない。
   var REMOTE_VIDEO_BASE = (function(){
     try{
@@ -980,7 +980,7 @@
         return;
       }
       // mp4がどこにも無い → Google Driveの動画をページ内に埋め込む
-      //（NotebookLMからDL済みの動画。リンク共有=全員閲覧可を確認済み）
+      //（資料ページから取得済みの動画。リンク共有=全員閲覧可を確認済み）
       var driveId = digestId;
       if(driveId){
         var ifr = document.createElement('iframe');
@@ -1589,7 +1589,7 @@
     var MIS = (window.MCQ_MISSIONS || {})[QID];
     var RT = ROUTES ? (ROUTES[currentRoute()] || {}) : null;
     if(RT && (RT.m125 || RT.evidence)) MIS = Object.assign({}, MIS || {}, RT);
-    var routeTag = ROUTES ? (currentRoute() === 'spark' ? '（⚡Spark）' : '（🆓無料）') : '';
+    var routeTag = ROUTES ? (currentRoute() === 'spark' ? '（⚡上位プラン）' : '（🆓無料）') : '';
     levels.push({
       pct:125, cls:'pct-125',
       t:'実践ミッションをやった' + routeTag + (MIS && MIS.social ? ' 🍙' : ''),
@@ -2180,7 +2180,7 @@
     var rec = elapsed + QUIZ_MISS * 600;
     function fmt(s){ return Math.floor(s/60) + ':' + ('0' + (s%60)).slice(-2); }
 
-    // v9: ⚡Sparkルートで達成した記録（街ページの⚡表示・照合用）
+    // v9: ⚡上位プランのルートで達成した記録（街ページの⚡表示・照合用）
     var doneRoute = ROUTES ? currentRoute() : '';
     if(doneRoute === 'spark'){
       try{
@@ -2195,7 +2195,7 @@
       + (doneRoute
         ? '<div style="text-align:center;margin:2px 0"><span style="display:inline-block;border-radius:999px;padding:3px 14px;font-weight:900;font-size:.8rem;'
           + (doneRoute === 'spark'
-            ? 'background:#fff3e0;border:1.5px solid #ffa726;color:#e65100">⚡ Sparkルートで達成！'
+            ? 'background:#fff3e0;border:1.5px solid #ffa726;color:#e65100">⚡ 上位プランのルートで達成！'
             : 'background:#e8f5e9;border:1.5px solid #66bb6a;color:#2e7d32">🆓 無料ルートで達成！')
           + '</span></div>'
         : '')

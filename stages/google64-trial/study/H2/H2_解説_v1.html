@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../../assets/trial-session.js"></script>
+<title>毎朝・毎週の決まった作業を自動にする</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=H2">学習画面に戻る</a>
+<a href="H2_演習_v1.html">演習を読む</a>
+<a href="H2_解説_v1.docx">解説DOCX</a>
+<a href="H2_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>毎朝・毎週の決まった作業を自動にする</h1>
+<p>毎朝の予定まとめや毎週の調べ物を予約し、決まった時間に自動で届けさせられるように、操作と確認の手順を学びます。Google Workspace Business Standard を前提とします。</p>
+<h2>毎回頼む手間をなくす「スケジュール（予約アクション）」</h2>
+<ul>
+<li>毎朝の予定とメールの確認、毎週月曜の業界ニュース収集、毎月の振り返りなど、決まった周期で行う調べ物やまとめ作業は、毎回プロンプトを打ち直す必要がない。</li>
+<li><strong>Gemini アプリのスケジュール（予約アクション）</strong> を使うと、頻度と配信時刻を指定して Gemini に自動実行を予約できる。</li>
+<li>一度に <strong>最大10個</strong> のスケジュールをアクティブにしておけるため、日次・週次・月次の定番ルーティンをまとめて任せられる。</li>
+</ul>
+<h2>実演例（架空：青葉商事）</h2>
+<ol>
+<li>
+<p><code>gemini.google.com</code> を開き、［履歴］がオンになっていることを確認する。</p>
+</li>
+<li>
+<p>チャット欄に「毎週月曜日の朝8時に、中小企業向けのIT・生成AI活用に関する公開ニュースを3件、要点と出典URLつきでまとめてください。架空の青葉商事の朝礼3分メモとして使える形にしてください」と入力して送信する。</p>
+</li>
+<li>
+<p>スケジュール概要が返ることを確認し、サイドバーの［スケジュール設定済み］から内容の確認・編集・一時停止ができることを確かめる。</p>
+</li>
+</ol>
+
+<details>
+<summary>利用条件と注意</summary>
+<h2>知っておきたい仕組みと注意点（2026年12月19日 公式ヘルプ確認）</h2>
+<ol>
+<li>
+<p><strong>利用条件</strong>：個人アカウントのほか、<strong>対象の仕事用 Google Workspace エディションのアカウント</strong> でも利用できる（段階的に展開中）。また、<strong>［履歴］がオン</strong> になっている必要がある。</p>
+</li>
+<li>
+<p><strong>配信1時間前から準備</strong>：Gemini は指定時刻どおりに届けるため、配信時間の <strong>1時間前から</strong> バックグラウンドでコンテンツを作成する。したがって、株価のように秒単位で変動する速報よりも、<strong>「1日の予定・メールのまとめ」「週次の業界トピック整理」「振り返り」</strong> に向いている。</p>
+</li>
+<li>
+<p><strong>管理と編集</strong>：サイドバーの［スケジュール設定済み］ページから一覧の確認・編集・一時停止・削除ができる。カレンダーや Gmail を使う予約アクションは、事前にアプリ連携をオンにしておく必要がある。</p>
+</li>
+<li>
+<p><strong>タスクのスケジュールとの違い</strong>：チャットからの予約アクション（スケジュール）とは別に、個人アカウント向けのタスク機能でも定期実行のスケジュール管理ができる。仕事用アカウントでは、まず Workspace 対応のスケジュール（予約アクション）から活用する。</p>
+</li>
+</ol>
+<h2>提供条件と出典（2026年12月19日確認）</h2>
+<ul>
+<li>個人アカウントおよび対象 Google Workspace エディションの仕事用アカウントで段階的リリース中（［履歴］オン必須、最大10件）。画面に未表示の環境では、週次プロンプトの定型文を作成し、Google カレンダーの毎週リマインダーに貼って定期実行する代替演習を行う。</li>
+</ul>
+<h2>公式情報</h2>
+<p>2026年12月19日確認</p>
+<ul>
+<li><a href="https://support.google.com/gemini/answer/16316416?co=GENIE.Platform%3DDesktop&amp;hl=ja">Gemini アプリ ヘルプ「Gemini アプリのスケジュール」</a></li>
+<li><a href="https://support.google.com/gemini/answer/17094507?hl=ja-JP">Gemini アプリ ヘルプ「Gemini アプリでタスクとワークフローを管理する」</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>
