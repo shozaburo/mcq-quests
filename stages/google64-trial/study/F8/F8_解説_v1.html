@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../../assets/trial-session.js"></script>
+<title>配布資料をPDFにして安全に渡す</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=F8">学習画面に戻る</a>
+<a href="F8_演習_v1.html">演習を読む</a>
+<a href="F8_解説_v1.docx">解説DOCX</a>
+<a href="F8_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>配布資料をPDFにして安全に渡す</h1>
+<p>学習目標は「配る資料を崩れない形で、安全な権限で渡せる」です。Google Workspace Business Standard を前提に、青葉商事の架空の題材で練習します。</p>
+<h2>なぜ「スライドのままリンク公開」ではなく「PDF＋適切な権限」なのか</h2>
+<ul>
+<li>スライドの編集用リンクをそのまま送ると、相手の環境でフォントが崩れたり、誤って文字を書き換えられたり、スピーカーノートや非表示スライドまで見られてしまうリスクがある。</li>
+<li>また、Google ドライブで安易に「リンクを知っている全員」へ公開すると、URLが転送されただけで社外秘資料が誰でも閲覧できる状態になる。</li>
+<li>配る資料は <strong>①崩れないPDFへ書き出す（最終確認つき）</strong>、<strong>②共有範囲を特定アカウント・最小権限に絞る</strong>、の2つをセットで行うのが基本ルール。</li>
+</ul>
+<h2>PDF書き出し前の5点チェック（架空：青葉商事）</h2>
+<ol>
+<li>
+<p><strong>不要なメモ・非表示スライド</strong>：配布してはいけない社内メモや試作スライドが混ざっていないか。</p>
+</li>
+<li>
+<p><strong>ファイル名</strong>：<code>20261218_青葉商事_ご案内資料_v1.pdf</code> のように日付・件名・版数が一目で分かる名前にする。</p>
+</li>
+<li>
+<p><strong>PDF書き出し</strong>：Google スライドの <code>ファイル &gt; ダウンロード &gt; PDFドキュメント（.pdf）</code> で保存する。</p>
+</li>
+<li>
+<p><strong>PDFを開いて全ページ確認</strong>：文字切れ・画像のズレ・リンクのクリック可否（F6で入れたURLリンク）をPDFビューアで目視確認する。</p>
+</li>
+<li>
+<p><strong>機密情報の最終確認</strong>：顧客の個人情報や社外秘の単価などが残っていないか確認する。</p>
+</li>
+</ol>
+<h2>安全な共有権限の決め方（2026年12月19日確認）</h2>
+<ul>
+<li><strong>基本は「制限付き」＋特定アカウント指定</strong>：渡す相手のメールアドレスを指定して共有する。親フォルダから広い権限を引き継いでいないかも確認する。</li>
+<li><strong>役割は最小権限から</strong>：</li>
+<li><strong>閲覧者</strong>：見るだけ（配布資料の基本）。</li>
+<li><strong>閲覧者（コメント可）</strong>：フィードバックをもらいたいとき。</li>
+<li><strong>編集者</strong>：共同作業する社内メンバーだけ。</li>
+<li><strong>必要に応じて制限を追加</strong>：共有設定の歯車アイコンから「閲覧者と閲覧者（コメント可）に、ダウンロード、印刷、コピーの項目を表示する」のチェックを外すと、閲覧専用PDFの無断持ち出しを抑止できる（完全な画面撮影防止ではないため、機密レベルに応じた判断も必要）。</li>
+<li><strong>期限や終了後の見直し</strong>：プロジェクト終了後は共有を停止・権限を削除する。</li>
+</ul>
+<p>ダウンロード・印刷・コピーの制限は再配布の防止を保証するものではありません。配布前にPDFの中身と閲覧できる相手を確認します。</p>
+
+<details>
+<summary>利用条件と注意</summary>
+
+<h2>公式ヘルプと発表</h2>
+<p>2026年12月19日確認</p>
+<ul>
+<li><a href="https://support.google.com/docs/answer/2494893?co=GENIE.Platform%3DDesktop&amp;hl=ja">Google ドキュメント エディタ ヘルプ「共有を停止、制限、変更する」</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>
