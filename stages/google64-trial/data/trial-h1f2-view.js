@@ -39,7 +39,7 @@
     }
 
     var watched = action.querySelector('#watched');
-    if(watched) watched.textContent = '解説・クイズへ';
+    if(watched) watched.textContent = 'スライド・解説へ';
 
     var startQuiz = action.querySelector('#aWatched');
     if(startQuiz && !action.querySelector('.trial-explanation')){
@@ -62,11 +62,6 @@
       again.before(avatar);
     }
   }
-
-  // 古い動画へのエラー時フォールバックを、準備中の枠だけ止める。
-  action.addEventListener('error', function(event){
-    if(event.target.id === 'qVideo') event.stopPropagation();
-  }, true);
 
   new MutationObserver(syncLabels).observe(action, {childList:true});
   syncLabels();

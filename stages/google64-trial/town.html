@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
 <script src="assets/trial-session.js"></script>
 
@@ -127,7 +127,7 @@ h2.qh{margin:22px 0 8px;font-size:1rem;color:var(--gold)}
 <script src="assets/myhud.js?v=1"></script>
 <script src="data/areas.js?v=17"></script>
 <script src="data/characters.js?v=17"></script>
-<script src="data/urls.js?v=48"></script>
+<script src="data/urls.js?v=52"></script>
 <script src="data/missions/A.js"></script>
 <script src="data/missions/B.js?v=T0029b"></script>
 <script src="data/missions/C.js?v=20260827"></script>
@@ -144,16 +144,15 @@ h2.qh{margin:22px 0 8px;font-size:1rem;color:var(--gold)}
 <script src="data/quests/F.js"></script>
 <script src="data/quests/G.js"></script>
 <script src="data/quests/H.js"></script>
-<script src="data/trial-lessons-areaA.js?v=1"></script>
-<script src="data/trial-lessons-areaB.js?v=1"></script>
-<script src="data/trial-lessons-areaC.js?v=1"></script>
-<script src="data/trial-lessons-areaD.js?v=1"></script>
-<script src="data/trial-lessons-areaE.js?v=1"></script>
-<script src="data/trial-lessons-areaF.js?v=1"></script>
-<script src="data/trial-lessons-areaG.js?v=1"></script>
-<script src="data/trial-lessons-areaH.js?v=1"></script>
-<script src="data/trial-lessons-areaH.js?v=1"></script>
-<script src="data/trial-h1f2.js?v=9"></script>
+<script src="data/trial-lessons-areaA.js?v=2"></script>
+<script src="data/trial-lessons-areaB.js?v=2"></script>
+<script src="data/trial-lessons-areaC.js?v=2"></script>
+<script src="data/trial-lessons-areaD.js?v=2"></script>
+<script src="data/trial-lessons-areaE.js?v=2"></script>
+<script src="data/trial-lessons-areaF.js?v=2"></script>
+<script src="data/trial-lessons-areaG.js?v=2"></script>
+<script src="data/trial-lessons-areaH.js?v=2"></script>
+<script src="data/trial-h1f2.js?v=10"></script>
 <script>
 (function(){
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
@@ -257,12 +256,10 @@ h2.qh{margin:22px 0 8px;font-size:1rem;color:var(--gold)}
       mat+= U.info ? '<a href="'+esc(matUrl(U.info))+'" target="_blank" rel="noopener">📊 まとめ</a>'
                    : '<a class="none">📊 まとめ</a>';
       if(U.trial){
-        mat = '<a href="'+esc(U.trial.explanation)+'">解説</a>'
-            + '<a href="'+esc(U.trial.exercise)+'">演習</a>'
-            + (U.trial.mediaStatus
-                ? '<span class="none">動画：'+esc(U.trial.mediaStatus)+'</span>'
-                  + '<span class="none">スライド：'+esc(U.trial.mediaStatus)+'</span>'
-                : '<span class="none">動画（準備中）</span><span class="none">スライド（準備中）</span>');
+        mat = '<a href="'+esc(U.mp4)+'" target="_blank" rel="noopener">🎬 動画</a>'
+            + '<a href="'+esc(U.slide)+'" target="_blank" rel="noopener">📑 スライド</a>'
+            + '<a href="'+esc(U.trial.explanation)+'">解説</a>'
+            + '<a href="'+esc(U.trial.exercise)+'">演習</a>';
       }
       /* 📼 朝活の録画。日付ごとに1本ずつ出す。
          ここは復習の索引なので「あの日の回が見たい」に直接応えられるようにする。

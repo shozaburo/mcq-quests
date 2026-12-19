@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
 <script src="assets/trial-session.js"></script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>クエスト | みんなのAI実践塾</title>
-<link rel="stylesheet" href="assets/style.css?v=12">
+<link rel="stylesheet" href="assets/style.css?v=13">
 
 <!-- 2026-09-13 追記：不足していた canonical / OGP / favicon -->
 <link rel="canonical" href="https://re-gi.jp/mcq-site/stages/google64-trial/quest.html">
@@ -31,7 +31,7 @@
 <script src="data/config.js?v=9"></script>
 <script src="assets/devtools.js?v=1"></script>
 <script src="data/characters.js?v=17"></script>
-<script src="data/urls.js?v=51"></script>
+<script src="data/urls.js?v=52"></script>
 <script>
 /* v19: 1マス表示に必要なエリア分だけ読む（初期ロード軽量化。全64マス分は読まない） */
 (function(){
@@ -47,52 +47,48 @@
 if(/^[ABCDEFGH][1-8]$/.test(window.PAGE.questId)){
   var trialStyle = document.createElement('link');
   trialStyle.rel = 'stylesheet';
-  trialStyle.href = 'trial-h1f2.css?v=10';
+  trialStyle.href = 'trial-h1f2.css?v=11';
   document.head.appendChild(trialStyle);
   document.write('<script src="quiz/trial-h1f2.js?v=1"><\/script>');
   if(/^A[1-8]$/.test(window.PAGE.questId)){
     document.write('<script src="quiz/trial-areaA.js?v=1"><\/script>');
-    document.write('<script src="data/trial-lessons-areaA.js?v=1"><\/script>');
+    document.write('<script src="data/trial-lessons-areaA.js?v=2"><\/script>');
   }
   if(/^B[1-8]$/.test(window.PAGE.questId)){
     document.write('<script src="quiz/trial-areaB.js?v=1"><\/script>');
-    document.write('<script src="data/trial-lessons-areaB.js?v=1"><\/script>');
+    document.write('<script src="data/trial-lessons-areaB.js?v=2"><\/script>');
   }
   if(/^C[1-8]$/.test(window.PAGE.questId)){
     document.write('<script src="quiz/trial-areaC.js?v=1"><\/script>');
-    document.write('<script src="data/trial-lessons-areaC.js?v=1"><\/script>');
+    document.write('<script src="data/trial-lessons-areaC.js?v=2"><\/script>');
   }
   if(/^D[1-8]$/.test(window.PAGE.questId)){
     document.write('<script src="quiz/trial-areaD.js?v=1"><\/script>');
-    document.write('<script src="data/trial-lessons-areaD.js?v=1"><\/script>');
+    document.write('<script src="data/trial-lessons-areaD.js?v=2"><\/script>');
   }
   if(/^E[1-8]$/.test(window.PAGE.questId)){
     document.write('<script src="quiz/trial-areaE.js?v=1"><\/script>');
-    document.write('<script src="data/trial-lessons-areaE.js?v=1"><\/script>');
+    document.write('<script src="data/trial-lessons-areaE.js?v=2"><\/script>');
   }
   if(/^F[1-8]$/.test(window.PAGE.questId)){
     document.write('<script src="quiz/trial-areaF.js?v=1"><\/script>');
-    document.write('<script src="data/trial-lessons-areaF.js?v=1"><\/script>');
+    document.write('<script src="data/trial-lessons-areaF.js?v=2"><\/script>');
   }
   if(/^G[1-8]$/.test(window.PAGE.questId)){
     document.write('<script src="quiz/trial-areaG.js?v=1"><\/script>');
-    document.write('<script src="data/trial-lessons-areaG.js?v=1"><\/script>');
+    document.write('<script src="data/trial-lessons-areaG.js?v=2"><\/script>');
   }
   if(/^H[1-8]$/.test(window.PAGE.questId)){
     document.write('<script src="quiz/trial-areaH.js?v=1"><\/script>');
-    document.write('<script src="data/trial-lessons-areaH.js?v=1"><\/script>');
+    document.write('<script src="data/trial-lessons-areaH.js?v=2"><\/script>');
   }
-  if(/^H[1-8]$/.test(window.PAGE.questId)){
-    document.write('<script src="quiz/trial-areaH.js?v=1"><\/script>');
-    document.write('<script src="data/trial-lessons-areaH.js?v=1"><\/script>');
-  }
-  document.write('<script src="data/trial-h1f2.js?v=9"><\/script>');
+  document.write('<script src="data/trial-h1f2.js?v=10"><\/script>');
 }
 </script>
-<script src="assets/engine.js?v=T0255-H1"></script>
+<script src="assets/engine.js?v=T0255-M128"></script>
 <script>
 if(/^[ABCDEFGH][1-8]$/.test(window.PAGE.questId)){
-  document.write('<script src="data/trial-h1f2-view.js?v=2"><\/script>');
+  document.write('<script src="data/trial-h1f2-view.js?v=3"><\/script>');
 }
 </script>
 </body>
