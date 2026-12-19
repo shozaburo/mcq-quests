@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../../assets/trial-session.js"></script>
+<title>音声概要・動画解説で耳と目で学ぶ</title>
+<style>
+  :root{color-scheme:light;background:#f7f5ef;color:#222c46;font:1rem/1.8 Meiryo,"Hiragino Kaku Gothic ProN",sans-serif}
+  body{margin:0}
+  main{width:min(730px,calc(100% - 2.5rem));margin:1.5rem auto 3.5rem;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.55rem,4.2vw,2.2rem);margin:1rem 0 .65rem;line-height:1.5}
+  h2{font-size:1.13rem;margin:1.8rem 0 .5rem;line-height:1.5}
+  p,ol,ul{margin:.5rem 0 .9rem}
+  ol,ul{padding-inline-start:1.5rem}
+  li+li{margin-top:.45rem}
+  a{color:#234581;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
+  details,blockquote{margin:.9rem 0;padding:.7rem 1rem;border:1px solid #b9becb;border-radius:.55rem;background:#fbfaf7}
+  blockquote p{margin:0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfaf7;padding:.8rem}
+  summary{cursor:pointer;color:#234581}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="教材ナビゲーション">
+<a href="../../quest.html?id=G5">学習画面に戻る</a>
+<a href="G5_演習_v1.html">演習を読む</a>
+<a href="G5_解説_v1.docx">解説DOCX</a>
+<a href="G5_ソース原稿_v1.md">Gemini Notebook用のソース原稿</a>
+</nav>
+<h1>音声概要・動画解説で耳と目で学ぶ</h1>
+<p>学習目標は「資料を移動中に聴ける「音声概要」や、図解つきで学べる「動画解説」に変換できる」です。Google Workspace Business Standard を前提に、青葉商事の架空の題材で練習します。</p>
+<h2>読む時間がない資料を「聴く・観る教材」に変える</h2>
+<ul>
+<li>分厚い報告書や長い研修資料を画面で読み切るのは負担が大きい。<strong>Gemini Notebook</strong> の <strong>Studio（スタジオ）パネル</strong> を使えば、入れたソースをもとに次の2つを生成できる：<ol>
+<li><strong>音声概要（Audio Overviews）</strong>：2人の掛け合いなどで資料の要点を分かりやすく解説する音声。移動中や家事の合間に「耳で学ぶ」のに向いている。</li>
+<li><strong>動画解説（Video Overviews）</strong>：スライドや図解ビジュアルとナレーションを組み合わせた解説動画。日本語を含む多言語に対応しており、全体像を「目で見て理解」しやすい。</li>
+</ol>
+</li>
+</ul>
+<h2>狙いどおりに仕上げる「生成前チャット→カスタマイズ欄」手順</h2>
+<ul>
+<li>いきなり生成ボタンを押すのではなく、次の順番で作ると品質が安定する：<ol>
+<li><strong>チャットで方向性を固める</strong>：「対象者・結論・章立て・要点・トーン・長さ（例：短い紹介動画は約1分を目安にする）」をチャットで相談して文章にまとめる。</li>
+<li><strong>禁止事項も明記する</strong>：ソースにない推測を入れない、社内独自の隠語や分かりにくい造語を入れない、など。</li>
+<li><strong>カスタマイズ欄に貼って生成する</strong>：Studio パネルの［音声概要］または［動画解説］のカスタマイズ欄に、固めた指示を貼り付けて［今すぐ生成］（または［後で生成］）を押す。</li>
+</ol>
+</li>
+</ul>
+<h2>生成後のチェックポイントと注意点</h2>
+<ul>
+<li>動画解説の生成には時間がかかる場合がある（30分以上かかることもあるため、完了まで別作業をして待てる）。</li>
+<li>AI が音声・映像を生成するため、<strong>専門用語の読み間違い、数字の言い間違い、文字崩れ</strong> が混ざることがある。人に渡す前には必ず再生して確認する。</li>
+</ul>
+<h2>実演例（架空：青葉商事）</h2>
+<ol>
+<li>
+<p>青葉商事の「架空・新商品パンフレット原稿（約800字）」をソースに入れる。</p>
+</li>
+<li>
+<p>チャットで「対象者：営業担当者、結論：3つの強みを1分で言えるようにする、トーン：明るく明快」と方向性を固める。</p>
+</li>
+<li>
+<p>Studio パネルで［音声概要］をカスタマイズ指示つきで生成し、続けて［動画解説］も同じ方向性で生成する。</p>
+</li>
+<li>
+<p>再生して、商品名・価格・特徴の読み上げに誤りがないか確認する。</p>
+</li>
+</ol>
+
+<details>
+<summary>利用条件と注意</summary>
+
+<h2>提供条件と出典（2026年12月19日確認）</h2>
+<ul>
+<li>Google Workspace Business Standard では音声概要 20回／日、動画解説 20回／日（Cinematic Video Overviews は 18歳以上・英語のみ、2回／日）。生成は編集権限があるノートブックで行います。モバイルアプリでは一部制限があるため PC ブラウザでの生成を推奨。</li>
+</ul>
+<h2>公式ヘルプと発表</h2>
+<p>2026年12月19日確認</p>
+<ul>
+<li><a href="https://support.google.com/gemininotebook/answer/16454555?hl=en">Gemini Notebook ヘルプ「Gemini Notebook で動画解説を生成する」</a></li>
+<li><a href="https://support.google.com/gemininotebook/answer/16337734?hl=en">Gemini Notebook ヘルプ「職場または学校の Google アカウントで Gemini Notebook を使用する」</a></li>
+<li><a href="https://support.google.com/gemininotebook/answer/16212820?hl=en">音声概要を生成する</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>
