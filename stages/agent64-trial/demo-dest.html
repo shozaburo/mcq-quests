@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>詳しい手順（戻り導線デモ） | エージェント編64 試作 | みんなのAI実践塾</title>
-<link rel="stylesheet" href="assets/style.css?v=3">
-<link rel="stylesheet" href="style.css?v=3">
+<title>詳しい手順（戻り方デモ） | エージェント編64 試作 | みんなのAI実践塾</title>
+<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="icon" href="/favicon.ico" sizes="any">
 </head>
 <body class="quest-page demo-page" style="--chara:#e0568a;background-image:linear-gradient(rgba(15,12,26,.84),rgba(15,12,26,.92)),url('bg/A.jpg');background-size:cover;background-position:center;background-repeat:no-repeat;">
@@ -14,12 +14,12 @@
 <a class="back" id="backLink" href="quest.html?id=A1#practice">← エージェント編 A1 に戻る</a>
 <span class="here" id="here">現在地：エージェント編 A1 → …</span>
 </div></div>
-<span class="mock-pill demo-pill">モック（見本）・本番未反映</span>
+<span class="mock-pill demo-pill">試作（全64マス）・本番未反映</span>
 <div id="app"><div class="app">
   <div class="head"><span class="badge" id="cb">コース</span><h1 id="ttl">詳しい手順</h1></div>
   <div class="stage"><img class="chara" alt="大塚麗夏" src="assets/chara/sq_reika_normal.jpg" id="rkDemo"><div class="dlg"><div class="nameplate">大塚麗夏<small>AI実践塾ガイド</small></div><span id="rkText">ここは、お使いの道具の詳しい手順のページよ。読み終わったら、上の「← エージェント編 A1 に戻る」を押してね。エージェント編 A1 の「詳しい手順へ」のところに戻れるわ。</span><span class="cursor">▼</span></div></div>
   <div class="card"><div class="fade">
-    <p style="margin:0 0 6px"><span class="tag">戻り導線デモ</span></p>
+    <p style="margin:0 0 6px"><span class="tag">戻り方デモ</span></p>
     <h2 id="ttl2" style="font-size:1.1rem;line-height:1.5;margin:6px 0">詳しい手順</h2>
     <p id="desc"></p>
     <details class="memo"><summary><strong>ここから下が、そのコースの詳しい手順の画面にあたります（デモ用の見本）。</strong></summary>
@@ -29,26 +29,37 @@
     <div style="height:60vh"></div>
     <p style="text-align:center"><a class="btn btn-ghost" id="backLink2" href="quest.html?id=A1#practice">← エージェント編 A1 に戻る</a></p>
   </div></div>
-  <footer>エージェント編64 A1 モック（見本）・本番未反映　2026-12-20</footer>
+  <footer>エージェント編64 A1 試作（全64マス）・本番未反映　2026-12-20</footer>
 </div></div>
 <script>
 (function(){
-  var q=new URLSearchParams(location.search), c=q.get('course')||'google', id=(q.get('id')||'A1').toUpperCase();
-  var D={
-    'google-A1':['google','Gemini編','Gemini編 A1　アカウントの整理と2段階認証によるセキュリティ強化'],
-    'google-A2':['google','Gemini編','Gemini編 A2　Chromeプロファイル活用による複数アカウントの切り替え'],
-    'claude-A1':['claude','Claude編','Claude編 A1　Claudeアプリ導入（インストール＋ログイン）'],
-    'chatgpt-A1':['chatgpt','ChatGPT編','ChatGPT編 A1　アカウント作成と3つのモードの使い分け'],
-    'chatgpt-E2':['chatgpt','ChatGPT編','ChatGPT編 E2　デスクトップアプリ導入とワークスペース作成']
-  };
-  var d=D[c+'-'+id]||D['google-A1'];
-  var label=d[1]+' '+id;
-  document.getElementById('here').textContent='現在地：エージェント編 A1 → '+label+' の詳しい手順';
-  document.getElementById('ttl').textContent=d[2];
-  document.getElementById('ttl2').textContent=d[2];
-  document.getElementById('cb').textContent=d[1];
-  document.getElementById('desc').textContent=label+' の詳しい手順ページに来ました。読み終わったら、上の「← エージェント編 A1 に戻る」を押すと、エージェント編 A1 の「詳しい手順へ」の位置に戻ります。';
-  document.title=label+' の詳しい手順（戻り導線デモ） | みんなのAI実践塾';
+  var q=new URLSearchParams(location.search), c=q.get('course')||'google';
+  var from=(q.get('from')||'agent-A1').replace(/^agent-/,'').toUpperCase();
+  if(!/^[A-H][1-8]$/.test(from)) from='A1';
+  var id=(q.get('id')||'A1').toUpperCase();
+  var LABEL={google:'Gemini編',claude:'Claude編',chatgpt:'ChatGPT編'};
+  if(!LABEL[c]) c='google';
+  var back='quest.html?id='+from+'#practice';
+  var label=LABEL[c]+' '+id;
+  function fill(name){
+    document.getElementById('ttl').textContent=name;
+    document.getElementById('ttl2').textContent=name;
+  }
+  document.getElementById('backLink').href=back;
+  document.getElementById('backLink2').href=back;
+  document.getElementById('backLink').textContent='← エージェント編 '+from+' に戻る';
+  document.getElementById('backLink2').textContent='← エージェント編 '+from+' に戻る';
+  document.getElementById('rkText').textContent='ここは、お使いの道具の詳しい手順のページよ。読み終わったら、上の「← エージェント編 '+from+' に戻る」を押してね。エージェント編 '+from+' の「詳しい手順へ」のところに戻れるわ。';
+  document.getElementById('here').textContent='現在地：エージェント編 '+from+' → '+label+' の詳しい手順';
+  document.getElementById('cb').textContent=LABEL[c];
+  fill(label);
+  document.getElementById('desc').textContent=label+' の詳しい手順ページに来ました。読み終わったら、上の「← エージェント編 '+from+' に戻る」を押すと、エージェント編 '+from+' の「詳しい手順へ」の位置に戻ります。';
+  document.title=label+' の詳しい手順（戻り方デモ） | みんなのAI実践塾';
+  fetch('data/cells.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(dd){
+    var cell=dd.cells[from]; if(!cell) return;
+    var cards=(cell.practice&&cell.practice.cards)||[];
+    for(var k=0;k<cards.length;k++){ if(cards[k].course===c && cards[k].id===id){ fill(cards[k].name); break; } }
+  }).catch(function(){});
 })();
 </script>
 </body>
