@@ -1,0 +1,389 @@
+{
+ "note": "refresh_media.py が作る一覧。手で書き換えない。",
+ "media": {
+  "A1": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "A2": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "A3": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "A4": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "A5": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "A6": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "A7": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "A8": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "B1": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "B2": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "B3": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "B4": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "B5": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "B6": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "B7": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "B8": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "C1": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "C2": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "C3": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "C4": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "C5": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "C6": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "C7": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "C8": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "D1": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "D2": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "D3": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "D4": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "D5": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "D6": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "D7": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "D8": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "E1": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "E2": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "E3": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "E4": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "E5": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "E6": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "E7": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "E8": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "F1": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "F2": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "F3": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "F4": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "F5": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "F6": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "F7": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "F8": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "G1": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "G2": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "G3": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "G4": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "G5": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "G6": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "G7": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "G8": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "H1": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "H2": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "H3": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "H4": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "H5": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  },
+  "H6": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "H7": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 7
+  },
+  "H8": {
+   "video": true,
+   "poster": true,
+   "pdf": true,
+   "slides": 8
+  }
+ }
+}

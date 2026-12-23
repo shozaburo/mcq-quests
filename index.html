@@ -141,8 +141,8 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
   .world-entries-64new .wt{font-size:.92rem;line-height:1.35}
 }
 /* T0228 2026-12-11: ベーシック64のカードだけ PC基礎スキル64（stages/pc64/map.html）へのリンクにした。エージェント編2027は準備中のまま */
-#select .realm-preview a.basic64.realm,.world-entries-64new a.basic64{cursor:pointer;text-decoration:none;color:inherit}
-#select .realm-preview a.basic64.realm:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}
+#select .realm-preview a.basic64.realm,#select .realm-preview a.agent2027.realm,.world-entries-64new a.basic64{cursor:pointer;text-decoration:none;color:inherit}
+#select .realm-preview a.basic64.realm:focus-visible,#select .realm-preview a.agent2027.realm:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -183,7 +183,7 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
     <div class="sel-c">ステージは今後も増えていきます。好きなワールドから冒険を始めよう。</div>
     <!-- T0228: ベーシック64はPC基礎スキル64へのリンクにした（エージェント編2027は準備中のまま） -->
     <!-- T0109: 3つのコースの上に2枚。マップ未作成のため a ではなく div（# や存在しないURLへはリンクしない） -->
-    <div class="worlds world-entries-64new realm-preview" aria-label="準備中のワールド">
+    <div class="worlds world-entries-64new realm-preview" aria-label="新しいワールド">
  <a class="world basic64 realm" href="stages/pc64/map.html" aria-labelledby="realm-basic-title">
   <svg class="realm-art" viewBox="0 0 580 232" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
  <defs><radialGradient id="rkBsky" cx=".68" cy=".43" r=".48"><stop stop-color="#286db9" stop-opacity=".65"/><stop offset="1" stop-color="#286db9" stop-opacity="0"/></radialGradient><linearGradient id="rkBmetal" x2=".88" y2="1"><stop stop-color="#fff9df"/><stop offset=".43" stop-color="#9bdffc"/><stop offset="1" stop-color="#286db9"/></linearGradient><pattern id="rkBgrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#9bdffc" stroke-opacity=".18"/></pattern></defs>
@@ -195,7 +195,7 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
  </svg>
   <div class="realm-copy"><span class="realm-kicker">WORLD 01 <span> / </span> FOUNDATION</span><h2 id="realm-basic-title" class="realm-title">PC基礎スキル64</h2><p>超かんたん♪基本のキを学ぼう</p><span class="realm-status">公開中（第1〜6章）</span></div>
  </a>
- <article class="world agent2027 realm" aria-labelledby="realm-agent-title">
+ <a class="world agent2027 realm" href="stages/agent64/" aria-labelledby="realm-agent-title">
   <svg class="realm-art" viewBox="0 0 580 232" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
  <defs><radialGradient id="rkAsky" cx=".68" cy=".43" r=".48"><stop stop-color="#ab5c28" stop-opacity=".65"/><stop offset="1" stop-color="#ab5c28" stop-opacity="0"/></radialGradient><linearGradient id="rkAmetal" x2=".88" y2="1"><stop stop-color="#fff9df"/><stop offset=".43" stop-color="#ffd997"/><stop offset="1" stop-color="#ab5c28"/></linearGradient><pattern id="rkAgrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#ffd997" stroke-opacity=".18"/></pattern></defs>
  <path fill="url(#rkAsky)" d="M0 0H580V232H0Z"/><path fill="url(#rkAgrid)" opacity=".42" d="M0 0H580V232H0Z"/>
@@ -204,8 +204,8 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
  <g fill="#ffd997" opacity=".65"><circle cx="322" cy="55" r="1.7"/><circle cx="529" cy="49" r="2"/><circle cx="372" cy="24" r="1.5"/><circle cx="516" cy="141" r="1.5"/><circle cx="337" cy="149" r="2"/><circle cx="541" cy="104" r="1.5"/></g>
  <g stroke="url(#rkAmetal)" stroke-width="2.6" stroke-linejoin="round"><path d="M369 169V99l12-36 41-24 41 24 12 36v70Z" fill="#402318"/><path d="M382 163v-62l12-27 28-17 28 17 12 27v62Z" fill="#915222" fill-opacity=".58"/><path d="M394 162v-57l10-18 18-11 18 11 10 18v57Z" fill="#190f24"/><path d="M381 164h82M367 171h110M356 178h132M344 186h156" fill="none"/><path d="M422 89v68m-18-35 18-18 18 18-18 18z" fill="none" stroke-width="1.5" opacity=".85"/></g><path d="m422 96 5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#ffd997"/><g fill="#ffd997"><circle cx="369" cy="120" r="3"/><circle cx="475" cy="120" r="3"/><circle cx="422" cy="39" r="4"/></g>
  </svg>
-  <div class="realm-copy"><span class="realm-kicker">WORLD 02 <span> / </span> AI AGENTS</span><h2 id="realm-agent-title" class="realm-title">エージェント編<span class="realm-year">2027</span></h2><p>AIに仕事を任せる、その先へ。</p><span class="realm-status">準備中</span></div>
- </article>
+  <div class="realm-copy"><span class="realm-kicker">WORLD 02 <span> / </span> AI AGENTS</span><h2 id="realm-agent-title" class="realm-title">エージェント編<span class="realm-year">2027</span></h2><p>AIに仕事を任せる、その先へ。</p><span class="realm-status">公開中</span></div>
+ </a>
 </div>
     <div class="worlds world-entries">
       <a class="world alpha" href="stages/chatgpt64/map.html">

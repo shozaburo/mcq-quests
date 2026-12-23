@@ -1,0 +1,8 @@
+# エージェント編64（全64マス）。許可したファイルだけを公開し、無いファイルは 404 を返す。
+# 動画・スライドの有無は data/media.json（refresh_media.py で更新）で判定する。
+RewriteEngine On
+RewriteRule ^$ - [END]
+RewriteRule ^(?:(?:index|quest|demo-dest)\.html|(?:app|board)\.js|style\.css|assets/(?:style\.css|board\.css|board\.jpg)|assets/chara/(?:sq_reika_(?:cheer|joy|normal|think|wow)\.jpg)|bg/A\.jpg|data/(?:cells\.json|slides\.js|media\.json|titles\.js)|video/[A-H][1-8](?:\.mp4|-poster\.jpg)|slide/[A-H][1-8](?:\.pdf|-(?:0[1-9]|1[0-2])\.png))$ - [END]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ - [R=404,L]
+RewriteRule ^ - [F]
