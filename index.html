@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -7,16 +7,19 @@
 <style>
 :root{--gold:#FFD700;--gold-deep:#b8860b;--ink:#f2f0ea;--dim:#9aa3b5;--pink:#f06292;--purple:#7e57c2;}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans",sans-serif;line-height:1.6;overflow:hidden;
+html,body{min-height:100%}
+/* 縦は伸ばす。以前は overflow:hidden で、カードが増えると画面外に出て
+   スクロールもできなくなっていた（はじまりの64が触れない事故の原因）。 */
+body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans",sans-serif;line-height:1.6;
+  overflow-x:hidden;overflow-y:auto;background-attachment:fixed;
   background-image:radial-gradient(1000px 500px at 50% -5%,rgba(255,215,0,.14),transparent 70%),
     radial-gradient(2px 2px at 18% 30%,rgba(255,255,255,.7),transparent),
     radial-gradient(1.5px 1.5px at 72% 18%,rgba(255,255,255,.6),transparent),
     radial-gradient(2px 2px at 85% 55%,rgba(255,255,255,.5),transparent),
     radial-gradient(1.5px 1.5px at 35% 70%,rgba(255,255,255,.45),transparent),
     radial-gradient(2px 2px at 55% 42%,rgba(255,255,255,.5),transparent);}
-.stage{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  max-width:760px;margin:0 auto;padding:20px 14px;text-align:center}
+.stage{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  max-width:760px;margin:0 auto;padding:20px 14px 34px;text-align:center}
 
 /* ===== タイトル画面 ===== */
 #title.hide{display:none}
@@ -49,11 +52,97 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
 .world.gamma{border-color:rgba(126,87,194,.65)} .world.gamma .wtag{background:var(--purple);color:#fff}
 .world.lambda{border-color:rgba(245,183,49,.6)} .world.lambda .wtag{background:#f5b731;color:#1a1a2e}
 .world.soon{opacity:.55;pointer-events:none} .world.soon .wtag{background:#555;color:#ddd}
+.world.alpha{border-color:rgba(16,163,127,.65)} .world.alpha .wtag{background:#10a37f;color:#fff}
+/* ===== はじまりの64（3つのコースの上・まずはここから） ===== */
+.first64{position:relative;display:flex;align-items:center;gap:12px;text-align:left;text-decoration:none;color:#fff;
+  border:2px solid rgba(102,187,106,.7);border-radius:16px;padding:14px 15px;margin:6px 0 20px;
+  background:linear-gradient(150deg,#2e5d3a,#1b3324);box-shadow:0 5px 18px rgba(0,0,0,.35)}
+.first64:hover{transform:translateY(-3px);border-color:#a5d6a7}
+.first64 .f64-av{flex:0 0 56px;width:56px;height:56px;border-radius:50%;object-fit:cover;background:#fff;
+  border:2px solid rgba(165,214,167,.85)}
+.first64 .f64-tag{position:absolute;top:-9px;left:14px;background:#66bb6a;color:#10241a;
+  font-size:.62rem;font-weight:900;border-radius:999px;padding:2px 10px}
+.first64 .f64-t{font-weight:900;font-size:1rem}
+.first64 .f64-d{font-size:.75rem;color:#cfe6d3;margin-top:3px;line-height:1.55}
+.f64-alt{margin:-14px 0 20px;text-align:right}
+.f64-alt a{color:var(--dim);font-size:.72rem;text-decoration:underline}
+.f64-alt a:hover{color:#a5d6a7}
 .subrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .sub{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:var(--ink);border-radius:999px;
   padding:8px 18px;font-size:.82rem;font-weight:800;text-decoration:none}
 .sub:hover{border-color:var(--gold);color:var(--gold)}
 .back{margin-top:18px;background:none;border:none;color:var(--dim);font-size:.78rem;cursor:pointer;font-family:inherit}
+
+#select .realm-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:17px}
+#select .realm-preview .realm{--realm-accent:#acdcff;--realm-edge:#6aa9d7;position:relative;isolation:isolate;min-width:0;min-height:228px;display:grid;align-items:end;border:1px solid var(--realm-edge);border-radius:19px;overflow:hidden;background:#101e37;color:#fff9ec;text-align:left;cursor:default;box-shadow:0 14px 36px #05071473,inset 0 0 20px #599beb16}
+#select .realm-preview .agent2027{--realm-accent:#ffdb9e;--realm-edge:#ba8653;background:#29182a}
+#select .realm-preview .realm::before{content:"";position:absolute;inset:7px;border:1px solid var(--realm-edge);opacity:.27;border-radius:13px;pointer-events:none;z-index:2}
+#select .realm-preview .realm::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,12,25,.97),rgba(7,12,25,.64) 39%,transparent 71%),linear-gradient(0deg,#060a15b5,transparent 42%);pointer-events:none}
+#select .realm-preview .agent2027::after{background:linear-gradient(90deg,#190f22f7,#190f22a3 39%,transparent 71%),linear-gradient(0deg,#140c16b5,transparent 42%)}
+#select .realm-art{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#select .realm-copy{position:relative;z-index:1;padding:25px clamp(18px,3vw,32px);max-width:100%;min-width:0}
+#select .realm-kicker{font:700 .68rem/1.4 system-ui,sans-serif;letter-spacing:.17em;color:var(--realm-accent);display:inline-block}
+#select .realm-kicker span{opacity:.53}
+#select .realm-title{font-family:"Noto Serif JP","Yu Mincho",serif;font-size:clamp(1.28rem,2.05vw,2rem);line-height:1.32;letter-spacing:.035em;margin:6px 0 5px;color:#fffaef;text-shadow:0 2px 12px #000}
+#select .realm-year{color:var(--realm-accent);margin-left:.32em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#select .realm-copy p{font-size:clamp(.78rem,1.15vw,.94rem);margin:0 0 12px;color:#e0dfec;line-height:1.55}
+#select .realm-status{display:inline-flex;align-items:center;gap:.4em;font-size:.7rem;line-height:1.35;color:var(--realm-accent);border:1px solid var(--realm-edge);border-radius:99px;padding:3px 9px;background:#101020b0}
+#select .realm-status::before{content:"";width:5px;height:5px;transform:rotate(45deg);background:currentColor}
+@media(max-width:680px){#select .realm-preview{grid-template-columns:1fr;gap:12px}#select .realm-preview .realm{min-height:157px}#select .realm-copy{padding:17px 18px}#select .realm-title{font-size:1.45rem}#select .realm-art{left:12%;width:88%}#select .realm-preview .realm::after{background:linear-gradient(90deg,#070c19f7,#070c19c0 40%,#070c1938 70%,transparent)}#select .realm-preview .agent2027::after{background:linear-gradient(90deg,#190f22f7,#190f22c0 40%,#190f2238 70%,transparent)}}
+</style>
+
+<!-- 2026-09-13 追記：不足していた canonical / OGP / favicon -->
+<link rel="canonical" href="https://re-gi.jp/mcq-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="みんなのAI実践塾">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://re-gi.jp/mcq-site/">
+<meta property="og:title" content="みんなのAI実践塾 マンダラチャートクエスト">
+<meta property="og:image" content="https://re-gi.jp/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- World entry integration: reuse the published calm Reika and same-origin AI -->
+<link rel="stylesheet" href="learning-support-preview/reika-drawer.css?v=20261004-reika-calm-v3">
+<style>
+.stage{max-width:1100px}
+.world-entries{grid-template-columns:repeat(3,minmax(0,1fr))}
+.world-entries .world{min-width:0}
+#select.mcq-floating-enabled{height:auto;overflow:visible;padding-bottom:140px}
+#select .mcq-reika-rail{width:min(190px,100%);right:auto;height:132px;border:0;background:transparent;pointer-events:none}
+#select .mcq-consultation-drawer{text-align:left}
+#select .mcq-rail-controls{top:48px;right:8px}
+#select .mcq-reika-rail button{pointer-events:auto}
+#select .mcq-rail-controls button{min-height:44px}
+#select .mcq-rail-controls>button:first-child{display:none}
+@media(max-width:760px){.world-entries{grid-template-columns:1fr}.world-entries .wd{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){.start{animation:none}.world:hover,.first64:hover{transform:none}}
+</style>
+<style>
+.world-entries .we{margin:-16px -15px 14px;font-size:0;background:#151b30}
+.world-entries .we img{display:block;width:100%;height:170px;object-fit:cover;object-position:center}
+.world-entries .wtag{box-shadow:0 2px 12px #0008}
+.world-entries .wt{font-size:1.05rem}
+.world-entries .wd{margin-top:8px;line-height:1.7}
+@media(max-width:760px){.world-entries .we img{height:180px}}
+/* T0109: ベーシック64・エージェント編2027は見た目のみ（マップ未作成のためリンクしない） */
+.world-entries-64new{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin:0 0 12px}
+.world-entries-64new .world{cursor:default}
+.world-entries-64new .we-icon{margin:-16px -15px 14px;height:170px;display:flex;align-items:center;justify-content:center;font-size:4.4rem;line-height:1;background:#151b30}
+.world.basic64{border-color:rgba(66,165,245,.65)}
+.world.basic64 .we-icon{background:linear-gradient(160deg,#1a3a5c,#152030)}
+.world.agent2027{border-color:rgba(255,167,38,.7)}
+.world.agent2027 .we-icon{background:linear-gradient(160deg,#5a3a12,#201810)}
+@media(max-width:760px){
+  .world-entries-64new{grid-template-columns:1fr 1fr;gap:8px}
+  .world-entries-64new .we-icon{height:110px;font-size:2.8rem;margin:-16px -15px 10px}
+  .world-entries-64new .world{padding:14px 10px}
+  .world-entries-64new .wt{font-size:.92rem;line-height:1.35}
+}
+/* T0228 2026-12-11: ベーシック64のカードだけ PC基礎スキル64（stages/pc64/map.html）へのリンクにした。エージェント編2027は準備中のまま */
+#select .realm-preview a.basic64.realm,.world-entries-64new a.basic64{cursor:pointer;text-decoration:none;color:inherit}
+#select .realm-preview a.basic64.realm:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -78,46 +167,83 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
 
   <!-- コンテンツ選択 -->
   <div id="select">
+    <!-- はじまりの64（マイページ内）。tokenがあれば直行、なければログイン案内へ -->
+    <a class="first64" id="first64" href="#">
+      <span class="f64-tag">まずはここから</span>
+      <img class="f64-av" src="assets/chara/sq_reika_cheer.jpg" alt="大塚麗夏">
+      <div>
+        <div class="f64-t">🌱 はじまりの64</div>
+        <div class="f64-d">パソコンとAIの、いちばん最初。スクショが撮れれば大丈夫です。大塚麗夏が1マスずつ案内します。<br>3つのコースがむずかしく感じたら、まずこちらから。</div>
+      </div>
+    </a>
+    <!-- 複数アカウントで /u/2/ が挿し込まれて開けない人向けの逃げ道。
+         こちらは ai-jissen.com アカウント前提の形なので、既定リンクにはしない。 -->
+    <div class="f64-alt"><a id="first64alt" href="#">うまく開けないときはこちら →</a></div>
     <div class="sel-h">🗺 ワールドを選ぼう</div>
     <div class="sel-c">ステージは今後も増えていきます。好きなワールドから冒険を始めよう。</div>
-    <div class="worlds">
+    <!-- T0228: ベーシック64はPC基礎スキル64へのリンクにした（エージェント編2027は準備中のまま） -->
+    <!-- T0109: 3つのコースの上に2枚。マップ未作成のため a ではなく div（# や存在しないURLへはリンクしない） -->
+    <div class="worlds world-entries-64new realm-preview" aria-label="準備中のワールド">
+ <a class="world basic64 realm" href="stages/pc64/map.html" aria-labelledby="realm-basic-title">
+  <svg class="realm-art" viewBox="0 0 580 232" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+ <defs><radialGradient id="rkBsky" cx=".68" cy=".43" r=".48"><stop stop-color="#286db9" stop-opacity=".65"/><stop offset="1" stop-color="#286db9" stop-opacity="0"/></radialGradient><linearGradient id="rkBmetal" x2=".88" y2="1"><stop stop-color="#fff9df"/><stop offset=".43" stop-color="#9bdffc"/><stop offset="1" stop-color="#286db9"/></linearGradient><pattern id="rkBgrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#9bdffc" stroke-opacity=".18"/></pattern></defs>
+ <path fill="url(#rkBsky)" d="M0 0H580V232H0Z"/><path fill="url(#rkBgrid)" opacity=".42" d="M0 0H580V232H0Z"/>
+ <g fill="none" stroke="#9bdffc" opacity=".27"><circle cx="422" cy="106" r="98" stroke-dasharray="2 6"/><circle cx="422" cy="106" r="77"/><circle cx="422" cy="106" r="65" stroke-dasharray="2 8"/><path d="M299 106h246M422 0v212M338 22l168 168M338 190L506 22"/></g>
+ <path fill="#060b18" opacity=".73" d="M0 189l49-20 38 9 55-32 43 26 48-46 38 28 43-40 26 42 36-23 34 37 38-30 43 20 52-26 37 19v79H0Z"/>
+ <g fill="#9bdffc" opacity=".65"><circle cx="322" cy="55" r="1.7"/><circle cx="529" cy="49" r="2"/><circle cx="372" cy="24" r="1.5"/><circle cx="516" cy="141" r="1.5"/><circle cx="337" cy="149" r="2"/><circle cx="541" cy="104" r="1.5"/></g>
+ <g stroke="url(#rkBmetal)" stroke-width="2.6" stroke-linejoin="round"><path d="M422 45l49 28v57l-49 31-49-31V73Z" fill="#142f55"/><path d="m422 57 38 23v47l-38 23-38-23V80Z" fill="none" opacity=".8"/><path d="m422 67 32 40-32 38-32-38Z" fill="url(#rkBmetal)" fill-opacity=".54"/><path d="m422 67 15 40-15 38-15-38Z" fill="#d8f8ff" fill-opacity=".44"/><path d="M390 107h64" fill="none"/></g><g fill="#9bdffc"><path d="M422 28l4 8 8 4-8 4-4 8-4-8-8-4 8-4Z"/><path d="m364 106 5-5 5 5-5 5zM470 106l5-5 5 5-5 5z"/></g>
+ </svg>
+  <div class="realm-copy"><span class="realm-kicker">WORLD 01 <span> / </span> FOUNDATION</span><h2 id="realm-basic-title" class="realm-title">PC基礎スキル64</h2><p>超かんたん♪基本のキを学ぼう</p><span class="realm-status">公開中（第1〜6章）</span></div>
+ </a>
+ <article class="world agent2027 realm" aria-labelledby="realm-agent-title">
+  <svg class="realm-art" viewBox="0 0 580 232" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+ <defs><radialGradient id="rkAsky" cx=".68" cy=".43" r=".48"><stop stop-color="#ab5c28" stop-opacity=".65"/><stop offset="1" stop-color="#ab5c28" stop-opacity="0"/></radialGradient><linearGradient id="rkAmetal" x2=".88" y2="1"><stop stop-color="#fff9df"/><stop offset=".43" stop-color="#ffd997"/><stop offset="1" stop-color="#ab5c28"/></linearGradient><pattern id="rkAgrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#ffd997" stroke-opacity=".18"/></pattern></defs>
+ <path fill="url(#rkAsky)" d="M0 0H580V232H0Z"/><path fill="url(#rkAgrid)" opacity=".42" d="M0 0H580V232H0Z"/>
+ <g fill="none" stroke="#ffd997" opacity=".27"><circle cx="422" cy="106" r="98" stroke-dasharray="2 6"/><circle cx="422" cy="106" r="77"/><circle cx="422" cy="106" r="65" stroke-dasharray="2 8"/><path d="M299 106h246M422 0v212M338 22l168 168M338 190L506 22"/></g>
+ <path fill="#060b18" opacity=".73" d="M0 187l56-24 75 11 45-17 55 20 40-27 39 15 28-11 37 12 42-4 42-4 34 12 39-20 48 31v43H0Z"/>
+ <g fill="#ffd997" opacity=".65"><circle cx="322" cy="55" r="1.7"/><circle cx="529" cy="49" r="2"/><circle cx="372" cy="24" r="1.5"/><circle cx="516" cy="141" r="1.5"/><circle cx="337" cy="149" r="2"/><circle cx="541" cy="104" r="1.5"/></g>
+ <g stroke="url(#rkAmetal)" stroke-width="2.6" stroke-linejoin="round"><path d="M369 169V99l12-36 41-24 41 24 12 36v70Z" fill="#402318"/><path d="M382 163v-62l12-27 28-17 28 17 12 27v62Z" fill="#915222" fill-opacity=".58"/><path d="M394 162v-57l10-18 18-11 18 11 10 18v57Z" fill="#190f24"/><path d="M381 164h82M367 171h110M356 178h132M344 186h156" fill="none"/><path d="M422 89v68m-18-35 18-18 18 18-18 18z" fill="none" stroke-width="1.5" opacity=".85"/></g><path d="m422 96 5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#ffd997"/><g fill="#ffd997"><circle cx="369" cy="120" r="3"/><circle cx="475" cy="120" r="3"/><circle cx="422" cy="39" r="4"/></g>
+ </svg>
+  <div class="realm-copy"><span class="realm-kicker">WORLD 02 <span> / </span> AI AGENTS</span><h2 id="realm-agent-title" class="realm-title">エージェント編<span class="realm-year">2027</span></h2><p>AIに仕事を任せる、その先へ。</p><span class="realm-status">準備中</span></div>
+ </article>
+</div>
+    <div class="worlds world-entries">
+      <a class="world alpha" href="stages/chatgpt64/map.html">
+        <span class="wtag">ChatGPT</span>
+        <div class="we"><img src="/lp/ChatGPT/hero-animals.webp" alt="チャッピーと動物の先生たち" width="720" height="320" decoding="async"></div>
+        <div class="wt">ChatGPT編<span style="font-size:.8em;opacity:.85">（セミナールーム編）</span></div>
+        <div class="wd">豆柴のチャッピーと学ぶChatGPT・Work・Codexの64クエスト。8つのルームを回って、目指せチャッピーの親友。</div>
+      </a>
       <a class="world beta" href="stages/google64/map.html">
-        <span class="wtag">第1部</span>
-        <div class="we">🔍</div>
-        <div class="wt">Google・NotebookLM<span style="font-size:.8em;opacity:.85">（東日本編）</span></div>
-        <div class="wd">Gemini・NotebookLMなど、GoogleのAIと道具を使いこなす64クエスト。北海道から旅する8つの街。まずはここから。</div>
+        <span class="wtag">Google</span>
+        <div class="we"><img src="/images/hero-google-chibi.webp" alt="浮遊城を目指す冒険者たち" width="720" height="320" decoding="async"></div>
+        <div class="wt">Google編<span style="font-size:.8em;opacity:.85">（Gemini・東日本編）</span></div>
+        <div class="wd">Googleの土台からGemini・Gemini Notebookまで、北海道から旅する8つの街の64クエスト。動画・スライド・まとめカードが全マスに揃っています。まずはここから。</div>
       </a>
       <a class="world gamma" href="stages/claude64/map.html">
-        <span class="wtag">第2部</span>
-        <div class="we">🤖</div>
-        <div class="wt">Claude code cowork<span style="font-size:.8em;opacity:.85">（西日本編）</span></div>
+        <span class="wtag">Claude</span>
+        <div class="we"><img src="/images/hero-claude-chibi.webp" alt="月夜の狐面の武士" width="720" height="320" decoding="async"></div>
+        <div class="wt">Claude編<span style="font-size:.8em;opacity:.85">（西日本編）</span></div>
         <div class="wd">相棒Claudeに仕事を任せ、AIと協働する64クエスト。神戸から旅する8つの街。Excel・資料・自動化までAIを部下に。</div>
-      </a>
-      <a class="world lambda" href="stages/mimasaka/index.html">
-        <span class="wtag">企業編</span>
-        <div class="we">🏭</div>
-        <div class="wt">美作クエスト：三和電子64</div>
-        <div class="wd">津山・美作の親方衆とともに、AIで進化する実装屋を目指す64の行動クエスト。案内役はデイジー。</div>
-      </a>
-      <a class="world soon" href="#">
-        <span class="wtag">COMING SOON</span>
-        <div class="we">🏯</div>
-        <div class="wt">？？？編</div>
-        <div class="wd">新たなステージを準備中……。</div>
       </a>
     </div>
     <div class="subrow">
-      <a class="sub" href="nyumon.html">🏫 パソコン初心者教室（大塚麗夏がサポート）</a>
+      <!-- 旧「パソコン初心者教室」(nyumon.html) は上の「はじまりの64」に統合したため導線を外した。
+           ファイル自体は残してあるので、必要ならこの行を戻すだけで復活する。 -->
       <a class="sub" href="card.html">🃏 挑戦者カードを作る</a>
-      <a class="sub" href="stages/google64/map.html">🗾 エリアマップ（Google64）</a>
       <button class="sub" id="changeNav" style="cursor:pointer;font-family:inherit">🧭 案内役を変える</button>
+    </div>
+    <!-- 関係者向け（販売代理店・AI講師）。目立たせないので subrow とは別行・小さく。 -->
+    <div style="text-align:center;margin-top:14px">
+      <a href="concierge.html" style="color:var(--dim);font-size:.74rem;text-decoration:underline;margin:0 8px">🧭 学びのコンシェルジュ</a>
+      <a href="materials.html" style="color:var(--dim);font-size:.72rem;text-decoration:underline;opacity:.75;margin:0 8px">📦 教材ぜんぶ一覧</a>
     </div>
     <button class="back" id="backBtn">← タイトルへ戻る</button>
   </div>
 
 </div>
 
-<script src="assets/bgm.js?v=5"></script>
+<script src="assets/bgm.js?v=9"></script>
 <script src="assets/navs.js"></script>
 <script>
 (function(){
@@ -158,18 +284,49 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
     if (_tk) localStorage.setItem('mcq_member_token', _tk);
   } catch(e){}
 
+  /* 🌱 はじまりの64 はマイページ内のタブなので、?section=hajimari で直接開く。
+     token を持っていればそのまま本人の画面へ。無ければマイページの
+     「専用URLのご案内」が出るので、そこからログインしてもらう。 */
+  (function(){
+    var a = document.getElementById('first64');
+    if(!a) return;
+    /* T0092 案3（2026-12-01）script.google.com を直接開くと、Googleに複数ログインしている端末で
+       /macros/u/N/s/… に書き換えられて開けない（?authuser=0 でも直らない）。re-gi.jp/my/ に向ける。 */
+    var MYPAGE = 'https://re-gi.jp/my/';
+    var tk = '';
+    try { tk = localStorage.getItem('mcq_member_token') || ''; } catch(e){}
+    /* &authuser=0 は必須。Googleアカウントに複数ログインしていると Chrome が
+       /macros/u/2/s/... とアカウント番号を挿し込み、GASのWebアプリURLが
+       「現在、ファイルを開くことができません」で開けなくなる。
+       アカウントが1つの人には影響しない。詳細は _引き継ぎ_マイページ軽量化.md */
+    var q = '?section=hajimari' + (tk ? '&t=' + encodeURIComponent(tk) : '');
+    a.href = MYPAGE + q;
+    /* 逃げ道：re-gi.jp/my/ 経由。ここが ai-jissen.com ドメイン形
+       （/u/2/ 挿し込みを受けない形）へ送り出し、あわせて token を端末に覚え、
+       マイページ側にも「以降のページ内リンクもこの形で」と伝える（dom=1）。
+       素の形だと一度入れてもリンクを踏むたびに同じ壁に当たっていた。
+       この逃げ道はホーム画面に追加して使える。 */
+    var alt = document.getElementById('first64alt');
+    if(alt) alt.href = 'https://re-gi.jp/my/?section=hajimari'
+      + (tk ? '&token=' + encodeURIComponent(tk) : '');
+    a.addEventListener('click', function(){
+      if(window.MCQBgm) MCQBgm.se('ok');
+      if(window.MCQTrack) MCQTrack('hajimari64_open', tk ? 'token' : 'notoken');
+    });
+  })();
+
   if(window.MCQTrack) MCQTrack('title_view');
 
-  /* ワールドマップ背景（assets/worldmap.png を置くと自動表示） */
+  /* ワールドマップ背景（assets/worldmap.jpg を置くと自動表示） */
   (function(){
     var wm=new Image();
     wm.onload=function(){
       document.body.style.backgroundImage =
-        "linear-gradient(180deg, rgba(12,9,22,.62), rgba(12,9,22,.86)), url('assets/worldmap.png')";
+        "linear-gradient(180deg, rgba(12,9,22,.62), rgba(12,9,22,.86)), url('assets/worldmap.jpg')";
       document.body.style.backgroundSize = "cover, cover";
       document.body.style.backgroundPosition = "center, center";
     };
-    wm.src='assets/worldmap.png';
+    wm.src='assets/worldmap.jpg';
   })();
 
   document.getElementById('startBtn').onclick=function(){
@@ -212,5 +369,20 @@ body{background:#14101c;color:var(--ink);font-family:"Yu Gothic","Hiragino Sans"
   })();
 })();
 </script>
+<script type="module">
+import {mountReikaDrawer} from './learning-support-preview/reika-drawer.mjs?v=20261004-reika-calm-v3';
+import {createConsultationProvider} from './learning-support-preview/consultation-provider.mjs?v=20261004-reika-calm-v3';
+const host=document.querySelector('#select');
+try {
+  const response=await fetch('./learning-support-preview/catalog.public.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('catalog');
+  const catalog=await response.json();
+  mountReikaDrawer({host,catalog,consultationProvider:createConsultationProvider({endpoint:new URL('./learning-support-preview/chat.php',location.href).href,expectedSnapshot:catalog.snapshotHash})});
+} catch {
+  const fallback=document.createElement('a');fallback.className='sub';fallback.href='./learning-support-preview/consult.html';fallback.textContent='麗夏に相談';
+  host.querySelector('.subrow').append(fallback);
+}
+</script>
+<script defer src="/mcq-site/assets/school-footer.js?v=t0092-plan3"></script>
 </body>
 </html>
