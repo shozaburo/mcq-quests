@@ -16,6 +16,7 @@
 .chapters td:first-child{white-space:nowrap;font-weight:800;color:var(--accent-dark);}
 /* スライド */
 .viewer{position:relative;border-radius:12px;overflow:hidden;background:#111;border:1px solid rgba(0,0,0,.15);}
+.viewer .stage-box{position:relative;}
 .viewer img{display:block;width:100%;height:auto;}
 .viewer .tap{position:absolute;top:0;bottom:0;width:28%;border:none;background:transparent;cursor:pointer;}
 .viewer .tap.prev{left:0;} .viewer .tap.next{right:0;}
@@ -118,6 +119,7 @@
 .legend .sw.sw-done{background:rgba(38,158,96,.65);border:1px solid #6ee7b7;}
 
 /* エリア別リスト表示 */
+.area-list[hidden]{display:none;}
 .area-list{max-width:860px;margin:10px auto 16px;display:flex;flex-direction:column;gap:12px;}
 .alist-loading{text-align:center;color:#c7c1d8;padding:24px;}
 .alist-sec{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;}

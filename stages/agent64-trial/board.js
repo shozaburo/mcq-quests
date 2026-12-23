@@ -47,7 +47,7 @@
     var gates = document.querySelectorAll('#grid .gate');
     for(var g = 0; g < gates.length; g++){
       var gate = gates[g];
-      var gid = gate.querySelector('.qid');
+      var gid = gate.querySelector('.astamp');
       var area = gid ? gid.textContent.trim().charAt(0) : '';
       if(!/^[A-H]$/.test(area)) continue;
       var cnt = st.areaDone[area] || 0;
