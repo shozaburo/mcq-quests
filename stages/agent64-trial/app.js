@@ -1,4 +1,4 @@
-/* エージェント編64 統一版 全64マス（既存64スキルと同じ形式・ナビは大塚麗夏） 2026-12-21 */
+/* エージェント編64 統一版 全64マス（既存64スキルと同じ形式・ナビは大塚麗夏・進捗/称号/XP対応） 2026-12-23 */
 (function(){
   'use strict';
   var A1_SLIDES=["A1 アカウントとアプリを整える","AIはあなたのアカウントで動く","2段階認証は2つ目の鍵","仕事と個人を分けると事故を防げる","公式アプリでPCとスマホをそろえる","3つの道具での違い","アカウントの土台を整え、次のマスへ"];
@@ -16,13 +16,54 @@
   if(!/^[A-H][1-8]$/.test(ID)) ID='A1';
   var QN=['第一問','第二問','第三問','第四問','第五問'];
   var DIR={google:'google64',claude:'claude64',chatgpt:'chatgpt64'};
+  var COURSE_LABEL={google:'Gemini編',claude:'Claude編',chatgpt:'ChatGPT編'};
+  var COURSE_ORDER=['google','claude','chatgpt'];
   var IMG='assets/chara/';
+  var G=window.AGENT64_GAME||null;
   var C=null, QUIZ=[], SLIDES=(window.AGENT64_SLIDES&&window.AGENT64_SLIDES[ID])?window.AGENT64_SLIDES[ID].slice():[], MEDIA={video:false,poster:false,pdf:false,png:0};
   var action, card, img, dlg;
   var slideIdx=0, qi=0, answers=[], picked=null, quizSet=null;
 
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function pad(n){return (n<10?'0':'')+n;}
+  function courseMeta(P){
+    if(!P || P.type!=='links' || !P.cards) return {count:0,names:'',btnLabel:'実践の手順へ',titleLabel:'④ 実践：練習の手順',flowNote:''};
+    var seen={}, list=[];
+    P.cards.forEach(function(p){ if(p.course && !seen[p.course]){ seen[p.course]=true; } });
+    COURSE_ORDER.forEach(function(k){ if(seen[k]) list.push(COURSE_LABEL[k]); });
+    var count=list.length, names=list.join('・');
+    if(count===3){
+      return {
+        count:3, names:names,
+        btnLabel:'詳しい手順へ（3コースのリンク）',
+        titleLabel:'④ 実践：3コースの詳しい手順へ',
+        flowNote:' 実践は、'+names+'の該当するマスで行います。'
+      };
+    }
+    return {
+      count:count, names:names,
+      btnLabel: names ? ('対応コースの詳しい手順へ（'+names+'）') : '詳しい手順へ',
+      titleLabel: names ? ('④ 実践：対応コースの詳しい手順へ（'+names+'）') : '④ 実践：詳しい手順へ',
+      flowNote: names ? (' 実践は、'+names+'の該当するマスで行います。') : ''
+    };
+  }
+  function updateDoneBadge(){
+    var head=document.querySelector('.head');
+    if(!head || !G) return;
+    var st=G.calc(), done=!!(st.data.cells[ID] && st.data.cells[ID].done);
+    var el=document.getElementById('qDonePill');
+    if(done){
+      if(!el){
+        el=document.createElement('span');
+        el.id='qDonePill';
+        el.className='done-pill';
+        el.textContent='✓ クリア済';
+        head.appendChild(el);
+      }
+    }else if(el){
+      el.remove();
+    }
+  }
   function detectMedia(){
     return fetch('data/media.json',{cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }).then(function(d){
       var m=(d && d.media && d.media[ID]) || (ID==='A1' ? {video:true,poster:true,pdf:true,slides:7} : {video:false,poster:false,pdf:false,slides:0});
@@ -50,6 +91,7 @@
   }
   function viewIntro(){
     setGuide('sq_reika_cheer.jpg', C.lines.intro);
+    var cm=courseMeta(C.practice);
     var flow;
     if(MEDIA.video || MEDIA.png){
       flow='① 動画'+' → ② スライド'+(MEDIA.png?'（'+MEDIA.png+'枚）':'')+' → ③ クイズ（5問）→ ④ 結果 → ⑤ '+(C.practice.type==='steps'?'自分で練習する手順':'お使いの道具の詳しい手順へ')+'。';
@@ -58,12 +100,13 @@
     }
     action.innerHTML='<div class="fade"><div class="goalbox"><b>このマスのゴール：</b>'+esc(C.goal)+'</div>'
       +'<button class="btn btn-primary" id="go">教材へ進む</button>'
-      +'<button class="btn btn-ghost" id="toPractice">⚡ '+(C.practice.type==='steps'?'実践の手順へ':'詳しい手順へ（3コースのリンク）')+'</button>'
-      +'<details class="course-rewards"><summary>このマスの流れ</summary><p>'+esc(flow)+(C.practice.type==='links'?' 実践は、Gemini編・Claude編・ChatGPT編の該当するマスで行います。':'')+'</p></details></div>';
+      +'<button class="btn btn-ghost" id="toPractice">⚡ '+esc(cm.btnLabel)+'</button>'
+      +'<details class="course-rewards"><summary>このマスの流れ</summary><p>'+esc(flow)+esc(cm.flowNote)+'</p></details></div>';
     document.getElementById('go').onclick=function(){go('video');};
     document.getElementById('toPractice').onclick=function(){go('practice','#practice');};
   }
   function viewVideo(){
+    if(G && MEDIA.video){ G.markCell(ID,{video:true}); }
     setGuide('sq_reika_normal.jpg', MEDIA.video ? C.lines.video : 'このマスの動画は準備中よ。下の「スライド・解説へ」を押して、先へ進みましょう。クイズと実践は、いま体験できるわ。');
     var body;
     if(MEDIA.video){
@@ -85,29 +128,24 @@
   }
   function viewSlides(){
     var n=MEDIA.png;
+    if(G && n){ G.markCell(ID,{slide:true}); }
     setGuide('sq_reika_normal.jpg', n ? C.lines.slides : 'このマスのスライドは準備中よ。下のボタンから、クイズへ進みましょう。');
-    var body='';
+    var body;
     if(n){
-      var th='';
-      for(var k=0;k<n;k++){ var t=SLIDES[k]||((k+1)+'枚目'); th+='<button type="button" data-k="'+k+'" aria-label="'+(k+1)+'枚目：'+esc(t)+'"><img src="slide/'+ID+'-'+pad(k+1)+'.png" alt="" loading="lazy"><span>'+(k+1)+'</span></button>'; }
-      body='<div style="font-size:.82rem;color:var(--muted);margin-bottom:6px;line-height:1.7">📑 <b>スライド資料</b>（この回の要点。ページ送りできます）　<span id="slideCount" aria-live="polite"></span></div>'
-        +'<div class="viewer" id="viewer"><img id="slideImg" src="slide/'+ID+'-01.png" alt="" width="2800" height="1575">'
-        +'<button class="tap prev" id="tapPrev" type="button" aria-label="前のスライド"></button><button class="tap next" id="tapNext" type="button" aria-label="次のスライド"></button></div>'
-        +'<div class="slidebar"><button class="btn btn-ghost" id="prevBtn" type="button">← 前へ</button><button class="btn btn-blue" id="nextBtn" type="button">次へ →</button></div>'
-        +'<div class="slidetitle" id="slideTitle"></div>'
-        +'<div class="thumbs" id="thumbs" aria-label="スライドのサムネイル">'+th+'</div>'
-        +(MEDIA.pdf?'<a class="btn btn-ghost" href="slide/'+ID+'.pdf" target="_blank" rel="noopener">🔍 スライドを別タブで大きく見る（PDF）</a>':'')
-        +'<p class="hint">スマホでは左右にスワイプしてもめくれます。'+(MEDIA.pdf?'文字が小さいときは「PDF」で大きく見られます。':'')+'</p>';
-    }else if(MEDIA.pdf){
-      body='<p class="hint">スライドの画像は準備中です。PDFでご覧ください。</p><a class="btn btn-ghost" href="slide/'+ID+'.pdf" target="_blank" rel="noopener">🔍 スライドを別タブで大きく見る（PDF）</a>';
+      var tb=''; for(var k=0;k<n;k++){ tb+='<button type="button" data-k="'+k+'" aria-label="'+(k+1)+'枚目"><img src="slide/'+ID+'-'+pad(k+1)+'.png" alt=""></button>'; }
+      var pdfLink=MEDIA.pdf?'<a class="pdf" href="slide/'+ID+'.pdf" target="_blank" rel="noopener">📄 PDFで開く</a>':'';
+      body='<div class="viewer" id="viewer">'
+        +'<div class="stage-box"><img id="slideImg" src="slide/'+ID+'-01.png" alt="スライド 1枚目"><div class="tap prev" id="tapPrev" title="前のスライド"></div><div class="tap next" id="tapNext" title="次のスライド"></div></div>'
+        +'<div class="vbar"><button type="button" id="prevBtn">← 前へ</button><span class="vcount" id="slideCount">1 / '+n+'</span><span class="vtitle" id="slideTitle"></span><button type="button" id="nextBtn">次へ →</button>'+pdfLink+'</div>'
+        +'<div class="thumbs" id="thumbs">'+tb+'</div></div>';
     }else{
-      body=pendingBox('動画・スライド');
+      body=pendingBox('スライド');
     }
     action.innerHTML='<div class="fade">'+body
-      +'<button class="btn btn-primary" id="aWatched">5問クイズへ</button>'
-      +'<button class="btn btn-ghost" id="aSkip">クイズを飛ばして'+(C.practice.type==='steps'?'実践の手順へ':'詳しい手順へ')+'</button>'
+      +'<button class="btn btn-primary" id="aQuiz">📝 理解度クイズ（5問）へ進む</button>'
+      +'<button class="btn btn-ghost" id="aSkip">⚡ クイズをとばして'+(C.practice.type==='steps'?'実践の手順へ':'詳しい手順へ')+'</button>'
       +'<button class="btn btn-ghost" id="backVideo">動画に戻る</button></div>';
-    document.getElementById('aWatched').onclick=function(){ startQuiz(QUIZ.map(function(_,k){return k;})); };
+    document.getElementById('aQuiz').onclick=function(){ startQuiz(QUIZ.map(function(_,k){return k;})); };
     document.getElementById('aSkip').onclick=function(){go('practice','#practice');};
     document.getElementById('backVideo').onclick=function(){go('video');};
     if(!n) return;
@@ -173,11 +211,29 @@
     var right=[], wrong=[];
     quizSet.forEach(function(k,n){ if(answers[n]===QUIZ[k].answer) right.push(k); else wrong.push([k,answers[n]]); });
     var total=quizSet.length, r=right.length;
+    var xpRows='', titleBanner='';
+    if(G){
+      var before=G.calc();
+      var isFull=(total===QUIZ.length);
+      var after=G.markCell(ID,{
+        quizBest: isFull ? r : Math.max((before.data.cells[ID]&&before.data.cells[ID].quizBest)||0, r),
+        perfect: isFull && r===total,
+        done: true
+      });
+      updateDoneBadge();
+      var gain=after.xp-before.xp;
+      xpRows='<div class="rrow"><span>✨ 経験値</span><span>'+after.xp+' XP'+(gain>0?' <em class="xp-gain">（+'+gain+' XP）</em>':'')+'</span></div>'
+        +'<div class="rrow"><span>🏅 現在の称号</span><span>'+esc(after.title.name)+'（'+after.doneCount+' / 64）</span></div>';
+      if(after.titleIdx>before.titleIdx){
+        titleBanner='<div class="title-up"><b>🎉 新しい称号を獲得！「'+esc(after.title.name)+'」</b><p>'+esc(after.title.praise)+'</p></div>';
+      }
+    }
     if(r===total) setGuide('sq_reika_cheer.jpg', C.lines.resultPerfect);
     else setGuide('sq_reika_normal.jpg', total+'問中 '+r+'問正解よ。まちがえたところは下にまとめておいたわ。見直したら、その問題だけ解き直してみましょう。');
     var w=wrong.map(function(x){var k=x[0],q=QUIZ[k];return '<div class="witem"><b>'+QN[k]+'　'+esc(q.q)+'</b><div class="wa">✕ あなた：'+(x[1]===null?'（未回答）':(x[1]+1)+'. '+esc(q.choices[x[1]]))+'</div><div class="wc">◯ 正解　：'+(q.answer+1)+'. '+esc(q.choices[q.answer])+'</div><div class="we">💡 '+esc(q.explain)+'</div></div>';}).join('');
     action.innerHTML='<div class="fade"><div class="score-wrap"><p class="score-big">'+r+' / '+total+'</p></div>'
-      +'<div class="resultbox"><b>📈 きみの成果</b><div class="rrow"><span>🎯 クイズ正解</span><span>'+r+' / '+total+'</span></div></div>'
+      +titleBanner
+      +'<div class="resultbox"><b>📈 きみの成果</b><div class="rrow"><span>🎯 クイズ正解</span><span>'+r+' / '+total+'</span></div>'+xpRows+'</div>'
       +(wrong.length?'<div class="wrongbox"><b>📝 ここが分かれ目（'+wrong.length+'問）</b>'+w+'</div>':'')
       +(wrong.length?'<button class="btn btn-blue" id="redoWrong">🎯 まちがえた'+wrong.length+'問だけ解き直す</button>':'')
       +'<button class="btn btn-ghost" id="redoAll">はじめから挑む</button>'
@@ -189,8 +245,9 @@
     document.getElementById('backMat').onclick=function(){ slideIdx=0; go('slides'); };
   }
   function viewPractice(){
+    if(G){ G.markCell(ID,{done:true}); updateDoneBadge(); }
     setGuide('sq_reika_cheer.jpg', C.lines.practice);
-    var P=C.practice, body='', memo='';
+    var P=C.practice, cm=courseMeta(P), body='', memo='';
     if(P.type==='links'){
       var h=P.cards.map(function(p){
         return '<div class="link"><span class="cbadge '+p.course+'">'+p.badge+'</span><h3>'+esc(p.name)+'</h3><div class="acts">'
@@ -198,8 +255,7 @@
           +'<a class="btn btn-ghost" href="demo-dest.html?course='+p.course+'&id='+p.id+'&from=agent-'+ID+'">戻り方デモ</a></div>'
           +'<details class="cardmemo"><summary>この手順で練習すること</summary><p>'+esc(p.desc)+'</p></details></div>';
       }).join('');
-      body='<div class="ptitle">④ 実践：3コースの詳しい手順へ</div>'
-        +''
+      body='<div class="ptitle">'+esc(cm.titleLabel)+'</div>'
         +'<div class="links">'+h+'</div>';
       memo='<details class="memo"><summary><strong>戻り方について（比較メモ）</strong></summary>'
         +'<p>「詳しい手順を開く（別タブ）」は、今の本番コースページを別タブで開きます。読み終わったら、このタブに戻ってください。</p>'
@@ -210,17 +266,34 @@
         +'<tr><td>コース側の変更</td><td>リンク元がエージェント編のときだけ戻りバーを出す小さな追加が必要</td><td>コース側は変えなくてよい</td></tr></table></details>';
     }else{
       body='<div class="ptitle">④ 実践：練習の手順</div>'
-        +''
         +'<details class="memo pstepsbox" open><summary><strong>練習の手順（'+P.steps.length+'つ）を見る</strong></summary><ol class="psteps">'+P.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol></details>';
     }
     var nx=C.next;
     var nextHtml = nx ? (nx.id===ID ? '' : '<li><strong>次の'+nx.id+'へ</strong>：'+esc(nx.name)+'　<a class="btn btn-ghost btn-small" href="quest.html?id='+nx.id+'">'+nx.id+' をはじめる →</a></li>')
                       : '<li><strong>64マスの終わり</strong>：学んだことを、自分の仕事で少しずつ使っていきましょう。</li>';
     var review='<details class="review memo"><summary><b>ふりかえり'+(nx?' → '+nx.id+'へ':'')+'</b></summary><ol><li><strong>確認リストを見直す</strong>：'+esc(C.review.join('・'))+'</li><li><strong>できたことを書き残す</strong>：どの道具で、どこまでできたか</li>'+nextHtml+'</ol></details>';
-    action.innerHTML='<div class="fade" id="practice">'+body+memo+review
+    var doneBar='';
+    if(G){
+      var st=G.calc(), isDone=!!(st.data.cells[ID] && st.data.cells[ID].done);
+      doneBar='<div class="done-toggle-bar"><button type="button" class="done-toggle'+(isDone?' on':'')+'" id="toggleDoneBtn" aria-pressed="'+(isDone?'true':'false')+'">'+(isDone?'✓ このマスはクリア済み（タップで解除）':'☐ このマスを「できた！」にする')+'</button><span class="done-meta">'+st.xp+' XP ｜ '+esc(st.title.name)+'</span></div>';
+    }
+    action.innerHTML='<div class="fade" id="practice">'+body+memo+review+doneBar
       +'<button class="btn btn-ghost" id="backQuiz">クイズの結果に戻る</button>'
       +'<a class="btn btn-ghost" href="index.html">🗾 エージェント編64 の一覧へ</a></div>';
     document.getElementById('backQuiz').onclick=function(){ if(quizSet && answers.length && answers.every(function(a){return a!==null;})) go('result'); else go('slides'); };
+    var tbtn=document.getElementById('toggleDoneBtn');
+    if(tbtn && G){
+      tbtn.onclick=function(){
+        var nextSt=G.toggleDone(ID);
+        updateDoneBadge();
+        var d=!!(nextSt.data.cells[ID] && nextSt.data.cells[ID].done);
+        tbtn.classList.toggle('on', d);
+        tbtn.setAttribute('aria-pressed', d?'true':'false');
+        tbtn.textContent=d?'✓ このマスはクリア済み（タップで解除）':'☐ このマスを「できた！」にする';
+        var dm=document.querySelector('.done-meta');
+        if(dm) dm.textContent=nextSt.xp+' XP ｜ '+nextSt.title.name;
+      };
+    }
   }
   function render(step){
     setStepper(step);
@@ -233,6 +306,7 @@
     document.getElementById('qName').textContent=C.short;
     document.title=ID+' '+C.short+' | エージェント編64 試作 | みんなのAI実践塾';
     QUIZ=C.quiz;
+    updateDoneBadge();
     detectMedia().then(function(){
       var h=(location.hash||'').replace('#','');
       if(h==='practice') render('practice');

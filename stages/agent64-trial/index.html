@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>エージェント編64 試作（全64マス） | みんなのAI実践塾</title>
-<link rel="stylesheet" href="assets/board.css?v=5">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="assets/board.css?v=6">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="icon" href="/favicon.ico" sizes="any">
 </head>
 <body class="board-page">
@@ -23,15 +23,30 @@
     <div class="rk-bub">
       <div class="rk-nm">大塚麗夏<small>AI実践塾ガイド</small></div>
       <p>ようこそ、<b>エージェント編64</b>へ。ここは、AIに仕事を任せる力を、64のマスでひとつずつ身につけるところよ。</p>
-      <p>マスを押すと、<b>動画 → スライド → クイズ → お使いの道具の詳しい手順</b>の順に進むわ。どのマスも開けるわ。動画やスライドがまだのマスでも、<b>クイズと実践は先行して体験できる</b>のよ。</p>
-      <p class="rk-cta"><a class="rk-btn" href="quest.html?id=A1">A1 をはじめる →</a></p>
+      <p>マスを押すと、<b>動画 → スライド → クイズ → お使いの道具の詳しい手順</b>の順に進むわ。全64マスの動画とスライドがそろっているから、気になるところから進めてみてね。</p>
+      <p class="rk-cta"><a class="rk-btn" id="rkNextBtn" href="quest.html?id=A1">A1 をはじめる →</a></p>
     </div>
   </div>
 
-  <div class="overall">
-    <span class="lbl">開けるマス</span>
-    <div class="bar"><i style="width:100%"></i></div>
-    <span class="val">64 / 64</span>
+  <div class="status-panel" id="statusPanel" aria-label="学習の進み具合">
+    <div class="status-top">
+      <div class="status-title"><span class="st-lbl">称号</span><strong id="curTitle">AI実践はじめの一歩</strong></div>
+      <div class="status-metrics">
+        <span class="st-xp"><b id="curXp">0</b> XP</span>
+        <span class="st-done">クリア <b id="doneCnt">0</b> / 64</span>
+      </div>
+    </div>
+    <div class="overall status-overall">
+      <div class="bar"><i id="progBar" style="width:0%"></i></div>
+      <span class="val" id="progPct">0%</span>
+    </div>
+    <div class="status-foot">
+      <span class="st-next" id="nextTitleHint">次の称号まで あと1マス</span>
+      <div class="view-sw" role="group" aria-label="表示の切り替え">
+        <button type="button" class="vbtn on" id="btnBoard" aria-pressed="true">🗺️ 9×9マンダラ</button>
+        <button type="button" class="vbtn" id="btnList" aria-pressed="false">📋 エリア別リスト</button>
+      </div>
+    </div>
   </div>
 
   <div class="board-scroll"><div class="grid" id="grid" style="background-image:linear-gradient(rgba(20,12,34,.55),rgba(20,12,34,.55)),url('assets/board.jpg');">
@@ -118,11 +133,16 @@
 <a class="cell qcell open" href="quest.html?id=H8" title="H8 会社の仕組みをAIで回す（チーム用のAI社員を置く）"><span class="qid">H8</span><span class="nm">会社の仕組みをAIで回す</span><span class="step">8</span><span class="go">▶ ひらく</span></a>
   </div></div>
 
+  <div class="area-list" id="areaList" hidden></div>
+
   <div class="legend">
     <div class="item"><div class="mini"><span>6</span><span>3</span><span>7</span><span>2</span><span class="c">★</span><span>4</span><span>5</span><span>1</span><span>8</span></div>マンダラの型　（①→⑧の順で進む）</div>
-    <div class="item"><span class="sw" style="background:rgba(245,124,0,.55);border:1px solid #ffd54f"></span>開けるマス（動画・スライドがまだのマスは、クイズと実践を先行体験できます）</div>
+    <div class="item"><span class="sw" style="background:rgba(245,124,0,.55);border:1px solid #ffd54f"></span>未クリアのマス（全64マス：動画・スライド・クイズ・実践あり）</div>
+    <div class="item"><span class="sw sw-done"></span>クリア済みのマス（✓）</div>
   </div>
-  <footer>みんなのAI実践塾 ｜ エージェント編64 試作（全64マス）・本番未反映　2026-12-21</footer>
+  <footer>みんなのAI実践塾 ｜ エージェント編64 試作（全64マス）・本番未反映　2026-12-23</footer>
 </div>
+<script src="data/titles.js?v=1"></script>
+<script src="board.js?v=6"></script>
 </body>
 </html>
