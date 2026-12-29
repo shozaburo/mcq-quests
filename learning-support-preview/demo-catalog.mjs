@@ -1,0 +1,7 @@
+// Fictional public-catalog fixture. Not an operational ledger or schedule.
+export const demoCatalog={schemaVersion:'1.0',status:'migration-candidate',snapshotHash:'fictional-ui-fixture-v1',generatedAt:'2026-10-04T06:00:00Z',lessons:[
+  {goalId:'θ',qid:'A1',course:'chatgpt64',title:'AIに伝える目的を整理する（表示例）',objective:'依頼したいことを短く、具体的な言葉にまとめます。',lessonUrl:'https://example.invalid/fixture/theta-a1',nextMorningDate:null,reviewStatus:'verified',prerequisites:[],materials:[{kind:'slide',label:'スライド（表示例）',url:'https://example.invalid/fixture/theta-a1-slide'}]},
+  {goalId:'β',qid:'A1',course:'google64',title:'スプレッドシートで仕事を整える（表示例）',objective:'表の役割を理解し、毎日の記録を整理します。',lessonUrl:'https://example.invalid/fixture/beta-a1',nextMorningDate:null,reviewStatus:'verified',prerequisites:[],materials:[{kind:'video',label:'動画（表示例）',url:'https://example.invalid/fixture/beta-a1-video'}]},
+  {goalId:'γ',qid:'A1',course:'claude64',title:'議事録の要点をつかむ（表示例）',objective:'決まったことと次に取り組むことを分けます。',lessonUrl:'https://example.invalid/fixture/gamma-a1',nextMorningDate:null,reviewStatus:'verified',prerequisites:[],materials:[{kind:'slide',label:'スライド（表示例）',url:'https://example.invalid/fixture/gamma-a1-slide'}]},
+  {goalId:'θ',qid:'A2',course:'chatgpt64',title:'次の単元（内容未確認の表示例）',objective:'内容確認を待っている教材です。',lessonUrl:'https://example.invalid/fixture/theta-a2',nextMorningDate:null,reviewStatus:'unreviewed',prerequisites:[],materials:[]}
+]};
