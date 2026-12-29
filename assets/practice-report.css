@@ -1,0 +1,27 @@
+/* 実践報告（エージェント編64・PCスキル64）。既存コースの engine.js は読み込まない。 */
+.mcq-pr{margin-top:12px;text-align:left;color:inherit}
+.mcq-pr h2{font-size:1.05rem;margin:0 0 8px}
+.mcq-pr .mcq-pr-meta{font-size:.86rem;line-height:1.7;margin:0 0 8px}
+.mcq-pr .mcq-pr-goal{background:rgba(255,248,225,.95);border:1px solid #f0c36d;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:.86rem;line-height:1.7;color:#3e3424}
+.mcq-pr ul,.mcq-pr ol{margin:6px 0 8px;padding-left:1.3em;font-size:.86rem;line-height:1.7}
+.mcq-pr .mcq-pr-hide{background:#fff3e0;border:1px solid #ffcc80;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:.84rem;line-height:1.7;color:#6d4c1b}
+.mcq-pr .mcq-pr-split{font-size:.8rem;line-height:1.7;color:#555;margin:8px 0}
+.mcq-pr label{display:block;font-weight:800;font-size:.82rem;margin:10px 0 4px}
+.mcq-pr textarea,.mcq-pr input[type=url],.mcq-pr input[type=text]{width:100%;box-sizing:border-box;border:1px solid #cfd8e3;border-radius:8px;padding:8px 10px;font:inherit}
+.mcq-pr textarea{min-height:84px;resize:vertical}
+.mcq-pr .mcq-pr-drop{border:2px dashed #90a4ae;border-radius:12px;padding:12px;text-align:center;cursor:pointer;margin:6px 0;background:#fafafa;color:#333}
+.mcq-pr .mcq-pr-drop strong{display:block}
+.mcq-pr .mcq-pr-drop span{display:block;font-size:.78rem;margin-top:4px;line-height:1.6}
+.mcq-pr img.mcq-pr-thumb{max-width:100%;max-height:220px;border-radius:10px;border:1px solid #cfd8e3;margin:6px auto}
+.mcq-pr .mcq-pr-status{font-size:.82rem;line-height:1.6;margin:6px 0}
+.mcq-pr .mcq-pr-pending{background:#eef5ff;border:2px solid #8cb6e8;border-radius:12px;padding:12px;margin-top:8px}
+.mcq-pr .mcq-pr-pending h3{margin:0 0 6px;font-size:1rem}
+.mcq-pr button{font:inherit;cursor:pointer}
+.mcq-pr .mcq-pr-actions{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.mcq-pr .mcq-pr-actions button{border:0;border-radius:10px;padding:10px 12px;font-weight:800}
+.mcq-pr .mcq-pr-submit{background:#1b5e20;color:#fff}
+.mcq-pr .mcq-pr-back{background:#fff;color:#455;border:1px solid #cfd8e3 !important}
+.mcq-pr .mcq-pr-login{background:#fff8e1;border:1px solid #f0c36d;border-radius:10px;padding:8px 10px;font-size:.84rem;line-height:1.7;color:#3e3424}
+.quest-page .mcq-pr .mcq-pr-goal,.quest-page .mcq-pr .mcq-pr-hide,.quest-page .mcq-pr .mcq-pr-login{color:#3e3424}
+#dlg .mcq-pr{color:#222}
+#dlg .box{max-width:640px;max-height:92vh;overflow:auto}
