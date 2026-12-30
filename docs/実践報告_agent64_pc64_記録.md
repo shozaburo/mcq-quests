@@ -37,6 +37,10 @@ Claude編・ChatGPT編・Gemini編の既存の仕組みを再利用し、新し�
 - `learning-support-preview/` の静的ファイル、`assets/school-footer.js`、`assets/quest-recordings.js` を本番から回収した
 - `catalog-current.php` と `chat.php` は実行結果だけが返り、ソースは回収できていない
 
+## AI確認（2026-12-30）
+
+画像は保存せず、判定と画面の文章記録だけを残す方式に変えました。詳細は `docs/実践報告_AI確認_設定と戻し方.md` を見てください。
+
 ## 反映
 
 - Xserver への公開は手動ワークフローのみ。`main` へのマージだけでは本番 Xserver は更新されない
