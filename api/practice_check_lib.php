@@ -608,6 +608,15 @@ function pc_status_label($status) {
   return $status;
 }
 
+function pc_verdict_label($verdict) {
+  $verdict = strtolower(trim((string)$verdict));
+  if ($verdict === 'match') return '合っている';
+  if ($verdict === 'partial') return '一部合っている';
+  if ($verdict === 'uncertain') return '判断が難しい';
+  if ($verdict === 'mismatch') return 'はっきり違う';
+  return '判定なし';
+}
+
 function pc_public_status($record) {
   return array(
     'ok' => true,

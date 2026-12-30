@@ -259,6 +259,8 @@ ok($code === 401, '認証なしの講師画面は拒否');
 list($code, $raw) = http_get('http://127.0.0.1:'.$sitePort.'/api/review/practice.php', '', 'teacher:secret');
 ok($code === 200 && strpos($raw, '講師確認待ち') === false, '講師画面が開く');
 ok(strpos($raw, 'C1') !== false && strpos($raw, '画面の説明') !== false, '講師画面にマスと説明が出る');
+ok(strpos($raw, 'はっきり違う') !== false && strpos($raw, 'mismatch') === false, '講師画面の判定は日本語');
+ok(strpos($raw, 'このマスが案内している関連手順') === false, '講師画面に関連手順の編集メモは出ない');
 ok(strpos($raw, '撮影時刻') !== false, '講師画面に撮影時刻が出る');
 preg_match('/PHPSESSID=([^;]+)/', $raw, $cm);
 $cookie = isset($cm[1]) ? 'PHPSESSID='.$cm[1] : '';

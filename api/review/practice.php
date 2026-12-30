@@ -70,7 +70,7 @@ pre{white-space:pre-wrap;background:#f7f9fc;border:1px solid #e3eaf3;border-radi
 <?php foreach ($rows as $r): ?>
 <section class="card">
 <strong><?php echo h($r['courseName']); ?> ／ <?php echo h($r['qid']); ?> <?php echo h($r['title']); ?></strong>
-<br><small><?php echo h($r['submittedAt']); ?> ｜ <?php echo h($r['nickname']); ?> ｜ 点数 <?php echo h($r['score']); ?> ｜ <?php echo h($r['verdict']); ?></small>
+<br><small><?php echo h($r['submittedAt']); ?> ｜ <?php echo h($r['nickname']); ?> ｜ 点数 <?php echo h($r['score']); ?> ｜ <?php echo h(pc_verdict_label(isset($r['verdict']) ? $r['verdict'] : '')); ?></small>
 <dl>
 <dt>このマスで実践すること</dt><dd><?php echo h($r['goal']); ?></dd>
 <dt>確認項目</dt><dd><?php echo h(is_array($r['items']) ? implode(' / ', $r['items']) : ''); ?></dd>

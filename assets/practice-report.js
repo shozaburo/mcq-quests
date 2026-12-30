@@ -310,11 +310,6 @@
     if(guide.steps && guide.steps.length){
       html += '<p class="mcq-pr-meta"><b>教材にある練習の手順</b></p><ol>' + guide.steps.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
     }
-    if(guide.related && guide.related.length){
-      html += '<p class="mcq-pr-meta"><b>このマスが案内している関連手順</b></p><ul>' + guide.related.map(function(x){
-        return '<li>' + esc(x.name || '') + (x.desc ? '：' + esc(x.desc) : '') + '</li>';
-      }).join('') + '</ul>';
-    }
     html += '<div class="mcq-pr-hide"><b>機密情報の扱い</b><br>' + esc(confidential || '') + '</div>';
     if(aiOn()){
       html += '<div class="mcq-pr-ai"><b>送る前に知っておいてほしいこと</b><br>'
