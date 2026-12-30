@@ -101,7 +101,7 @@ function pc_config() {
   if ($cfg !== null) return $cfg;
   $file = pc_load_file_config();
   $cfg = array(
-    'geminiModel' => isset($file['geminiModel']) ? (string)$file['geminiModel'] : 'gemini-2.0-flash',
+    'geminiModel' => isset($file['geminiModel']) ? (string)$file['geminiModel'] : 'gemini-3.5-flash-lite',
     'mismatchMaxScore' => isset($file['mismatchMaxScore']) ? (int)$file['mismatchMaxScore'] : 40,
     'awardPractice' => !empty($file['awardPractice']),
     'rateLimitPerHour' => isset($file['rateLimitPerHour']) ? (int)$file['rateLimitPerHour'] : 12,
@@ -488,23 +488,33 @@ function pc_build_prompt($criteria) {
   return $prompt;
 }
 
+function pc_gemini_answer_text($decoded) {
+  if (!is_array($decoded) || empty($decoded['candidates'][0]['content']['parts']) || !is_array($decoded['candidates'][0]['content']['parts'])) {
+    return '';
+  }
+  $text = '';
+  foreach ($decoded['candidates'][0]['content']['parts'] as $part) {
+    if (!is_array($part)) continue;
+    if (!empty($part['thought'])) continue;
+    if (isset($part['text']) && (string)$part['text'] !== '') $text .= (string)$part['text'];
+  }
+  return $text;
+}
+
 function pc_call_gemini($raw, $mime, $criteria) {
   $key = pc_gemini_key();
   if ($key === '') return array('ok'=>false, 'error'=>'missing_key');
   $cfg = pc_config();
   $model = $cfg['geminiModel'];
   $url = pc_gemini_endpoint($model);
-  if (strpos($url, 'generativelanguage.googleapis.com') !== false) {
-    $url .= (strpos($url, '?') === false ? '?' : '&').'key='.rawurlencode($key);
-  }
   $payload = array(
     'contents' => array(
       array(
         'role' => 'user',
         'parts' => array(
           array('text' => pc_build_prompt($criteria)),
-          array('inline_data' => array(
-            'mime_type' => $mime,
+          array('inlineData' => array(
+            'mimeType' => $mime,
             'data' => base64_encode($raw)
           ))
         )
@@ -512,10 +522,17 @@ function pc_call_gemini($raw, $mime, $criteria) {
     ),
     'generationConfig' => array(
       'temperature' => 0.1,
-      'responseMimeType' => 'application/json'
+      'responseMimeType' => 'application/json',
+      'thinkingConfig' => array(
+        'thinkingLevel' => 'minimal',
+        'includeThoughts' => false
+      )
     )
   );
-  $headers = array('Content-Type: application/json');
+  $headers = array(
+    'Content-Type: application/json',
+    'x-goog-api-key: '.$key
+  );
   if (strpos($url, 'generativelanguage.googleapis.com') === false) {
     $headers[] = 'X-Mcq-Mock: 1';
   }
@@ -524,18 +541,28 @@ function pc_call_gemini($raw, $mime, $criteria) {
     return array('ok'=>false, 'error'=>'ai_http');
   }
   $decoded = json_decode($body, true);
-  $text = '';
-  if (is_array($decoded) && isset($decoded['candidates'][0]['content']['parts'][0]['text'])) {
-    $text = (string)$decoded['candidates'][0]['content']['parts'][0]['text'];
-  } elseif (is_array($decoded) && isset($decoded['score'])) {
-    $parsed = $decoded;
-    return pc_normalize_ai($parsed);
-  } else {
-    $text = (string)$body;
+  $text = pc_gemini_answer_text($decoded);
+  if ($text === '' && is_array($decoded) && isset($decoded['score'])) {
+    return pc_normalize_ai($decoded);
   }
+  if ($text === '') $text = (string)$body;
   $parsed = pc_extract_json_object($text);
   if (!is_array($parsed)) return array('ok'=>false, 'error'=>'ai_bad_json');
   return pc_normalize_ai($parsed);
+}
+
+function pc_review_user() {
+  if (!empty($_SERVER['PHP_AUTH_USER'])) return (string)$_SERVER['PHP_AUTH_USER'];
+  if (!empty($_SERVER['REMOTE_USER'])) return (string)$_SERVER['REMOTE_USER'];
+  if (!empty($_SERVER['REDIRECT_REMOTE_USER'])) return (string)$_SERVER['REDIRECT_REMOTE_USER'];
+  return '';
+}
+
+function pc_require_review_user() {
+  if (pc_review_user() === '') {
+    header('WWW-Authenticate: Basic realm="MCQ Evidence Review"');
+    pc_error('講師としてログインしてください。', 401);
+  }
 }
 
 function pc_normalize_ai($parsed) {

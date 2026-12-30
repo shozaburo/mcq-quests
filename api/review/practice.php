@@ -1,5 +1,6 @@
 <?php
 require dirname(__DIR__).'/practice_check_lib.php';
+pc_require_review_user();
 session_start();
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -40,7 +41,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     pc_error('判定を選んでください。', 400);
   }
   $record['reviewedAt'] = pc_format_jst(pc_now_jst());
-  $record['reviewer'] = isset($_SERVER['PHP_AUTH_USER']) ? $_SERVER['PHP_AUTH_USER'] : 'teacher';
+  $record['reviewer'] = pc_review_user();
+  unset($record['tokenCipher']);
   pc_save_record($record);
 }
 

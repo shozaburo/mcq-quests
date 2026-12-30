@@ -118,7 +118,6 @@ $record = array(
   'memberId' => $memberId,
   'nickname' => (string)(isset($me['member']['nick']) ? $me['member']['nick'] : ''),
   'tokenHash' => hash('sha256', $token),
-  'tokenCipher' => pc_encrypt_token($token),
   'goalId' => $goalId,
   'courseName' => $criteria['courseName'],
   'qid' => $qid,
@@ -142,6 +141,7 @@ $record = array(
   'width' => $info[0],
   'height' => $info[1]
 );
+if ($status === 'lecturer_review') $record['tokenCipher'] = pc_encrypt_token($token);
 
 if ($status === 'verified') {
   list($pct, $step) = pc_verified_pct_step();

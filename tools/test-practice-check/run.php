@@ -52,15 +52,25 @@ function http_json($url, $payload) {
   return array($code, json_decode($body, true), $body);
 }
 
-function http_get($url, $cookie) {
+function http_get($url, $cookie, $userpwd) {
   $ch = curl_init($url);
   curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
   curl_setopt($ch, CURLOPT_HEADER, true);
   if ($cookie) curl_setopt($ch, CURLOPT_COOKIE, $cookie);
+  if ($userpwd) curl_setopt($ch, CURLOPT_USERPWD, $userpwd);
   $raw = curl_exec($ch);
   $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
   curl_close($ch);
   return array($code, $raw);
+}
+
+function record_by_qid($goalId, $qid) {
+  global $private;
+  foreach (glob($private.'/records/*.json') as $path) {
+    $row = json_decode((string)file_get_contents($path), true);
+    if (is_array($row) && $row['goalId'] === $goalId && $row['qid'] === $qid) return $row;
+  }
+  return null;
 }
 
 function start_server($cmd, $log) {
@@ -166,6 +176,8 @@ list($code, $res) = http_json($checkUrl, array(
 ok($code === 200 && !empty($res['ok']) && $res['status'] === 'verified', '一致は確認済み');
 $rep = last_report();
 ok($rep && $rep['pct'] === '0' && $rep['step'] === 'practice_verified' && $rep['evidenceUrl'] === '', '確認済みは pct=0 / practice_verified / evidenceUrl空');
+$verifiedRow = record_by_qid('agent64', 'A2');
+ok($verifiedRow && empty($verifiedRow['tokenCipher']), '確認済み記録に tokenCipher を残さない');
 ok($rep && strpos($rep['note'], '画面の説明:') !== false && strpos($rep['note'], '撮影時刻:') !== false, 'noteに説明と撮影時刻がある');
 ok($rep && strpos($rep['note'], 'test@example.com') === false && strpos($rep['note'], '090-1234-5678') === false, 'noteからメールと電話を伏せる');
 ok($rep && strpos($rep['note'], 'M001') === false && strpos($rep['note'], 'token-a') === false, 'noteに会員IDとトークンを入れない');
@@ -203,6 +215,8 @@ list($code, $res) = http_json($checkUrl, array(
 ok(!empty($res['ok']) && $res['status'] === 'lecturer_review', 'はっきり不一致は講師確認待ち');
 $rep = last_report();
 ok($rep && $rep['step'] === 'practice_review' && $rep['pct'] === '0', '講師確認待ちは practice_review');
+$reviewRow = record_by_qid('agent64', 'C1');
+ok($reviewRow && !empty($reviewRow['tokenCipher']), '講師確認待ちだけ tokenCipher を持つ');
 
 /* AIエラー・鍵なしは合格にしない */
 set_mode('error');
@@ -240,7 +254,9 @@ list($code, $res) = http_json($checkUrl, array('action'=>'status', 'token'=>'tok
 ok(!empty($res['verified']) && $res['status'] === 'verified', '本人は確認済みを再取得できる');
 
 /* 講師画面 */
-list($code, $raw) = http_get('http://127.0.0.1:'.$sitePort.'/api/review/practice.php', '');
+list($code, $raw) = http_get('http://127.0.0.1:'.$sitePort.'/api/review/practice.php', '', '');
+ok($code === 401, '認証なしの講師画面は拒否');
+list($code, $raw) = http_get('http://127.0.0.1:'.$sitePort.'/api/review/practice.php', '', 'teacher:secret');
 ok($code === 200 && strpos($raw, '講師確認待ち') === false, '講師画面が開く');
 ok(strpos($raw, 'C1') !== false && strpos($raw, '画面の説明') !== false, '講師画面にマスと説明が出る');
 ok(strpos($raw, '撮影時刻') !== false, '講師画面に撮影時刻が出る');
@@ -257,6 +273,7 @@ curl_setopt($ch, CURLOPT_POST, true);
 curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query(array('csrf'=>'bad', 'id'=>$rid, 'decision'=>'verified')));
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_COOKIE, $cookie);
+curl_setopt($ch, CURLOPT_USERPWD, 'teacher:secret');
 $bad = curl_exec($ch);
 $badCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 curl_close($ch);
@@ -267,11 +284,14 @@ curl_setopt($ch, CURLOPT_POST, true);
 curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query(array('csrf'=>$csrf, 'id'=>$rid, 'decision'=>'verified')));
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_COOKIE, $cookie);
+curl_setopt($ch, CURLOPT_USERPWD, 'teacher:secret');
 $approved = curl_exec($ch);
 curl_close($ch);
 ok(strpos($approved, '確認済みとして記録しました') !== false, '講師が確認済みにできる');
 $rep = last_report();
 ok($rep && $rep['step'] === 'practice_verified' && $rep['qid'] === 'C1', '講師承認は practice_verified');
+$approvedRow = record_by_qid('agent64', 'C1');
+ok($approvedRow && empty($approvedRow['tokenCipher']), '講師判定後は tokenCipher を消す');
 
 /* 再提出用にもう一件 mismatch */
 set_mode('mismatch');
@@ -279,7 +299,7 @@ http_json($checkUrl, array(
   'action'=>'check', 'token'=>'token-a', 'goalId'=>'pc64', 'qid'=>'B1',
   'imageBase64'=>$img
 ));
-list($code, $raw) = http_get('http://127.0.0.1:'.$sitePort.'/api/review/practice.php', $cookie);
+list($code, $raw) = http_get('http://127.0.0.1:'.$sitePort.'/api/review/practice.php', $cookie, 'teacher:secret');
 preg_match('/name="csrf" value="([^"]+)"/', $raw, $cs);
 $csrf = isset($cs[1]) ? $cs[1] : '';
 preg_match('/name="id" value="([a-f0-9]{32})"/', $raw, $idm);
@@ -289,9 +309,12 @@ curl_setopt($ch, CURLOPT_POST, true);
 curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query(array('csrf'=>$csrf, 'id'=>$rid, 'decision'=>'resubmit', 'reason'=>'課題の画面が写っていません')));
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_COOKIE, $cookie);
+curl_setopt($ch, CURLOPT_USERPWD, 'teacher:secret');
 $rej = curl_exec($ch);
 curl_close($ch);
 ok(strpos($rej, '要再提出として記録しました') !== false, '講師が再提出を求められる');
+$retryRow = record_by_qid('pc64', 'B1');
+ok($retryRow && empty($retryRow['tokenCipher']), '再提出判定後も tokenCipher を消す');
 list($code, $st) = http_json($checkUrl, array('action'=>'status', 'token'=>'token-a', 'goalId'=>'pc64', 'qid'=>'B1'));
 ok($st && $st['status'] === 'resubmit', '学習者は要再提出を再取得できる');
 
@@ -309,7 +332,11 @@ ok(count($imgs) === 0 && !$siteTmp, '画像ファイルも data URL も残って
 
 $aiDump = (string)file_get_contents($aiLog);
 ok(strpos($aiDump, 'token-a') === false && strpos($aiDump, 'M001') === false && strpos($aiDump, 'テスト太郎') === false, 'AIへ名前・会員ID・トークンを送らない');
-ok(strpos($aiDump, 'inline_data') !== false, 'AIへは画像本体をメモリから渡す');
+ok(strpos($aiDump, 'inlineData') !== false, 'AIへは画像本体をメモリから渡す');
+ok(strpos($aiDump, 'x-goog-api-key') === false && strpos($aiDump, '"hasKeyHeader":1') !== false, '鍵はヘッダーで送りURLに載せない');
+ok(strpos($aiDump, 'key=') === false && strpos($aiDump, 'responseMimeType') !== false, 'JSON出力の指定があり鍵はクエリに無い');
+$libSrc = (string)file_get_contents($root.'/api/practice_check_lib.php');
+ok(strpos($libSrc, 'gemini-3.5-flash-lite') !== false && strpos($libSrc, 'gemini-2.0-flash') === false, '既定モデルは gemini-3.5-flash-lite');
 
 /* 鍵なしは合格にしない */
 foreach ($pids as $pid) if ($pid) posix_kill($pid, 9);

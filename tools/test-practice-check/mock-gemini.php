@@ -7,9 +7,33 @@ $delay = getenv('MCQ_MOCK_AI_DELAY');
 if ($delay) usleep(((int)$delay) * 1000);
 $raw = file_get_contents('php://input');
 $log = getenv('MCQ_MOCK_AI_LOG');
-if ($log) file_put_contents($log, $raw."\n", FILE_APPEND);
+$keyHeader = '';
+if (function_exists('getallheaders')) {
+  $headers = getallheaders();
+  if (is_array($headers)) {
+    foreach ($headers as $name => $value) {
+      if (strtolower($name) === 'x-goog-api-key') $keyHeader = (string)$value;
+    }
+  }
+}
+if ($keyHeader === '' && isset($_SERVER['HTTP_X_GOOG_API_KEY'])) {
+  $keyHeader = (string)$_SERVER['HTTP_X_GOOG_API_KEY'];
+}
+if ($log) {
+  file_put_contents($log, json_encode(array(
+    'uri' => isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '',
+    'hasKeyHeader' => $keyHeader !== '' ? 1 : 0,
+    'query' => isset($_SERVER['QUERY_STRING']) ? $_SERVER['QUERY_STRING'] : '',
+    'body' => $raw
+  ), JSON_UNESCAPED_UNICODE)."\n", FILE_APPEND);
+}
 
 header('Content-Type: application/json; charset=utf-8');
+if ($keyHeader === '') {
+  http_response_code(401);
+  echo json_encode(array('error'=>'missing api key header'));
+  exit;
+}
 if ($mode === 'error') {
   http_response_code(500);
   echo json_encode(array('error'=>'mock failure'));
@@ -56,6 +80,9 @@ if ($mode === 'mismatch-high') {
 $text = json_encode($payload, JSON_UNESCAPED_UNICODE);
 echo json_encode(array(
   'candidates' => array(
-    array('content' => array('parts' => array(array('text' => $text))))
+    array('content' => array('parts' => array(
+      array('text' => 'これは思考の途中です。判定には使いません。', 'thought' => true),
+      array('text' => $text)
+    )))
   )
 ), JSON_UNESCAPED_UNICODE);

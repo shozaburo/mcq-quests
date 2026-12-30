@@ -1,7 +1,7 @@
 # 実践スクショのAI確認　設定と戻し方
 
 対象: エージェント編64（goalId=agent64）と PCスキル64（goalId=pc64）
-日付: 2026-12-30
+日付: 2026-12-31
 
 この変更は確認用です。マージも本番反映もしません。本番 GAS へは送っていません。
 
@@ -44,12 +44,14 @@ Google編の `api/evidence.php`、`api/evidence_lib.php`、`api/review/index.php
 - 保存領域: `/home/xs579028/mcq-private-practice/`（public_html の外）
 - 鍵ファイル: `/home/xs579028/mcq-private-practice/gemini.key`
 - または環境変数 `MCQ_GEMINI_API_KEY` / `GEMINI_API_KEY`
+- 呼び出し時は URL ではなく `x-goog-api-key` ヘッダーで送ります
+- 既定モデルは `gemini-3.5-flash-lite` です。画像を読め、費用を抑えやすい現行の Flash 系です
 
 任意の設定ファイル: `/home/xs579028/mcq-private-practice/config.json`
 
 ```json
 {
-  "geminiModel": "gemini-2.0-flash",
+  "geminiModel": "gemini-3.5-flash-lite",
   "mismatchMaxScore": 40,
   "awardPractice": false,
   "rateLimitPerHour": 12,
@@ -73,11 +75,13 @@ note には講座、マス、判定、点数、理由、満たした確認、画
 GAS には、本人のサイト進捗をマスごとに読み戻す口がありません。
 そのため、確認済み・講師確認待ち・要再提出の状態だけを、画像なしの文字記録として public_html の外に置きます。
 再読み込み時は、この記録を `api/practice-check.php` の status で読みます。
+講師確認待ちの記録だけ、進捗更新用に暗号化したトークンを持ちます。講師が判定したら、その暗号は消します。
 
 ## 講師の確認画面
 
 - URL: `/mcq-site/api/review/practice.php`
-- Google編と同じ `api/review/.htaccess` の Basic 認証の内側です
+- Google編と同じ `api/review/.htaccess` の Basic 認証の内側です。この `.htaccess` はリポジトリにあります
+- PHP 側でも、認証ユーザーが取れないときは画面を開きません。Xserver の Apache では Basic 認証後に `REMOTE_USER` か `PHP_AUTH_USER` が入る想定です
 - 確認待ちだけを新しい順に出します
 - 画像は出ません。説明、基準、点数、理由、撮影時刻を見て、確認済みか要再提出かを選びます
 - CSRF トークンを使います
