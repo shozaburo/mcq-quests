@@ -345,7 +345,7 @@ footer{font-size:12px;color:#666;padding:10px 16px 30px}
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="dlg" onclick="if(event.target.id=='dlg')closeDlg()"><div class="box"><span class="close" onclick="closeDlg()">×</span><div id="dc"></div></div></div>
 <footer>教材制作：村本好美（第1〜7章）／ 章立て：2026-11-06 たたき台（未確定）／ 試作公開：2026-12-06 ／ クローバ経営研究所 実践塾</footer>
-<script src="data/config.js?v=1"></script>
+<script src="data/config.js?v=2"></script>
 <script src="data/quiz.js?v=2"></script>
 <script src="data/titles.js?v=2"></script>
 <script src="data/practice-guides.js?v=1"></script>
@@ -537,9 +537,11 @@ function openSkill(id){var s=SK[id];if(!s)return;var on=isOn(s);
  if(s.slide)h+='<div class="row"><a class="btn" target="_blank" rel="noopener" href="'+esc(s.slide)+'" data-media="s" data-ms="'+esc(s.id)+'">📄 スライドを見る</a></div>';
  if(canShare(s))h+='<div class="row"><button type="button" class="shr" data-share="'+esc(s.id)+'">🔗 共有</button></div>';
  if(on&&GAME_ON&&quizFor(s.id))h+='<div class="row qrow"><button type="button" class="qzb" data-quiz="'+esc(s.id)+'">✏️ クイズに挑戦（3問・30秒）</button>'+(hasStar(s.id)?'<span class="qst">★ 全問正解ずみ</span>':'<span class="qst0">3問全部正解で ★</span>')+'</div>';
- var prSt=(window.MCQPracticeReport&&window.MCQPracticeReport.statusLabel('pc64',s.id))||'';
- h+='<div class="row"><button type="button" class="btn" data-report="'+esc(s.id)+'">実践報告'+(prSt?'（'+esc(prSt)+'）':'')+'</button></div>';
- h+='<p style="font-size:12px;color:#555;line-height:1.6;margin:8px 0 0">クイズのクリアと実践報告は別です。提出だけでは実践達成になりません。</p>';
+ if(window.MCQ_CONFIG && window.MCQ_CONFIG.practiceReportEnabled){
+  var prSt=(window.MCQPracticeReport&&window.MCQPracticeReport.statusLabel('pc64',s.id))||'';
+  h+='<div class="row"><button type="button" class="btn" data-report="'+esc(s.id)+'">実践報告'+(prSt?'（'+esc(prSt)+'）':'')+'</button></div>';
+  h+='<p style="font-size:12px;color:#555;line-height:1.6;margin:8px 0 0">クイズのクリアと実践報告は別です。提出だけでは実践達成になりません。</p>';
+ }
  if(!on)h+='<p style="color:#888">準備中です。できあがりをお待ちください。</p>';
  showDlg(h); /* T0238f：マスを開いただけでは「見た」にせず、経験値もなし */
  if(window.PC64_onSkill)window.PC64_onSkill(s.id,!!on);}

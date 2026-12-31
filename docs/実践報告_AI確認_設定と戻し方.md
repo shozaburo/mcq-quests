@@ -1,6 +1,6 @@
 # 実践スクショのAI確認　設定と戻し方
 
-対象: エージェント編64（goalId=agent64）と PCスキル64（goalId=pc64）
+対象: いまの公開はエージェント編64（goalId=agent64）だけです。PCスキル64は `practiceReportEnabled` を true にし、サーバー設定の `enabledGoals` に `pc64` を足すと出せます。
 日付: 2026-12-31
 
 この変更は確認用です。マージも本番反映もしません。本番 GAS へは送っていません。

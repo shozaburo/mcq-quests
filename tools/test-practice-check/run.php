@@ -185,10 +185,15 @@ ok($rep && strpos($rep['note'], 'M001') === false && strpos($rep['note'], 'token
 /* 一部一致・不明は通す */
 set_mode('partial');
 list($code, $res) = http_json($checkUrl, array(
-  'action'=>'check', 'token'=>'token-a', 'goalId'=>'pc64', 'qid'=>'A1',
+  'action'=>'check', 'token'=>'token-a', 'goalId'=>'agent64', 'qid'=>'A4',
   'imageBase64'=>$img, 'captureTimeSource'=>'paste'
 ));
 ok(!empty($res['ok']) && $res['status'] === 'verified', '一部一致は確認済み');
+list($code, $res) = http_json($checkUrl, array(
+  'action'=>'check', 'token'=>'token-a', 'goalId'=>'pc64', 'qid'=>'A1',
+  'imageBase64'=>$img
+));
+ok($code === 400, 'PCスキル64のAI確認はいま受け付けない');
 $rep = last_report();
 ok($rep && strpos($rep['note'], '撮影時刻: 不明') !== false, '貼り付け画像の撮影時刻は不明');
 
@@ -298,7 +303,7 @@ ok($approvedRow && empty($approvedRow['tokenCipher']), '講師判定後は token
 /* 再提出用にもう一件 mismatch */
 set_mode('mismatch');
 http_json($checkUrl, array(
-  'action'=>'check', 'token'=>'token-a', 'goalId'=>'pc64', 'qid'=>'B1',
+  'action'=>'check', 'token'=>'token-a', 'goalId'=>'agent64', 'qid'=>'B3',
   'imageBase64'=>$img
 ));
 list($code, $raw) = http_get('http://127.0.0.1:'.$sitePort.'/api/review/practice.php', $cookie, 'teacher:secret');
@@ -315,9 +320,9 @@ curl_setopt($ch, CURLOPT_USERPWD, 'teacher:secret');
 $rej = curl_exec($ch);
 curl_close($ch);
 ok(strpos($rej, '要再提出として記録しました') !== false, '講師が再提出を求められる');
-$retryRow = record_by_qid('pc64', 'B1');
+$retryRow = record_by_qid('agent64', 'B3');
 ok($retryRow && empty($retryRow['tokenCipher']), '再提出判定後も tokenCipher を消す');
-list($code, $st) = http_json($checkUrl, array('action'=>'status', 'token'=>'token-a', 'goalId'=>'pc64', 'qid'=>'B1'));
+list($code, $st) = http_json($checkUrl, array('action'=>'status', 'token'=>'token-a', 'goalId'=>'agent64', 'qid'=>'B3'));
 ok($st && $st['status'] === 'resubmit', '学習者は要再提出を再取得できる');
 
 /* saveEvidence を一度も呼ばない */

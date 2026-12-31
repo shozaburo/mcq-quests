@@ -17,7 +17,8 @@
 
   function cfg(){ return window.MCQ_CONFIG || {}; }
   function apiUrl(){ return cfg().questApiUrl || API_FALLBACK; }
-  function aiOn(){ return cfg().practiceAiCheck !== false; }
+  function reportOn(){ return cfg().practiceReportEnabled !== false; }
+  function aiOn(){ return reportOn() && cfg().practiceAiCheck !== false; }
 
   function checkUrl(){
     if(cfg().practiceCheckUrl) return cfg().practiceCheckUrl;
@@ -280,7 +281,7 @@
   function refreshStatus(done){
     var mem = member();
     var goalId = cfg().goalId || '';
-    if(!aiOn() || !mem.token || (goalId !== 'agent64' && goalId !== 'pc64')){
+    if(!reportOn() || !aiOn() || !mem.token || (goalId !== 'agent64' && goalId !== 'pc64')){
       if(done) done();
       return;
     }
@@ -598,12 +599,13 @@
   }
 
   function render(container, guide, confidential, onBack){
-    if(!container || !guide) return;
+    if(!container || !guide || !reportOn()) return;
     if(aiOn()) renderAi(container, guide, confidential, onBack);
     else renderLegacy(container, guide, confidential, onBack);
   }
 
   function statusLabel(goalId, qid){
+    if(!reportOn()) return '';
     var row = currentStatus(goalId, qid);
     if(!row || !row.status) return '';
     if(row.statusLabel) return row.statusLabel;

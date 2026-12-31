@@ -6,6 +6,7 @@ window.MCQ_CONFIG = {
   evidenceUpload: true,
   questApiUrl: "https://script.google.com/macros/s/AKfycbzIpwPd49mlcRpuPa43fdg9P4n8mN2wEXFy2IcbrM87r5E90VjTHg1nhzVHn2b2Wxro/exec",
   reportFormUrl: "",
+  practiceReportEnabled: true,
   practiceAiCheck: true,
   practiceCheckUrl: "../../api/practice-check.php"
 };

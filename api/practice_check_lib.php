@@ -167,7 +167,14 @@ function pc_http_json($url, $payload, $timeout, $headers) {
 }
 
 function pc_allowed_goal($goalId) {
-  return $goalId === 'agent64' || $goalId === 'pc64';
+  /* 公開中はエージェント編64だけ。PCスキル64は設定で足せる。 */
+  $file = pc_load_file_config();
+  $enabled = array('agent64');
+  if (isset($file['enabledGoals']) && is_array($file['enabledGoals'])) {
+    $enabled = array();
+    foreach ($file['enabledGoals'] as $g) $enabled[] = (string)$g;
+  }
+  return in_array($goalId, $enabled, true);
 }
 
 function pc_allowed_qid($qid) {
