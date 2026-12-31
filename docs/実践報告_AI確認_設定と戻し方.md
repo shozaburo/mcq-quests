@@ -3,7 +3,27 @@
 対象: いまの公開はエージェント編64（goalId=agent64）だけです。PCスキル64は `practiceReportEnabled` を true にし、サーバー設定の `enabledGoals` に `pc64` を足すと出せます。
 日付: 2026-12-31
 
-この変更は確認用です。マージも本番反映もしません。本番 GAS へは送っていません。
+`main` へはまだ入れていません。Xserver へは 2026-12-31 11:04 JST に、下の10ファイルを出しました。
+
+## 2026-12-31 の Xserver 反映
+
+出したファイル:
+
+- `api/practice-check.php`
+- `api/practice-criteria.php`
+- `api/practice_check_lib.php`
+- `api/review/practice.php`
+- `assets/practice-report.js`
+- `assets/practice-report.css`
+- `stages/agent64/data/config.js`
+- `stages/agent64/data/practice-guides.js`
+- `stages/agent64/app.js`
+- `stages/agent64/quest.html`
+
+あわせて、本番の `stages/agent64/.htaccess` で、`data/config.js` と `data/practice-guides.js` を公開許可に足しました。リポジトリ側も同じ許可に揃えています。
+
+バックアップ: `/home/xs579028/re-gi.jp/.codex-backups/20261231_practice-ai-check/`
+戻し方: 同じフォルダの `rollback-command.txt`
 
 ## 何をするか
 
