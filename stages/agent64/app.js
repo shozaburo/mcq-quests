@@ -262,7 +262,7 @@
     document.getElementById('backMat').onclick=function(){ slideIdx=0; go('slides'); };
   }
   function viewReport(){
-    setGuide('sq_reika_normal.jpg', '実践した内容と、証拠のスクリーンショットを送ってね。クイズに受かったことと、実践の達成は別よ。提出しただけでは、まだ確認待ちです。機密が写るところは、隠してから出してね。');
+    setGuide('sq_reika_normal.jpg', 'このマスの実践が分かるスクリーンショットを送ってね。AIが画面を確認するよ。画像は保存しないけど、画面の内容を文章にした記録は残すわ。クイズに受かったことと、実践の達成は別よ。機密が写るところは、隠してから出してね。');
     action.innerHTML='<div class="fade" id="practiceReport"></div>';
     if(window.MCQPracticeReport){
       window.MCQPracticeReport.render(

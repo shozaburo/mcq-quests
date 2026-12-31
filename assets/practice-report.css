@@ -14,14 +14,18 @@
 .mcq-pr .mcq-pr-drop span{display:block;font-size:.78rem;margin-top:4px;line-height:1.6}
 .mcq-pr img.mcq-pr-thumb{max-width:100%;max-height:220px;border-radius:10px;border:1px solid #cfd8e3;margin:6px auto}
 .mcq-pr .mcq-pr-status{font-size:.82rem;line-height:1.6;margin:6px 0}
-.mcq-pr .mcq-pr-pending{background:#eef5ff;border:2px solid #8cb6e8;border-radius:12px;padding:12px;margin-top:8px}
-.mcq-pr .mcq-pr-pending h3{margin:0 0 6px;font-size:1rem}
+.mcq-pr .mcq-pr-ai{background:#eef7f1;border:1px solid #9ccc9c;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:.84rem;line-height:1.7;color:#1b4332}
+.mcq-pr .mcq-pr-pending,.mcq-pr .mcq-pr-wait,.mcq-pr .mcq-pr-ok,.mcq-pr .mcq-pr-retry{border-radius:12px;padding:12px;margin-top:8px}
+.mcq-pr .mcq-pr-pending,.mcq-pr .mcq-pr-wait{background:#eef5ff;border:2px solid #8cb6e8}
+.mcq-pr .mcq-pr-ok{background:#eefaf1;border:2px solid #7cbc8a}
+.mcq-pr .mcq-pr-retry{background:#fff4e8;border:2px solid #e0a15a}
+.mcq-pr .mcq-pr-pending h3,.mcq-pr .mcq-pr-wait h3,.mcq-pr .mcq-pr-ok h3,.mcq-pr .mcq-pr-retry h3{margin:0 0 6px;font-size:1rem}
 .mcq-pr button{font:inherit;cursor:pointer}
 .mcq-pr .mcq-pr-actions{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .mcq-pr .mcq-pr-actions button{border:0;border-radius:10px;padding:10px 12px;font-weight:800}
 .mcq-pr .mcq-pr-submit{background:#1b5e20;color:#fff}
 .mcq-pr .mcq-pr-back{background:#fff;color:#455;border:1px solid #cfd8e3 !important}
 .mcq-pr .mcq-pr-login{background:#fff8e1;border:1px solid #f0c36d;border-radius:10px;padding:8px 10px;font-size:.84rem;line-height:1.7;color:#3e3424}
-.quest-page .mcq-pr .mcq-pr-goal,.quest-page .mcq-pr .mcq-pr-hide,.quest-page .mcq-pr .mcq-pr-login{color:#3e3424}
+.quest-page .mcq-pr .mcq-pr-goal,.quest-page .mcq-pr .mcq-pr-hide,.quest-page .mcq-pr .mcq-pr-login,.quest-page .mcq-pr .mcq-pr-ai{color:#3e3424}
 #dlg .mcq-pr{color:#222}
 #dlg .box{max-width:640px;max-height:92vh;overflow:auto}
